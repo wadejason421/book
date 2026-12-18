@@ -30,7 +30,7 @@
 
 | 書 | 頁 | 能力卡 | 投影片 | 餵給 |
 |---|---|---|---|---|
-| [AI 時代的一人公司經營學](books/ai-solo-company/) · 洪德明 | 310 | 12 | [deck](books/ai-solo-company/deck.md) | startup |
+| [AI 時代的一人公司經營學](books/ai-solo-company/) · 洪德明 | 310 | 12 | [13 頁](https://claude.ai/artifact/EJwE6GFggjBBo6y8PaDQ3Z) | startup |
 
 ## 三層各放什麼
 

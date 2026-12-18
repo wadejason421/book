@@ -1,4 +1,4 @@
-<!-- deck: (尚未渲染) -->
+<!-- deck: https://claude.ai/artifact/EJwE6GFggjBBo6y8PaDQ3Z -->
 # 投影片｜AI 時代的一人公司經營學
 
 > 事實源。渲染成投影片時逐頁照這份填，不要另外加料。
