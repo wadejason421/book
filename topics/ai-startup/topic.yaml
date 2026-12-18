@@ -1,0 +1,36 @@
+slug: "ai-startup"
+name: "用 AI 輔助創業"
+question: "一個人或小團隊，如何用 AI 把『想法 → 可收錢的產品』這段路縮短，且不做出沒人要的東西？"
+
+# 這個 skill 做好之後，要能幫我完成的具體任務
+jobs:
+  - "把一個模糊的點子拆成可驗證的假設，並排出驗證順序"
+  - "判斷某個環節該用 AI 自動化、該外包、還是該自己做"
+  - "用 AI 加速市場驗證（訪談腳本、落地頁、假性需求測試）而不自欺"
+  - "設計 MVP 範圍：什麼要做、什麼刻意不做"
+  - "定價與商業模式的初步決策"
+  - "判斷何時該轉向、何時該停損"
+
+out_of_scope:
+  - "募資與股權結構（另開主題）"
+  - "AI 模型技術選型與工程實作（另開主題）"
+  - "公司登記、稅務、法務"
+
+# 納入綜合的書。讀完一本就加一筆，然後請 Claude 重新綜合。
+books: []
+
+# 候選書單（尚未讀，未納入綜合，只是閱讀方向的提醒）
+candidates:
+  - title: "The Lean Startup"
+    why: "假設驗證與 MVP 的共同語言"
+  - title: "The Mom Test"
+    why: "訪談怎麼問才不會得到客套話"
+  - title: "Zero to One"
+    why: "差異化與市場選擇的反面觀點"
+  - title: "Company of One / 小而美"
+    why: "一人公司規模觀，AI 時代特別相關"
+
+skill:
+  path: skills/ai-startup
+  version: 0.1.0
+  last_synthesized: ""
