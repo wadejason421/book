@@ -1,65 +1,118 @@
-# book — 讀書 → 晶華 → Skill
-
-把讀過的書煉成可以直接使用的 Claude Skill。
-核心原則：**原料、半成品、成品分三層存放，永遠可追溯回原書。**
+# book — 把讀過的書，煉成愈來愈強的 agent
 
 ```
-library/   原料：每本書一個資料夾（你上傳資料的地方）
-topics/    半成品：跨書綜合，晶華的推理過程
-skills/    成品：可直接安裝使用的 skill
-templates/ 空白範本，複製即用
-scripts/   建立新書／新主題的小工具
+  📥 books/          →    🧠 domains/        →    📤 skills/
+  一本書一個資料夾         一個領域一個資料夾        可直接裝進 Claude 用
+
+  你丟 PDF / 筆記          挑能力卡組裝領域          編譯出來的成品
+  倉頡幫你抽出能力卡        缺什麼 → 下一本讀什麼      每加一本書就變強
 ```
 
-## 三層資料流
+就三層：**進料 → 組裝 → 出貨**。
+
+## 現在有多強
+
+| 領域 | 書 | 能力卡 | 任務覆蓋 | skill 版本 |
+|---|---|---|---|---|
+| [創業 `startup`](domains/startup/) | 0 | 0 | 0/7 | 0.1.0（骨架） |
+
+## 三層各放什麼
+
+### 📥 `books/` — 進料
 
 ```
-你上傳素材                Claude 萃取              Claude 綜合             Claude 產出
-library/<book>/raw/  →  library/<book>/distill.md  →  topics/<topic>/  →  skills/<topic>/SKILL.md
-   notes.md                （單書結構化）           synthesis.md          （最終晶華）
-                                                    playbook.md
-                                                    evidence.md
+books/<書名-slug>/
+├── source/              ← 你丟這裡：PDF、EPUB、劃線匯出、逐字稿
+├── notes.md             ← 你的筆記（可選，有寫更好）
+└── .cangjie/            ← 倉頡自動產出：能力卡（別手改）
+    └── capabilities/
+        ├── verified.yaml
+        └── cards/*.md   每張卡有穩定 ID，例如 cap.naval.acceptance
 ```
 
-為什麼要中間那層 `topics/`：
-skill 要短才好用，但「為什麼這樣寫」的推理、書跟書之間的衝突、
-每條主張的出處，不該塞進 skill 裡。放在 topics/ 才能在加第 5、第 10 本書時
-重新綜合，而不是每次都從零開始猜。
+還沒分類的先丟 `books/_inbox/`。底線開頭的資料夾不納入組裝。
 
-## 日常流程
+### 🧠 `domains/` — 組裝（這裡會愈來愈強）
 
-### 1. 新增一本書
+```
+domains/<領域>/
+├── domain.yaml          要能完成哪些任務 + 挑了哪些能力卡
+└── coverage.md          覆蓋表：哪些任務有能力支撐、哪些還缺
+```
+
+**一本書可以餵多個領域**。能力卡用 ID 引用，不複製檔案。
+
+### 📤 `skills/` — 出貨
+
+```
+skills/<領域>/
+├── SKILL.md             入口（frontmatter 只有 name + description）
+├── references/          能力卡
+└── CHANGELOG.md         哪本書帶來哪個進步
+```
+
+裝進 Claude：`ln -s "$PWD/skills/startup" ~/.claude/skills/startup`
+
+## 怎麼用
+
+### 0. 環境（第一次）
+
 ```bash
-./scripts/new-book.sh "AI 輔助創業的那本書" ai-startup
+git submodule update --init --recursive
+python3 -m pip install pyyaml
+python3 .claude/skills/cangjie-skill/scripts/cangjie.py doctor
 ```
-會建立 `library/<slug>/`，裡面有 `meta.yaml`、`notes.md`、`raw/`。
-接著把素材丟進 `raw/`（PDF 節錄、劃線匯出、照片、逐字稿都行），
-自己的心得寫在 `notes.md`，格式不拘。
 
-### 2. 請 Claude 萃取單書
-> 讀 library/<slug>/，依 templates/book-distill.md 產出 distill.md
+倉頡（[cangjie-skill](https://github.com/kangarooking/cangjie-skill)）掛在 `.claude/skills/`，
+在這個 repo 裡工作時 Claude Code 會自動載入。
 
-### 3. 請 Claude 綜合主題
-> 把 topics/ai-startup/topic.yaml 列的書重新綜合，更新 synthesis.md / playbook.md / evidence.md
+### 1. 加一本書
 
-### 4. 請 Claude 產出／更新 skill
-> 依 topics/ai-startup/ 重新生成 skills/ai-startup/SKILL.md，並更新 CHANGELOG.md
+```bash
+mkdir -p books/<slug>/source
+# 把 PDF / EPUB / 逐字稿丟進 source/
+```
 
-### 5. 下一本書
-重複 1–4。skill 版本號 +1，CHANGELOG 記錄「這本書改變了什麼」。
-這就是「逐步增強最終型態」的機制。
+### 2. 讓倉頡抽能力卡
 
-## 命名規則
+```text
+請用 cangjie-skill 把這本書蒸餾成能力卡：books/<slug>/source/<檔名>
+輸出到 books/<slug>/
+```
 
-- 書的資料夾：`library/<kebab-case-書名縮寫>/`，例如 `library/lean-startup/`
-- 主題：`topics/<kebab-case>/`、`skills/<kebab-case>/`，兩者同名
-- 還沒分類的素材先丟 `library/_inbox/`，之後再歸位
-- 底線開頭的資料夾（`_inbox`、`_example-book`）是非正式書目，綜合時略過
+倉頡會先給你整書理解請你確認，再跑並行提取與三重驗證。不要跳過確認。
 
-常用指令整理在 `PROMPTS.md`，複製貼上即可。
+### 3. 組進領域
 
-## 目前主題
+```text
+把 books/<slug>/ 的能力卡組進 domains/startup/，
+更新 domain.yaml 與 coverage.md，標出還缺什麼。
+```
 
-| 主題 | 狀態 | 已納入書 |
-|---|---|---|
-| `ai-startup` 用 AI 輔助創業 | 規劃中 | 0 |
+### 4. 重新編譯 skill
+
+```text
+依 domains/startup/ 重新生成 skills/startup/，版本 +1，寫 CHANGELOG。
+```
+
+### 5. 問下一本該讀什麼
+
+```text
+看 domains/startup/coverage.md 的缺口，建議下一本書。
+```
+
+## 開新領域
+
+```bash
+mkdir -p domains/<slug> skills/<slug>/references
+```
+
+照 `domains/startup/domain.yaml` 的格式寫：先列 `jobs`（這個 agent 要能完成什麼），
+`capabilities` 先留空，之後讀到書再往裡填。
+
+## 分工
+
+| | 做什麼 |
+|---|---|
+| **cangjie-skill** | 一本書 → 能力卡（已經很成熟，不要重造） |
+| **這個 repo** | 能力卡 → 跨書的領域 agent（倉頡不做這段） |

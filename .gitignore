@@ -1,7 +1,5 @@
 .DS_Store
-*.epub
-*.mobi
-*.azw3
-# 完整書籍檔案不要進版控（版權 + 檔案大小）；節錄與筆記可以
-library/*/raw/*.epub
-library/*/raw/full-*.pdf
+
+# 書籍原檔不進版控（版權 + 檔案大小）；筆記與能力卡會進
+books/*/source/*
+!books/*/source/.gitkeep

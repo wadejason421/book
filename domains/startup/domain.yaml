@@ -1,0 +1,47 @@
+slug: startup
+name: 創業
+question: "一個人或小團隊，如何用 AI 把『想法 → 可收錢的產品』這段路縮短，且不做出沒人要的東西？"
+
+# ── 這個 agent 要能完成的任務。先列，再去找書填能力卡。──────────
+jobs:
+  - id: validate-idea
+    name: 驗證點子值不值得做
+  - id: ai-leverage
+    name: 判斷哪些環節交給 AI、哪些外包、哪些自己做
+  - id: customer-interview
+    name: 做市場驗證而不自欺（訪談、落地頁、假性需求測試）
+  - id: mvp-scope
+    name: 決定 MVP 做到哪、什麼刻意不做
+  - id: pricing
+    name: 定價與拿到第一批付費
+  - id: pivot-or-stop
+    name: 判斷該轉向還是停損
+  - id: solo-ops
+    name: 一人／小團隊的運作節奏與分工
+
+out_of_scope:
+  - 募資、估值與股權結構
+  - AI 模型技術選型與工程實作
+  - 公司登記、稅務、法務
+
+# ── 從各本書挑進來的能力卡。讀一本加一批。────────────────────
+# 格式：
+#   - id: cap.<book>.<capability>        倉頡產出的穩定 ID
+#     from: <book-slug>                  books/<book-slug>/
+#     serves: [job-id, ...]              支撐哪些任務
+#     weight: core | supporting | contrarian
+capabilities: []
+
+# ── 候選書單（還沒讀，只是閱讀方向）──────────────────────────
+candidates:
+  - { title: "The Mom Test", gap: customer-interview }
+  - { title: "The Lean Startup", gap: "validate-idea, mvp-scope" }
+  - { title: "Zero to One", gap: "validate-idea（反面觀點）" }
+  - { title: "Company of One / 小而美", gap: solo-ops }
+
+status:
+  skill_version: "0.1.0"
+  books: 0
+  capabilities: 0
+  coverage: "0/7"
+  last_assembled: ""
