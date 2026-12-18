@@ -1,0 +1,98 @@
+schema_version: 1
+bundle_id: bundle.ai-solo-company
+book:
+  title: AI 時代的一人公司經營學
+  author: 洪德明
+  year: null              # 素材未標明
+  pages: 310
+  source_pack: books/ai-solo-company
+  source_note: 原料為使用者自製的逐章重點整理 15 份（Google Docs），非原書逐字稿
+  distilled_at: "2026-12-18"
+  distilled_by: claude-direct   # 未跑 cangjie-skill 的 5-agent 並行提取與三重驗證流水線
+
+entry:
+  name: ai-solo-company
+  description: >
+    當使用者在用 AI 推進一人／小團隊事業，需要判斷該做什麼、怎麼交辦、
+    什麼時候停，或要把重複勞動變成系統時調用。
+  core_principles:
+    - AI 擊穿的是執行門檻，不是判斷責任；做得到的事 90 天內變成基本配備。
+    - AI 的正確位置是中介層：往上承接經驗與直覺，往下輸出流程與規則。
+    - 一人公司最大的風險是失序——什麼都做得出來，卻不知道哪件值得做。
+    - 自動化是流程成熟後的結果，不是起點：先做對 → 留下怎麼做對 → 才交給 AI。
+    - 一人公司沒有容錯空間，永遠優先選可逆性決策。
+    - 完成不是品質門檻，而是風險決策：交出一個「可以被拒絕的版本」。
+  out_of_scope:
+    - 募資、估值與股權結構
+    - AI 模型技術選型與工程實作細節
+    - 公司登記、稅務、法務
+    - 訪談提問法（書中僅說「去找三個真人聊」，無問題設計方法）
+    - 定價方法論（只有結構拆解與「清楚到不需解釋」的原則）
+
+capabilities:
+  - id: cap.solo.captain-position
+    name: 角色錯位診斷
+    card: cards/captain-position.md
+    source: "Ch1 pp.022-030"
+    weight: core
+  - id: cap.solo.ship-it-first
+    name: 先交付再優化（靠港三關）
+    card: cards/ship-it-first.md
+    source: "Ch2 pp.031-042"
+    weight: core
+  - id: cap.solo.one-piece-stages
+    name: ONE PIECE 三階段與獲利航線
+    card: cards/one-piece-stages.md
+    source: "Ch3 pp.043-060"
+    weight: core
+  - id: cap.solo.order-not-chat
+    name: 大副傳令系統
+    card: cards/order-not-chat.md
+    source: "Ch4 pp.062-078"
+    weight: core
+  - id: cap.solo.pain-telescope
+    name: 望遠鏡：真痛點辨識與停損訊號
+    card: cards/pain-telescope.md
+    source: "Ch5 pp.079-109"
+    weight: core
+  - id: cap.solo.lifeboat-loop
+    name: 救生艇循環
+    card: cards/lifeboat-loop.md
+    source: "Ch6 pp.110-143"
+    weight: core
+  - id: cap.solo.mvo-fleet
+    name: MVO 最小可行組織
+    card: cards/mvo-fleet.md
+    source: "Ch7 pp.144-162; 附錄 pp.293-310"
+    weight: core
+  - id: cap.solo.sop-middleware
+    name: 三種站位與 SOP 化
+    card: cards/sop-middleware.md
+    source: "Ch8 pp.163-182"
+    weight: core
+  - id: cap.solo.six-stage-map
+    name: 六階段獲利路徑與四大營運支柱
+    card: cards/six-stage-map.md
+    source: "Ch9 pp.183-214"
+    weight: core
+  - id: cap.solo.human-reserve
+    name: 保留區與負責人安全清單
+    card: cards/human-reserve.md
+    source: "Ch10 pp.216-236"
+    weight: core
+  - id: cap.solo.second-curve
+    name: 第二條曲線與停止條件
+    card: cards/second-curve.md
+    source: "Ch11 pp.237-260"
+    weight: core
+  - id: cap.solo.first-domino
+    name: 第一顆骨牌 24 小時啟動
+    card: cards/first-domino.md
+    source: "Ch12 pp.261-279"
+    weight: core
+
+needs_review:
+  - 出版年、出版社、ISBN 未知
+  - 素材多處自註頁面未取得（ch2 p.036、ch3 p.049/051、ch4 p.071、ch5 p.084/107、
+    ch10 pp.223-224/228、ch12 p.261/276），這些段落的內容未納入
+  - 未經 cangjie-skill 的三重驗證與壓力測試；要正式納入 registry 應重跑完整流水線

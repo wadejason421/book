@@ -24,7 +24,13 @@
 
 | 領域 | 書 | 能力卡 | 任務覆蓋 | skill 版本 |
 |---|---|---|---|---|
-| [創業 `startup`](domains/startup/) | 0 | 0 | 0/7 | 0.1.0（骨架） |
+| [創業 `startup`](domains/startup/) | 1 | 12 | 6/8 ✅ ＋2/8 🟡 | 0.2.0 |
+
+### 書架
+
+| 書 | 頁 | 能力卡 | 投影片 | 餵給 |
+|---|---|---|---|---|
+| [AI 時代的一人公司經營學](books/ai-solo-company/) · 洪德明 | 310 | 12 | [deck](books/ai-solo-company/deck.md) | startup |
 
 ## 三層各放什麼
 

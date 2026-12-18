@@ -18,6 +18,9 @@ jobs:
     name: 判斷該轉向還是停損
   - id: solo-ops
     name: 一人／小團隊的運作節奏與分工
+  - id: start-now
+    name: 從「卡住想很久」到真的動起來
+    added_by: ai-solo-company    # 讀到這本書才發現漏了這項
 
 out_of_scope:
   - 募資、估值與股權結構
@@ -30,18 +33,30 @@ out_of_scope:
 #     from: <book-slug>                  books/<book-slug>/
 #     serves: [job-id, ...]              支撐哪些任務
 #     weight: core | supporting | contrarian
-capabilities: []
+capabilities:
+  - { id: cap.solo.pain-telescope,    from: ai-solo-company, serves: [validate-idea, customer-interview, pivot-or-stop], weight: core }
+  - { id: cap.solo.sop-middleware,    from: ai-solo-company, serves: [ai-leverage, solo-ops], weight: core }
+  - { id: cap.solo.human-reserve,     from: ai-solo-company, serves: [ai-leverage], weight: core }
+  - { id: cap.solo.ship-it-first,     from: ai-solo-company, serves: [mvp-scope, customer-interview], weight: core }
+  - { id: cap.solo.lifeboat-loop,     from: ai-solo-company, serves: [mvp-scope], weight: core }
+  - { id: cap.solo.one-piece-stages,  from: ai-solo-company, serves: [pricing, validate-idea], weight: core }
+  - { id: cap.solo.second-curve,      from: ai-solo-company, serves: [pivot-or-stop], weight: core }
+  - { id: cap.solo.mvo-fleet,         from: ai-solo-company, serves: [solo-ops], weight: core }
+  - { id: cap.solo.first-domino,      from: ai-solo-company, serves: [start-now], weight: core }
+  - { id: cap.solo.captain-position,  from: ai-solo-company, serves: [start-now, solo-ops], weight: supporting }
+  - { id: cap.solo.order-not-chat,    from: ai-solo-company, serves: [ai-leverage, solo-ops], weight: supporting }
+  - { id: cap.solo.six-stage-map,     from: ai-solo-company, serves: [solo-ops, pricing, validate-idea], weight: supporting }
 
 # ── 候選書單（還沒讀，只是閱讀方向）──────────────────────────
 candidates:
-  - { title: "The Mom Test", gap: customer-interview }
-  - { title: "The Lean Startup", gap: "validate-idea, mvp-scope" }
-  - { title: "Zero to One", gap: "validate-idea（反面觀點）" }
-  - { title: "Company of One / 小而美", gap: solo-ops }
+  - { title: "The Mom Test", gap: "customer-interview（訪談怎麼問才不會得到客套話）", priority: 1 }
+  - { title: "定價主題（待選書）", gap: "pricing（怎麼訂出那個數字）", priority: 2 }
+  - { title: "Zero to One", gap: "validate-idea（反面觀點：差異化與市場選擇）", priority: 3 }
+  - { title: "The Lean Startup", gap: "與本書高度重疊，優先度低" }
 
 status:
-  skill_version: "0.1.0"
-  books: 0
-  capabilities: 0
-  coverage: "0/7"
-  last_assembled: ""
+  skill_version: "0.2.0"
+  books: 1
+  capabilities: 12
+  coverage: "6/8 full, 2/8 partial"
+  last_assembled: "2026-12-18"
