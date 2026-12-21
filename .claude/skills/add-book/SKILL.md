@@ -142,6 +142,8 @@ capabilities:
   `skills/<領域>/CHANGELOG.md` 和 `coverage.md` 都寫一次——
   **出貨端看不到的誠實不算誠實**。
 - 單次直讀產出的卡標 `distilled_by: claude-direct`，不要標成跑過流水線。
+- **狀態值不要叫 `verified`**，用 `source-faithful`（忠實重建；≠ 有效性已驗證）。
+  盲測的原話：「B 段的誠實被卡頭一個字抵銷掉。」細節見 `references/verify.md`。
 - 素材是二手整理稿，每一層產出都要帶著這句。
 - cangjie 品質紅線第 1 條：每個能力必須通過**全部**三重驗證。
   沒通過就不能叫「交付」，只能叫「標註範圍的草稿」。
