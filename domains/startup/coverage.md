@@ -15,8 +15,10 @@
 | 素材 | **逐章重點整理稿，非原書逐字稿**。頁碼只能標到章的範圍 |
 | 跑過的階段 | cangjie v2.5.0 階段 0（整書理解）／1（五路並行提取）／1.5（三重驗證）／2（RIA++ 能力卡）／3（術語表）／4（盲測） |
 | 故意跳過 | 階段 1.6 晉級門、階段 5 編譯交付——我們不要單書 skill，卡要併進領域再出貨 |
-| 「verified」的意思 | **忠實重建整理稿所述的做法，而且機制完整到換一組輸入也能執行**。<br>**不代表這套做法在現實中有效**——這本書除了 Zeabur 之外沒有任何外部公開案例 |
-| 分流結果 | verified 23／needs_review 3／reference 2／rejected 8（見 `books/ai-solo-company/coverage-audit.md`）|
+| 狀態值 `source-faithful` 的意思 | **忠實重建整理稿所述的做法，而且機制完整到換一組輸入也能執行**。<br>**不代表這套做法在現實中有效**——這本書除了 Zeabur 之外沒有任何外部公開案例 |
+| 分流結果 | source-faithful 23／needs_review 3／reference 2／rejected 8（見 `books/ai-solo-company/coverage-audit.md`）|
+| 為什麼不叫 verified | 0.3.0 之前這個值寫作 `verified`。盲測發現只掃 header 的人會讀成「這個方法經過驗證」，把 B 段的誠實一個字抵銷掉，所以改名 |
+| 階段 4 盲測 | 已跑。8 個情境 4 題乾淨叫出、3 題撞 5–6 張卡、1 題完全叫不出。當場修掉 9 處，還沒修的列在 `skills/startup/SKILL.md` |
 
 ---
 

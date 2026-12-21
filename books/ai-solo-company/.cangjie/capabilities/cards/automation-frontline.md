@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.automation-frontline | revision: 2 | status: active -->
 <!-- 來源: Ch8 一人公司的瓶頸是「重複勞動」 pp.163–182 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # AI 當第一線與轉人工的界線
 

@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.lifeboat-loop | revision: 2 | status: active -->
 <!-- 來源: Ch6 低成本試航 pp.110–143；附錄 pp.293–310 第六部分（任務尺度速查） -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 救生艇循環：先寫撤退條件、再派小船下水，用短航程換座標而不是一次賭整艘船
 

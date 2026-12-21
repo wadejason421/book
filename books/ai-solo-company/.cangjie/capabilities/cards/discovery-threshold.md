@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.discovery-threshold | revision: 2 | status: active -->
 <!-- 來源: Ch9 如果我今天才開始創業，我會這樣做 pp.183–214；Ch5 船長的望遠鏡 pp.079–109 -->
-<!-- 驗證: needs_review | 素材為二手整理稿；書內兩個人數門檻相差 16 倍且未說明關係 -->
+<!-- 驗證: needs_review（連忠實重建都還有疑慮） | 素材為二手整理稿；書內兩個人數門檻相差 16 倍且未說明關係 -->
 
 # 需求驗證的人數門檻（待查）
 

@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.prototype-standard | revision: 2 | status: active -->
 <!-- 來源: Ch9 如果我今天才開始創業，我會這樣做 pp.183–214 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 原型的完成標準（20%／30 秒）
 

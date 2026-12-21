@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.order-five-fields | revision: 2 | status: active -->
 <!-- 來源: Ch4 傳令，而不是溝通 pp.062–078 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 指令五欄位：把「許願」改寫成不會被誤解的交辦，發出去之前先過三題品管
 

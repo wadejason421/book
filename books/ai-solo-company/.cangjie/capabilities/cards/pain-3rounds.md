@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.pain-3rounds | revision: 2 | status: active -->
 <!-- 來源: Ch5 船長的望遠鏡 pp.079–109 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 三輪對話：把平均值答案逼成具體代價
 

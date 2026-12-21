@@ -49,49 +49,52 @@ jobs:
 #     from: <book-slug>                  卡在 books/<book-slug>/.cangjie/capabilities/cards/
 #     serves: [job-id, ...]              支撐哪些任務
 #     weight: core | supporting | contrarian
-#     status: verified | needs_review    三重驗證結果
+#     status: source-faithful | needs_review
+#       source-faithful＝忠實重建書裡的做法，機制完整到換一組輸入也能執行。
+#       **不是「有效性已驗證」**——0.3.0 把這個值從 verified 改名，因為盲測發現
+#       只掃 header 的人會把 verified 讀成「這方法經過驗證」。
 capabilities:
   # ── 找痛點 ──
-  - { id: cap.solo.pain-cost-test,        from: ai-solo-company, serves: [test-pain], weight: core, status: verified }
-  - { id: cap.solo.pain-3rounds,          from: ai-solo-company, serves: [test-pain, define-one-piece], weight: core, status: verified }
-  - { id: cap.solo.feedback-filter,       from: ai-solo-company, serves: [test-pain, locate-stage], weight: core, status: verified }
+  - { id: cap.solo.pain-cost-test,        from: ai-solo-company, serves: [test-pain], weight: core, status: source-faithful }
+  - { id: cap.solo.pain-3rounds,          from: ai-solo-company, serves: [test-pain, define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.feedback-filter,       from: ai-solo-company, serves: [test-pain, locate-stage], weight: core, status: source-faithful }
   - { id: cap.solo.discovery-threshold,   from: ai-solo-company, serves: [test-pain, locate-stage], weight: supporting, status: needs_review }
 
   # ── 交付 ──
-  - { id: cap.solo.ship-it-first,         from: ai-solo-company, serves: [ship-first], weight: core, status: verified }
-  - { id: cap.solo.harbor-check,          from: ai-solo-company, serves: [ship-first], weight: core, status: verified }
-  - { id: cap.solo.rejectable-version,    from: ai-solo-company, serves: [ship-first], weight: core, status: verified }
-  - { id: cap.solo.prototype-standard,    from: ai-solo-company, serves: [ship-first, locate-stage], weight: core, status: verified }
+  - { id: cap.solo.ship-it-first,         from: ai-solo-company, serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.harbor-check,          from: ai-solo-company, serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.rejectable-version,    from: ai-solo-company, serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.prototype-standard,    from: ai-solo-company, serves: [ship-first, locate-stage], weight: core, status: source-faithful }
 
   # ── 試錯與撤退 ──
-  - { id: cap.solo.lifeboat-loop,         from: ai-solo-company, serves: [low-cost-trial], weight: core, status: verified }
-  - { id: cap.solo.stop-signals,          from: ai-solo-company, serves: [low-cost-trial, try-second-curve], weight: core, status: verified }
-  - { id: cap.solo.experiment-guardrails, from: ai-solo-company, serves: [try-second-curve, low-cost-trial], weight: core, status: verified }
-  - { id: cap.solo.reversibility,         from: ai-solo-company, serves: [hold-the-line, low-cost-trial], weight: core, status: verified }
+  - { id: cap.solo.lifeboat-loop,         from: ai-solo-company, serves: [low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.stop-signals,          from: ai-solo-company, serves: [low-cost-trial, try-second-curve], weight: core, status: source-faithful }
+  - { id: cap.solo.experiment-guardrails, from: ai-solo-company, serves: [try-second-curve, low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.reversibility,         from: ai-solo-company, serves: [hold-the-line, low-cost-trial], weight: core, status: source-faithful }
 
   # ── 交辦給 AI ──
-  - { id: cap.solo.order-five-fields,     from: ai-solo-company, serves: [translate-order], weight: core, status: verified }
-  - { id: cap.solo.role-contract,         from: ai-solo-company, serves: [build-fleet, translate-order], weight: core, status: verified }
-  - { id: cap.solo.mvo-fleet,             from: ai-solo-company, serves: [build-fleet], weight: core, status: verified }
-  - { id: cap.solo.relay-24h,             from: ai-solo-company, serves: [build-fleet], weight: supporting, status: verified }
+  - { id: cap.solo.order-five-fields,     from: ai-solo-company, serves: [translate-order], weight: core, status: source-faithful }
+  - { id: cap.solo.role-contract,         from: ai-solo-company, serves: [build-fleet, translate-order], weight: core, status: source-faithful }
+  - { id: cap.solo.mvo-fleet,             from: ai-solo-company, serves: [build-fleet], weight: core, status: source-faithful }
+  - { id: cap.solo.relay-24h,             from: ai-solo-company, serves: [build-fleet], weight: supporting, status: source-faithful }
 
   # ── 系統化 ──
-  - { id: cap.solo.sop-middleware,        from: ai-solo-company, serves: [systemize-repetition], weight: core, status: verified }
-  - { id: cap.solo.automation-frontline,  from: ai-solo-company, serves: [systemize-repetition], weight: core, status: verified }
-  - { id: cap.solo.three-stations,        from: ai-solo-company, serves: [systemize-repetition, hold-the-line], weight: core, status: verified }
+  - { id: cap.solo.sop-middleware,        from: ai-solo-company, serves: [systemize-repetition], weight: core, status: source-faithful }
+  - { id: cap.solo.automation-frontline,  from: ai-solo-company, serves: [systemize-repetition], weight: core, status: source-faithful }
+  - { id: cap.solo.three-stations,        from: ai-solo-company, serves: [systemize-repetition, hold-the-line], weight: core, status: source-faithful }
 
   # ── 定位與路徑 ──
-  - { id: cap.solo.one-piece-define,      from: ai-solo-company, serves: [define-one-piece], weight: core, status: verified }
-  - { id: cap.solo.position-ladder,       from: ai-solo-company, serves: [find-order, define-one-piece], weight: core, status: verified }
-  - { id: cap.solo.six-stage-map,         from: ai-solo-company, serves: [locate-stage], weight: core, status: verified }
-  - { id: cap.solo.second-curve,          from: ai-solo-company, serves: [try-second-curve], weight: core, status: verified }
+  - { id: cap.solo.one-piece-define,      from: ai-solo-company, serves: [define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.position-ladder,       from: ai-solo-company, serves: [find-order, define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.six-stage-map,         from: ai-solo-company, serves: [locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.second-curve,          from: ai-solo-company, serves: [try-second-curve], weight: core, status: source-faithful }
 
   # ── 人要守住的部分 ──
   - { id: cap.solo.human-reserve,         from: ai-solo-company, serves: [hold-the-line], weight: core, status: needs_review }
   - { id: cap.solo.pricing-human,         from: ai-solo-company, serves: [hold-the-line], weight: supporting, status: needs_review }
 
   # ── 動起來 ──
-  - { id: cap.solo.first-domino,          from: ai-solo-company, serves: [start-today], weight: core, status: verified }
+  - { id: cap.solo.first-domino,          from: ai-solo-company, serves: [start-today], weight: core, status: source-faithful }
 
 # ── 候選書單（還沒讀，只是閱讀方向。優先序由 coverage.md 的缺口決定）──
 candidates:

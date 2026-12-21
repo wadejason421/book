@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.reversibility | revision: 2 | status: active -->
 <!-- 來源: Ch7 pp.144–162；Ch10 pp.216–236；Ch12 pp.261–279；附錄 pp.293–310 第七部分 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 可逆性決策與出航前安全檢查：先模擬、再試錯、最後才承擔不可逆成本
 

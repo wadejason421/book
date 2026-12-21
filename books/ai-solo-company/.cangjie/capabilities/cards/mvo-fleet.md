@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.mvo-fleet | revision: 2 | status: active -->
 <!-- 來源: Ch7 虛擬艦隊 pp.144–162；Ch6 低成本試航 pp.110–143（五條工作線） -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # MVO 四部門：編制不是為了做更多事，每個角色綁定一種它負責擋下的風險
 

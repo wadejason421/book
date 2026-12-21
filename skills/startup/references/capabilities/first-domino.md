@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.first-domino | revision: 2 | status: active -->
 <!-- 來源: Ch12 你已經準備好了 pp.261–279；前言 OPENING pp.008–013；Ch9 pp.183–214 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 第一顆骨牌：從卡住到動起來
 

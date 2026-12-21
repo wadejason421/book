@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.relay-24h | revision: 2 | status: active -->
 <!-- 來源: Ch7 虛擬艦隊 pp.144–162（WEDO 官網改版）；附錄 pp.293–310 第五部分 -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 24 小時接力與三分鐘版本會議：把角色排成一天四班，隔天用一場固定格式的會收斂
 

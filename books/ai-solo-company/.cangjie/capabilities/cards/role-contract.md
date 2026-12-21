@@ -1,6 +1,6 @@
 <!-- capability_id: cap.solo.role-contract | revision: 2 | status: active -->
 <!-- 來源: Ch7 虛擬艦隊 pp.144–162；附錄 虛擬艦隊啟動手冊 pp.293–310（第三、四部分） -->
-<!-- 驗證: verified | 素材為二手整理稿 -->
+<!-- 驗證: source-faithful（忠實重建；≠ 有效性已驗證） | 素材為二手整理稿 -->
 
 # 角色說明書與派任合約：用「任命一個角色」取代「問 AI」，邊界與交付定義寫在開工之前
 
