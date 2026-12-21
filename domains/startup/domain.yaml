@@ -2,61 +2,109 @@ slug: startup
 name: 創業
 question: "一個人或小團隊，如何用 AI 把『想法 → 可收錢的產品』這段路縮短，且不做出沒人要的東西？"
 
-# ── 這個 agent 要能完成的任務。先列，再去找書填能力卡。──────────
+# ── 任務清單不預先畫定（CLAUDE.md 規則 8）────────────────────
+# 每個 job 都要有 from，指回某本書的某一章頁。書點名什麼任務，
+# 這裡才有什麼任務。不寫 out_of_scope——邊界由累積的任務自然浮現。
 jobs:
-  - id: validate-idea
-    name: 驗證點子值不值得做
-  - id: ai-leverage
-    name: 判斷哪些環節交給 AI、哪些外包、哪些自己做
-  - id: customer-interview
-    name: 做市場驗證而不自欺（訪談、落地頁、假性需求測試）
-  - id: mvp-scope
-    name: 決定 MVP 做到哪、什麼刻意不做
-  - id: pricing
-    name: 定價與拿到第一批付費
-  - id: pivot-or-stop
-    name: 判斷該轉向還是停損
-  - id: solo-ops
-    name: 一人／小團隊的運作節奏與分工
-  - id: start-now
-    name: 從「卡住想很久」到真的動起來
-    added_by: ai-solo-company    # 讀到這本書才發現漏了這項
-
-out_of_scope:
-  - 募資、估值與股權結構
-  - AI 模型技術選型與工程實作
-  - 公司登記、稅務、法務
+  - id: find-order
+    name: 什麼都做得出來，但不知道哪一件值得繼續做
+    from: { book: ai-solo-company, at: "ch1 p.022–030 失序海域的生存法則" }
+  - id: ship-first
+    name: 做不完、不敢交，先把它交出去
+    from: { book: ai-solo-company, at: "ch2 p.031–042 先交付、再優化" }
+  - id: define-one-piece
+    name: 定義「不盯著也會動」的那個東西
+    from: { book: ai-solo-company, at: "ch3 p.043–060 定義你的 ONE PIECE" }
+  - id: translate-order
+    name: 把模糊的想法翻成 AI 不會誤解的指令
+    from: { book: ai-solo-company, at: "ch4 p.062–078 傳令，而不是溝通" }
+  - id: test-pain
+    name: 分辨腦補出來的需求與真的痛點
+    from: { book: ai-solo-company, at: "ch5 p.079–109 船長的望遠鏡" }
+  - id: low-cost-trial
+    name: 用賠得起的成本試一個假設，並知道何時撤
+    from: { book: ai-solo-company, at: "ch6 p.110–143 低成本試航" }
+  - id: build-fleet
+    name: 把 AI 編成一組角色，而不是一個萬能助理
+    from: { book: ai-solo-company, at: "ch7 p.144–162 把 AI 變成你的虛擬艦隊" }
+  - id: systemize-repetition
+    name: 把每天重複做的事變成系統，而不是每天重做
+    from: { book: ai-solo-company, at: "ch8 p.163–182 一人公司的瓶頸是重複勞動" }
+  - id: locate-stage
+    name: 判斷現在在哪一階段、下一步該做什麼
+    from: { book: ai-solo-company, at: "ch9 p.183–214 一人公司戰略地圖（六階段獲利路徑）" }
+  - id: hold-the-line
+    name: 決定哪些決策永遠不交出去
+    from: { book: ai-solo-company, at: "ch10 p.215–236 當 AI 胡說八道時，就是你的價值所在" }
+  - id: try-second-curve
+    name: 在本業還活著時試第二條曲線，並知道何時停
+    from: { book: ai-solo-company, at: "ch11 p.237–260 船長的備案：一人公司的第二條曲線" }
+  - id: start-today
+    name: 從「想很久」到今天就留下第一個痕跡
+    from: { book: ai-solo-company, at: "ch12 p.261–279 你已經準備好了" }
 
 # ── 從各本書挑進來的能力卡。讀一本加一批。────────────────────
 # 格式：
 #   - id: cap.<book>.<capability>        倉頡產出的穩定 ID
-#     from: <book-slug>                  books/<book-slug>/
+#     from: <book-slug>                  卡在 books/<book-slug>/.cangjie/capabilities/cards/
 #     serves: [job-id, ...]              支撐哪些任務
 #     weight: core | supporting | contrarian
+#     status: verified | needs_review    三重驗證結果
 capabilities:
-  - { id: cap.solo.pain-telescope,    from: ai-solo-company, serves: [validate-idea, customer-interview, pivot-or-stop], weight: core }
-  - { id: cap.solo.sop-middleware,    from: ai-solo-company, serves: [ai-leverage, solo-ops], weight: core }
-  - { id: cap.solo.human-reserve,     from: ai-solo-company, serves: [ai-leverage], weight: core }
-  - { id: cap.solo.ship-it-first,     from: ai-solo-company, serves: [mvp-scope, customer-interview], weight: core }
-  - { id: cap.solo.lifeboat-loop,     from: ai-solo-company, serves: [mvp-scope], weight: core }
-  - { id: cap.solo.one-piece-stages,  from: ai-solo-company, serves: [pricing, validate-idea], weight: core }
-  - { id: cap.solo.second-curve,      from: ai-solo-company, serves: [pivot-or-stop], weight: core }
-  - { id: cap.solo.mvo-fleet,         from: ai-solo-company, serves: [solo-ops], weight: core }
-  - { id: cap.solo.first-domino,      from: ai-solo-company, serves: [start-now], weight: core }
-  - { id: cap.solo.captain-position,  from: ai-solo-company, serves: [start-now, solo-ops], weight: supporting }
-  - { id: cap.solo.order-not-chat,    from: ai-solo-company, serves: [ai-leverage, solo-ops], weight: supporting }
-  - { id: cap.solo.six-stage-map,     from: ai-solo-company, serves: [solo-ops, pricing, validate-idea], weight: supporting }
+  # ── 找痛點 ──
+  - { id: cap.solo.pain-cost-test,        from: ai-solo-company, serves: [test-pain], weight: core, status: verified }
+  - { id: cap.solo.pain-3rounds,          from: ai-solo-company, serves: [test-pain, define-one-piece], weight: core, status: verified }
+  - { id: cap.solo.feedback-filter,       from: ai-solo-company, serves: [test-pain, locate-stage], weight: core, status: verified }
+  - { id: cap.solo.discovery-threshold,   from: ai-solo-company, serves: [test-pain, locate-stage], weight: supporting, status: needs_review }
 
-# ── 候選書單（還沒讀，只是閱讀方向）──────────────────────────
+  # ── 交付 ──
+  - { id: cap.solo.ship-it-first,         from: ai-solo-company, serves: [ship-first], weight: core, status: verified }
+  - { id: cap.solo.harbor-check,          from: ai-solo-company, serves: [ship-first], weight: core, status: verified }
+  - { id: cap.solo.rejectable-version,    from: ai-solo-company, serves: [ship-first], weight: core, status: verified }
+  - { id: cap.solo.prototype-standard,    from: ai-solo-company, serves: [ship-first, locate-stage], weight: core, status: verified }
+
+  # ── 試錯與撤退 ──
+  - { id: cap.solo.lifeboat-loop,         from: ai-solo-company, serves: [low-cost-trial], weight: core, status: verified }
+  - { id: cap.solo.stop-signals,          from: ai-solo-company, serves: [low-cost-trial, try-second-curve], weight: core, status: verified }
+  - { id: cap.solo.experiment-guardrails, from: ai-solo-company, serves: [try-second-curve, low-cost-trial], weight: core, status: verified }
+  - { id: cap.solo.reversibility,         from: ai-solo-company, serves: [hold-the-line, low-cost-trial], weight: core, status: verified }
+
+  # ── 交辦給 AI ──
+  - { id: cap.solo.order-five-fields,     from: ai-solo-company, serves: [translate-order], weight: core, status: verified }
+  - { id: cap.solo.role-contract,         from: ai-solo-company, serves: [build-fleet, translate-order], weight: core, status: verified }
+  - { id: cap.solo.mvo-fleet,             from: ai-solo-company, serves: [build-fleet], weight: core, status: verified }
+  - { id: cap.solo.relay-24h,             from: ai-solo-company, serves: [build-fleet], weight: supporting, status: verified }
+
+  # ── 系統化 ──
+  - { id: cap.solo.sop-middleware,        from: ai-solo-company, serves: [systemize-repetition], weight: core, status: verified }
+  - { id: cap.solo.automation-frontline,  from: ai-solo-company, serves: [systemize-repetition], weight: core, status: verified }
+  - { id: cap.solo.three-stations,        from: ai-solo-company, serves: [systemize-repetition, hold-the-line], weight: core, status: verified }
+
+  # ── 定位與路徑 ──
+  - { id: cap.solo.one-piece-define,      from: ai-solo-company, serves: [define-one-piece], weight: core, status: verified }
+  - { id: cap.solo.position-ladder,       from: ai-solo-company, serves: [find-order, define-one-piece], weight: core, status: verified }
+  - { id: cap.solo.six-stage-map,         from: ai-solo-company, serves: [locate-stage], weight: core, status: verified }
+  - { id: cap.solo.second-curve,          from: ai-solo-company, serves: [try-second-curve], weight: core, status: verified }
+
+  # ── 人要守住的部分 ──
+  - { id: cap.solo.human-reserve,         from: ai-solo-company, serves: [hold-the-line], weight: core, status: needs_review }
+  - { id: cap.solo.pricing-human,         from: ai-solo-company, serves: [hold-the-line], weight: supporting, status: needs_review }
+
+  # ── 動起來 ──
+  - { id: cap.solo.first-domino,          from: ai-solo-company, serves: [start-today], weight: core, status: verified }
+
+# ── 候選書單（還沒讀，只是閱讀方向。優先序由 coverage.md 的缺口決定）──
 candidates:
-  - { title: "The Mom Test", gap: "customer-interview（訪談怎麼問才不會得到客套話）", priority: 1 }
-  - { title: "定價主題（待選書）", gap: "pricing（怎麼訂出那個數字）", priority: 2 }
-  - { title: "Zero to One", gap: "validate-idea（反面觀點：差異化與市場選擇）", priority: 3 }
+  - { title: "The Mom Test", gap: "test-pain：目前四張卡全部來自同一本書，且訪談怎麼問沒人教", priority: 1 }
+  - { title: "定價主題（待選書）", gap: "沒有任何 job 談定價——本書只把定價當『不可外包的決策』，沒給方法", priority: 2 }
+  - { title: "Zero to One", gap: "conflict 候選：本書主張『先交付再優化』，Thiel 主張差異化優先", priority: 3 }
   - { title: "The Lean Startup", gap: "與本書高度重疊，優先度低" }
 
 status:
-  skill_version: "0.2.0"
+  skill_version: "0.3.0"
   books: 1
-  capabilities: 12
-  coverage: "6/8 full, 2/8 partial"
-  last_assembled: "2026-12-18"
+  capabilities: 26
+  jobs: 12
+  pipeline: "cangjie v2.5.0 階段 0／1／1.5／2／3／4；1.6 與 5 故意跳過（不出單書 skill）"
+  caveat: "素材為逐章重點整理稿，非原書逐字稿；驗證只確認『忠實重建整理稿所述做法且機制完整』，不代表現實有效"
+  last_assembled: "2026-12-21"

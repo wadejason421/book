@@ -26,15 +26,21 @@
 
 ## 現在有多強
 
-| 領域 | 書 | 能力卡 | 任務覆蓋 | skill 版本 |
-|---|---|---|---|---|
-| [創業 `startup`](domains/startup/) | 1 | 12 | 6/8 ✅ ＋2/8 🟡 | 0.2.0 |
+| 領域 | 書 | 能力卡 | 任務 | 覆蓋 | skill 版本 |
+|---|---|---|---|---|---|
+| [創業 `startup`](domains/startup/) | 1 | 26 | 12 | 10/12 有 3 張以上卡；`find-order`、`start-today` 各只有 1 張 | 0.3.0 |
+
+> 任務不是先列好再找書填，是從書裡長出來的——`domain.yaml` 的每個 job 都指得回某一章。
+> 還缺什麼、下一本該讀什麼，看 [`domains/startup/coverage.md`](domains/startup/coverage.md)。
 
 ### 書架
 
 | 書 | 頁 | 能力卡 | 投影片 | 餵給 |
 |---|---|---|---|---|
-| [AI 時代的一人公司經營學](books/ai-solo-company/) · 洪德明 | 310 | 12 | [13 頁](https://claude.ai/artifact/EJwE6GFggjBBo6y8PaDQ3Z) | startup |
+| [AI 時代的一人公司經營學](books/ai-solo-company/) · 洪德明 | 310 | 26 | [13 頁](https://claude.ai/artifact/EJwE6GFggjBBo6y8PaDQ3Z) | startup |
+
+素材是逐章重點整理稿，不是原書逐字稿；驗證只確認「忠實重建整理稿所述的做法」，
+不代表這套做法在現實中有效。詳見 [`coverage.md` 的驗證狀態](domains/startup/coverage.md)。
 
 ## 三層各放什麼
 
@@ -44,12 +50,17 @@
 books/<書名-slug>/
 ├── source/              ← 你丟這裡：PDF、EPUB、劃線匯出、逐字稿
 ├── notes.md             ← 你的筆記（可選，有寫更好）
-├── BOOK_OVERVIEW.md     ← 倉頡：整書理解
+├── SOURCES.md           ← 素材從哪來、是全文還是整理稿
+├── BOOK_OVERVIEW.md     ← 倉頡階段 0：整書理解
+├── candidates/          ← 倉頡階段 1：五路提取的候選（框架／原則／案例／反例／術語）
+├── coverage-audit.md    ← 倉頡階段 1.5：三重驗證的分流結果
+├── rejected/            ← 被淘汰的內容與理由（不准偷渡回投影片）
+├── GLOSSARY.md          ← 倉頡階段 3：術語表
 ├── deck.md              ← 投影片事實源（12 頁，渲染成投影片給人看）
-└── .cangjie/            ← 倉頡：能力卡（別手改）
+└── .cangjie/            ← 倉頡階段 2：能力卡（別手改）
     └── capabilities/
         ├── verified.yaml
-        └── cards/*.md   每張卡有穩定 ID，例如 cap.naval.acceptance
+        └── cards/*.md   每張卡有穩定 ID，例如 cap.solo.pain-cost-test
 ```
 
 還沒分類的先丟 `books/_inbox/`。底線開頭的資料夾不納入組裝。
@@ -88,23 +99,29 @@ python3 .claude/skills/cangjie-skill/scripts/cangjie.py doctor
 倉頡（[cangjie-skill](https://github.com/kangarooking/cangjie-skill)）掛在 `.claude/skills/`，
 在這個 repo 裡工作時 Claude Code 會自動載入。
 
-### 1. 加一本書
+### 1. 加一本書（整套流程都在 skill 裡）
 
 ```bash
 mkdir -p books/<slug>/source
-# 把 PDF / EPUB / 逐字稿丟進 source/
+# 把 PDF / EPUB / 逐字稿 / 整理稿丟進 source/
 ```
 
-### 2. 讓倉頡抽能力卡
+然後一句話就好：
 
 ```text
-請用 cangjie-skill 把這本書蒸餾成能力卡：books/<slug>/source/<檔名>
-輸出到 books/<slug>/
+用 add-book 加這本書：books/<slug>/
 ```
 
-倉頡會先給你整書理解請你確認，再跑並行提取與三重驗證。不要跳過確認。
+`.claude/skills/add-book/` 會帶著跑完整條流水線，不用自己記步驟。它規定了：
 
-### 2.5 做成投影片（看懂這本書在幹嘛）
+| | |
+|---|---|
+| **必跑** | 階段 0 整書理解 → 1 五路並行提取 → 1.5 三重驗證 → 2 能力卡 → 3 術語表 → 4 盲測 |
+| **故意跳過** | 階段 1.6 晉級門、階段 5 編譯交付——我們不要單書 skill，卡要併進領域再出貨 |
+| **會停下來問你** | 素材不足時／階段 1.5 分流完／`deck.md` 寫完／出貨前，共四次 |
+| **接著做** | 掛進 `domains/`、重算 `coverage.md`、`skills/` 版本 +1、寫 CHANGELOG、產投影片 |
+
+### 2. 只想做投影片
 
 ```text
 用 book-deck 幫 books/<slug>/ 做投影片
@@ -112,25 +129,16 @@ mkdir -p books/<slug>/source
 
 產出 `books/<slug>/deck.md`（12 頁固定結構：這本書在幹嘛 → 骨架 →
 核心主張 → 框架 → 判準 → 反例 → 哪裡不要全信），確認後渲染成可看可分享的投影片。
+**投影片不准超出素材**——被淘汰（`rejected/`）的內容不要偷渡回來。
 
-### 3. 組進領域
-
-```text
-把 books/<slug>/ 的能力卡組進 domains/startup/，
-更新 domain.yaml 與 coverage.md，標出還缺什麼。
-```
-
-### 4. 重新編譯 skill
-
-```text
-依 domains/startup/ 重新生成 skills/startup/，版本 +1，寫 CHANGELOG。
-```
-
-### 5. 問下一本該讀什麼
+### 3. 問下一本該讀什麼
 
 ```text
 看 domains/startup/coverage.md 的缺口，建議下一本書。
 ```
+
+優先序：`conflict`（兩本書講相反的事）> `claimed-not-covered`（書點名了卻沒卡撐）
+> `single-source`（只有一本書講）。
 
 ## 開新領域
 
@@ -138,13 +146,19 @@ mkdir -p books/<slug>/source
 mkdir -p domains/<slug> skills/<slug>/references
 ```
 
-照 `domains/startup/domain.yaml` 的格式寫：先列 `jobs`（這個 agent 要能完成什麼），
-`capabilities` 先留空，之後讀到書再往裡填。
+照 `domains/startup/domain.yaml` 的格式寫，但**不要先列 `jobs`**。
+
+任務清單不預先畫定（`CLAUDE.md` 規則 8）：每個 job 都要有 `from` 指回某本書的某一章頁，
+書點名什麼任務，領域才有什麼任務。先憑常識列一份清單再找書填，
+會把後面的書往猜出來的框裡塞。也不寫 `out_of_scope`——邊界由累積的任務自然浮現。
+
+所以開新領域時 `jobs` 和 `capabilities` 都是空的，讀第一本書才一起長出來。
 
 ## 分工
 
 | | 做什麼 |
 |---|---|
-| **cangjie-skill** | 一本書 → 能力卡（已經很成熟，不要重造） |
-| **book-deck** | 一本書 → 12 頁投影片（本 repo 自帶，`.claude/skills/book-deck/`） |
-| **這個 repo** | 能力卡 → 跨書的領域 agent（倉頡不做這段） |
+| **cangjie-skill** | 一本書 → 能力卡（別人的，`.claude/skills/cangjie-skill/`，submodule，不要重造）|
+| **add-book** | 整條流水線的指揮稿：哪幾階段必跑、哪兩個故意跳、哪四處要停下來問人（本 repo 自帶）|
+| **book-deck** | 一本書 → 12 頁投影片（本 repo 自帶）|
+| **這個 repo** | 能力卡 → 跨書的領域 agent（倉頡不做這段）|
