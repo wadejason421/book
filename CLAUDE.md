@@ -15,6 +15,10 @@
    不要用相近的能力卡硬湊。缺口就是下一本書的挑選依據。
 6. **衝突要保留**：兩本書講相反的事，在 `coverage.md` 記下雙方主張與適用條件，不要折衷。
 7. 底線開頭的資料夾（`_inbox`）不納入組裝。
+8. **領域的任務清單不預先畫定**。`domains/*/domain.yaml` 的每個 job 都要有 `from`
+   指回某本書的某一章頁——書點名什麼任務，領域才有什麼任務。不要先憑常識列一份
+   清單再找書填，那會把後面的書往猜出來的框裡塞。也不要寫 `out_of_scope`：
+   邊界由累積的任務自然浮現。
 
 ## SKILL.md 的要求
 
@@ -23,11 +27,18 @@
 - 寫「怎麼做」的流程與判準，不要寫讀後感
 - 每次重新編譯都要更新 `CHANGELOG.md`，寫明哪本書帶來哪個改變
 
-## 加一本書的標準動作
+## 加一本書
 
-1. 確認 `books/<slug>/source/` 有文本 → 用 cangjie-skill 蒸餾出能力卡
-2. 用 book-deck 產 `books/<slug>/deck.md`（給人看的 12 頁），確認後渲染成投影片
-3. 把相關能力卡加進 `domains/<domain>/domain.yaml`（一張卡可被多個領域引用）
-4. 重算 `coverage.md`：任務 × 能力矩陣 + 缺口
-5. 重新編譯 `skills/<domain>/`，版本 +1，寫 CHANGELOG
-6. 更新 README.md 的「現在有多強」表格，並回頭更新 deck.md 第 11 頁
+完整流程寫在 `.claude/skills/add-book/`，要做這件事就載入那個 skill，不要憑印象做。
+
+摘要（細節看 skill）：
+
+1. 確認 `books/<slug>/source/` 有文本 → 用 cangjie-skill 跑階段 0、1、1.5、2、3、4
+   （**1.6 和 5 故意跳過**，因為我們不要單書 skill）
+2. 階段 1.5 分流完要停下來，把通過／參考／待查／淘汰四類給使用者看
+3. 把卡掛進 `domains/<領域>/domain.yaml`，任務從書裡長出來（見規則 8）
+4. 重算 `coverage.md`：四種缺口 `claimed-not-covered` / `card-orphan` /
+   `single-source` / `conflict`，每種附證據
+5. 重新編譯 `skills/<領域>/`，版本 +1，CHANGELOG 寫明哪本書帶來哪個改變、
+   **以及這批卡的驗證狀態**
+6. 用 book-deck 產投影片，更新 README 與既有投影片會過期的頁
