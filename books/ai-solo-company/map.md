@@ -303,4 +303,4 @@ flowchart TB
 ## 每一章的細節
 
 - 章節筆記（人和 AI 都看）：[`notes/chapter-notes/`](notes/chapter-notes/)
-- 每一章的圖解（給你看）：`chapters/`（進行中）
+- 每一章的圖解（給你看）：[`chapters/`](chapters/) —— 十二章全有
