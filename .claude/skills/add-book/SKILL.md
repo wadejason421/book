@@ -122,9 +122,9 @@ capabilities:
 3. 版本 +1，`CHANGELOG.md` 寫明：**哪本書帶來哪個改變**、**哪些缺口還在**、
    **這批卡的驗證狀態**。
 4. `README.md` 的「現在有多強」表與書架表更新。
-5. 用 `book-deck` skill 產 `books/<slug>/deck.md`，確認後渲染，
-   回填連結到 deck.md 第一行與 README 書架表。
-6. 回頭更新既有投影片裡會過期的那幾頁（書的第 12 頁、架構的狀態頁）。
+5. 用 `book-deck` skill 產 `books/<slug>/deck/`，看過一遍把 errors 修到零，
+   原始檔存回 repo，入口寫進書的 `README.md` 與 `map.md`。
+6. 回頭更新既有投影片裡會過期的那幾頁（最後一頁的能力卡數字、架構的狀態頁）。
 
 ## 四個停下來問人的點
 
