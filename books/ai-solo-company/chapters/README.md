@@ -24,37 +24,77 @@
 
 ---
 
-## 顏色怎麼看：只有四個
+## 顏色怎麼看
 
-<mark>看到黃色，就是要你自己想的地方。</mark>
+兩個通道，各做一件事。**底色說「這塊歸誰管」，框線說「要不要往下走」**。
 
-| | 意思 | 用在哪 |
+### 底色：只有三個，橘 → 藍 → 紫
+
+| 底色 | 誰 | 出錯誰承擔 |
 |---|---|---|
-| 🟨 **黃** | **先看這裡** | 重點、樞紐、你要自己決定的事 |
-| ⬜ **灰** | 一般 | 其他步驟、交給 AI 做的事 |
-| 🟩 **綠 ✓** | 過關 | 可以往下走 |
-| 🟥 **紅 ✗** | 停 | 放棄或退回 |
+| 🟧 **橘** | **人的** | 你 |
+| 🟦 **藍** | **人＋AI** | 你出判斷，AI 放大 |
+| 🟪 **紫** | **AI 的** | 交出去做 |
 
-**三條用色規矩**：
+橘到紫是暖色到冷色，**顏色愈冷，你管得愈少**。
+不屬於任何一層的（起點、結果、一般步驟）用灰白。
 
-1. **一張圖最多三個顏色**。黃一定有，其他挑著用。
-2. **綠和紅一定配 ✓ 和 ✗**。紅綠色盲是最常見的色覺缺陷（男性最高估到 8%），
-   所以顏色不能是唯一的線索。
-3. **一張圖裡的黃色只能代表一件事**。全部黃的方塊必須同一類
-   （都是「你要自己決定的」），不然黃就失去意義。滿滿都是重點，等於沒有重點。
+### 框線：說狀態，不佔顏色
+
+| 框線 | 意思 |
+|---|---|
+| **粗黑框** | 先看這塊 |
+| 細框 | 普通 |
+| 綠框 ✓ | 過關，往下走 |
+| 紅框 ✗ | 停，放棄或退回 |
+
+### 🟨 黃螢光：最核心的那一塊
+
+一張圖最多一個，而且只給**不屬於任何一層**的節點（主問題、總結）。
+正文裡的 `<mark>螢光底</mark>` 是同一個意思。
+
+---
+
+### 為什麼這樣分（不是隨便配的）
+
+| 做法 | 根據 |
+|---|---|
+| 顏色只做分類，強調改用框線 | 設計指南說：**用新的色相表示強調，會被讀成「另一個類別」**。而且有研究指出多類別的圖再疊強調色，會損失類別辨識度 |
+| 橘藍紫這三個色 | 取自 Okabe-Ito 色盲安全配色（2011 年 Nature Methods 推廣）的淡化版 |
+| 綠紅一定配 ✓ ✗ | 紅綠色盲是最常見的色覺缺陷，男性最高估到 8%。顏色不能是唯一線索 |
+| 一張圖最多三個底色 | 給一般讀者的建議上限是 4 色，理由是留出短期記憶空間 |
+
+### 三條用色規矩
+
+1. **底色永遠只有橘藍紫加灰白**。不要為了好看新增顏色。
+2. **黃螢光一張圖最多一個**。滿滿都是重點，等於沒有重點。
+3. **綠紅只當框線，不當底色**。它們講的是結果，不是類別。
 
 <details>
 <summary>色碼（畫新圖時複製這段）</summary>
 
 ```
-classDef key   fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
-classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
-classDef go    fill:#BCD9B2,stroke:#2E5A24,stroke-width:3px,color:#132B0D
-classDef stop  fill:#FBE0DC,stroke:#B33A22,stroke-width:3px,color:#4A1409
+classDef human fill:#F8DFAE,stroke:#B37C00,stroke-width:2px,color:#3A2800
+classDef both  fill:#CBE5F7,stroke:#2C7CA8,stroke-width:2px,color:#0A2B3D
+classDef ai    fill:#F0D5E4,stroke:#9B4E78,stroke-width:2px,color:#3D0F29
+classDef none  fill:#F4F4F1,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+classDef core  fill:#FFE94A,stroke:#1A1A1A,stroke-width:4px,color:#1A1A1A
+classDef go    fill:#F4F4F1,stroke:#2E5A24,stroke-width:4px,color:#132B0D
+classDef stop  fill:#F4F4F1,stroke:#B33A22,stroke-width:4px,color:#4A1409
 ```
 
+要「某一層＋粗黑框」就另外定義一個完整的 classDef，例如紫底黑框：
+
+```
+classDef aiHot fill:#F0D5E4,stroke:#1A1A1A,stroke-width:4px,color:#3D0F29
+```
+
+⚠️ mermaid **不吃** `class X ai,hot` 這種疊加寫法，實測會讓樣式整個失效。
+
+框的底色（subgraph）用更淡的版本：
+橘 `#FDF4E4`／藍 `#EDF6FC`／紫 `#FAF0F6`／灰 `#F8F8F6`。
+
 每個顏色都寫死了文字色，所以淺色、深色模式都讀得到。
-綠的邊框深、紅的底色淺，明暗差得出來。
 </details>
 
 ### 正文的重點怎麼標
@@ -66,6 +106,8 @@ GitHub 會把自訂的文字顏色剝掉，所以**紅字做不到**。能用的
 | 螢光黃底 | `<mark>這句話</mark>` |
 | 一般強調 | `**粗體**` |
 | 警告 | `⚠️ **粗體**` |
+
+一份文件標三處就好。
 
 ---
 
