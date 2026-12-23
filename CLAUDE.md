@@ -6,8 +6,8 @@
 ## 不可違反
 
 1. **不要憑記憶蒸餾**。`books/<slug>/source/` 沒有文本就停下來問，不要用訓練記憶補書的內容。
-2. **投影片不准超出素材**：`deck.md` 的每一頁都只能用 `books/<slug>/` 既有產出，
-   被倉頡淘汰（`rejected/`）的內容不要偷渡回投影片。
+2. **投影片不准超出素材**：投影片的每一頁都只能用 `books/<slug>/` 既有產出，
+   被倉頡淘汰（`archive/rejected/`）的內容不要偷渡回投影片。
 3. **不要改使用者的原料**：`books/*/source/` 與 `books/*/notes.md` 只讀不寫。
 4. **能力卡要可追溯**：`domains/*/domain.yaml` 的每個 capability 都要能指回
    `books/<slug>/.cangjie/capabilities/cards/<slug>.md`。指不到的不要寫進 domain。

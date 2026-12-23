@@ -4,9 +4,78 @@
 
 ---
 
-## 一句話
+## 顏色怎麼看
+
+下面每張圖都用同一套顏色。**看顏色就知道這塊歸誰管**：
+
+| 顏色 | 意思 |
+|---|---|
+| 🟫 土黃 | **人的**——不能外包，出錯你承擔 |
+| 🟪 紫 | **人＋AI 一起**——你出判斷，AI 放大 |
+| 🟦 藍 | **AI 的**——交出去做 |
+| ⬛ 深藍實心 | **樞紐**——先看這塊 |
+| 🟩 綠 / 🟥 紅 | 過關 / 停下來 |
+
+---
+
+## 怎麼讀這本書：四步，照順序
+
+讀之前先裝兩樣東西進腦袋——**一個核心思想、一個框架**。
+裝好了，後面十二章就都有地方放。
+
+```mermaid
+flowchart LR
+    T1["<b>第 1 步</b><br/>裝一個核心思想<br/><br/>只有『決定』<br/>不能外包"]
+    T2["<b>第 2 步</b><br/>裝一個框架<br/><br/>Solo OS<br/>四層"]
+    T3["<b>第 3 步</b><br/>看四個 PART<br/>怎麼蓋這四層<br/><br/>蓋完回到第一層"]
+    T4["<b>第 4 步</b><br/>用第 9 章<br/>當裝配圖<br/><br/>找自己在哪一站"]
+
+    T1 --> T2 --> T3 --> T4
+
+    classDef core fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
+    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
+    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
+    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
+    class T1 core
+    class T2 human
+    class T3 mid
+    class T4 ai
+```
+
+### 第 1 步｜核心思想，一句話
 
 > **不押身家、不賣體力，把執行留給 AI，把決定留給自己。**
+
+為什麼是這句？因為 AI 把「執行」變便宜了，**瓶頸就整個移到「判斷」**。
+能外包的全外包之後，剩下那件不能外包的，才是你的公司。
+
+這句話你記住，十二章每一章都是它的延伸。
+
+### 第 2 步｜框架，一個櫃子四層
+
+作者在結語把這件事畫成一套「Solo OS」（第 282 頁）：
+
+| 層 | 誰做 | 做什麼 |
+|---|---|---|
+| ① **船長** | 你 | 決策與風險 |
+| ② **中介層** | 你＋AI | 放大判斷 |
+| ③ **執行層** | AI | 完成任務 |
+| ④ **系統** | 工具 | 記錄與優化 |
+
+> 工具改變時，你只需重新分配角色，不需要重新學習創業。
+
+這是個櫃子。**後面每看到一個方法，就問自己：它屬於哪一層？**
+答得出來，你就真的讀懂那一段了。
+
+### 第 3 步｜四個 PART 在依序蓋這四層
+
+往下看第一張圖。重點是它會**繞一圈回到第一層**。
+
+### 第 4 步｜第 9 章是裝配圖
+
+前八章是零件，第 9 章把零件裝起來。
+真的要動手的時候，從第 9 章的六階段找出**自己卡在哪一站**，
+再回頭翻那一站對應的章——這才是這本書的用法。
 
 ---
 
@@ -37,6 +106,18 @@ flowchart TB
 
     Q --> P1 --> P2 --> P3 --> P4
     P4 -.->|"守得住這一層，<br/>才有下一輪"| P1
+    classDef core fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
+    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
+    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
+    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
+    class Q core
+    class P1,P4 human
+    class P2 mid
+    class P3 ai
+    style S1 fill:#FBF4E6,stroke:#8A5F17,stroke-width:2px
+    style S2 fill:#F5F1F7,stroke:#6B4C7A,stroke-width:2px
+    style S3 fill:#EFF5F7,stroke:#2F5F6E,stroke-width:2px
+    style S4 fill:#FBF4E6,stroke:#8A5F17,stroke-width:3px
 ```
 
 **為什麼是這個順序？**
@@ -62,6 +143,8 @@ flowchart LR
     C2["<b>ch2</b> 先交付再優化<br/>完成是風險決策"]
     C3["<b>ch3</b> 定義 ONE PIECE<br/>能自己航行的引擎"]
     C1 -->|"站上去之後，<br/>最難的是結束"| C2 -->|"那到底<br/>該交付什麼？"| C3
+    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
+    class C1,C2,C3 human
 ```
 
 > ⬇︎ 知道要交付什麼了，**怎麼把這個判斷說給 AI 聽？**
@@ -74,6 +157,8 @@ flowchart LR
     C5["<b>ch5</b> 船長的望遠鏡<br/>痛點＝不解決的代價"]
     C6["<b>ch6</b> 低成本試航<br/>先定撤退條件"]
     C4 -->|"說得再清楚，<br/>要是假問題呢？"| C5 -->|"島嶼是真的，<br/>怎麼登陸？"| C6
+    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
+    class C4,C5,C6 mid
 ```
 
 > ⬇︎ 方向驗證完了，**誰來撐住每天的事？**
@@ -86,6 +171,10 @@ flowchart LR
     C8["<b>ch8</b> 瓶頸是重複勞動<br/>做對→留下→才自動化"]
     C9["<b>ch9</b> 六階段獲利路徑<br/>把零件裝起來的圖"]
     C7 -->|"有角色了，<br/>流程呢？"| C8 -->|"全部裝起來，<br/>從哪一步開始？"| C9
+    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
+    classDef core fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
+    class C7,C8 ai
+    class C9 core
 ```
 
 > ⬇︎ 路上 **AI 開始什麼都說得通**，怎麼辦？
@@ -98,6 +187,8 @@ flowchart LR
     C11["<b>ch11</b> 第二條曲線<br/>先寫停止條件"]
     C12["<b>ch12</b> 你已經準備好了<br/>第一顆骨牌，10 分鐘"]
     C10 -->|"這條路<br/>哪天走不動呢？"| C11 -->|"講完了，<br/>那你要不要開始？"| C12
+    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
+    class C10,C11,C12 human
 ```
 
 ---
@@ -117,6 +208,12 @@ flowchart LR
     S6["<b>⑥ 銷售引擎</b><br/>Sales Engine<br/><br/>靠結構成交<br/>不靠即時說服"]
 
     S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
+    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
+    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
+    class S1,S2 human
+    class S3,S4 ai
+    class S5,S6 mid
 ```
 
 **每一階段的放行條件**（答不出來就不要往下走）：
@@ -154,6 +251,12 @@ flowchart TB
 
     HUMAN -->|"把判斷寫成<br/>可執行的規格"| AI
     AI -->|"把結果交回來<br/>等你驗收"| HUMAN
+    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
+    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
+    class H1,H2,H3,H4 human
+    class A1,A2,A3,A4 ai
+    style HUMAN fill:#FBF4E6,stroke:#8A5F17,stroke-width:3px
+    style AI fill:#EFF5F7,stroke:#2F5F6E,stroke-width:2px
 ```
 
 **同一條線，七個章節的七種說法**：

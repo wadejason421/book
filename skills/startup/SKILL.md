@@ -211,5 +211,5 @@ AI 在這一步是翻譯官不是決策者：人負責「這值得救嗎」，AI
 ## 參考
 - `references/capabilities/` — 26 張能力卡（R/I/A1/A2/E/B）
 - `../../domains/startup/coverage.md` — 四種缺口與下一本該讀什麼
-- `../../books/ai-solo-company/GLOSSARY.md` — 術語表（含 4 個用詞的坑）
-- `../../books/ai-solo-company/deck.md` — 13 頁投影片，看懂整本書在幹嘛
+- `../../books/ai-solo-company/archive/GLOSSARY.md` — 術語表（含 4 個用詞的坑）
+- `../../books/ai-solo-company/map.md` — 全書骨架圖，看懂整本書在幹嘛
