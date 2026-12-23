@@ -10,35 +10,62 @@
 
 ---
 
-## 顏色怎麼看
+## 最重要的一條：先給核心，再長細節
 
-全書的圖共用同一套顏色。**看到顏色就知道這塊歸誰管**：
+每一層都照同一個順序走，**不要一上來就丟一堆東西**：
 
-| 顏色 | 意思 |
-|---|---|
-| 🟫 **土黃** | **人的**——不能外包，出錯你承擔 |
-| 🟪 **紫** | **人＋AI 一起**——你出判斷，AI 放大 |
-| 🟦 **藍** | **AI 的**——交出去做，做得再好也不累積判斷 |
-| ⬛ **深藍實心** | **樞紐**——整張圖的核心，先看這塊 |
-| 🟩 **綠** | **過關**——可以往下走 |
-| 🟥 **紅** | **停**——放棄、退回、不要往下走 |
-| ⬜ **米白** | 一般步驟 |
+| 這一層 | 先給什麼 | 才給什麼 |
+|---|---|---|
+| 整本書（`../map.md`） | 一句核心思想 → 一個框架 | 十二章怎麼串 |
+| **每一章**（這裡） | 一句話「這章在解什麼」→ 一張主圖 | 才拆細節 |
+| 每一張圖 | 黃色那塊 | 其他 |
+
+讀的人永遠知道「現在這個東西要掛在哪裡」，才不會看完更亂。
+
+---
+
+## 顏色怎麼看：只有四個
+
+<mark>看到黃色，就是要你自己想的地方。</mark>
+
+| | 意思 | 用在哪 |
+|---|---|---|
+| 🟨 **黃** | **先看這裡** | 重點、樞紐、你要自己決定的事 |
+| ⬜ **灰** | 一般 | 其他步驟、交給 AI 做的事 |
+| 🟩 **綠 ✓** | 過關 | 可以往下走 |
+| 🟥 **紅 ✗** | 停 | 放棄或退回 |
+
+**三條用色規矩**：
+
+1. **一張圖最多三個顏色**。黃一定有，其他挑著用。
+2. **綠和紅一定配 ✓ 和 ✗**。紅綠色盲是最常見的色覺缺陷（男性最高估到 8%），
+   所以顏色不能是唯一的線索。
+3. **一張圖裡的黃色只能代表一件事**。全部黃的方塊必須同一類
+   （都是「你要自己決定的」），不然黃就失去意義。滿滿都是重點，等於沒有重點。
 
 <details>
 <summary>色碼（畫新圖時複製這段）</summary>
 
 ```
-classDef core  fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
-classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-classDef mid   fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
-classDef ai    fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
-classDef pass  fill:#DCE9D5,stroke:#4A7340,stroke-width:2px,color:#1C2E16
-classDef stop  fill:#F5DAD5,stroke:#A3442F,stroke-width:2px,color:#45170E
-classDef plain fill:#F7F3EA,stroke:#857C68,stroke-width:1px,color:#0F2230
+classDef key   fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
+classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+classDef go    fill:#BCD9B2,stroke:#2E5A24,stroke-width:3px,color:#132B0D
+classDef stop  fill:#FBE0DC,stroke:#B33A22,stroke-width:3px,color:#4A1409
 ```
 
-每個顏色都寫死了文字色，所以在淺色和深色模式下都讀得到。
+每個顏色都寫死了文字色，所以淺色、深色模式都讀得到。
+綠的邊框深、紅的底色淺，明暗差得出來。
 </details>
+
+### 正文的重點怎麼標
+
+GitHub 會把自訂的文字顏色剝掉，所以**紅字做不到**。能用的只有三樣：
+
+| 想做什麼 | 怎麼寫 |
+|---|---|
+| 螢光黃底 | `<mark>這句話</mark>` |
+| 一般強調 | `**粗體**` |
+| 警告 | `⚠️ **粗體**` |
 
 ---
 

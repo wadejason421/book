@@ -4,17 +4,18 @@
 
 ---
 
-## 顏色怎麼看
+## 顏色怎麼看：只有四個
 
-下面每張圖都用同一套顏色。**看顏色就知道這塊歸誰管**：
+下面每張圖都用同一套顏色，**看到黃色就是要你自己想的地方**。
 
-| 顏色 | 意思 |
+| | 意思 |
 |---|---|
-| 🟫 土黃 | **人的**——不能外包，出錯你承擔 |
-| 🟪 紫 | **人＋AI 一起**——你出判斷，AI 放大 |
-| 🟦 藍 | **AI 的**——交出去做 |
-| ⬛ 深藍實心 | **樞紐**——先看這塊 |
-| 🟩 綠 / 🟥 紅 | 過關 / 停下來 |
+| 🟨 **黃** | **先看這裡**——重點、樞紐、**你要自己決定的事** |
+| ⬜ **灰** | 一般步驟、交給 AI 做的事 |
+| 🟩 **綠 ✓** | 過關，可以往下走 |
+| 🟥 **紅 ✗** | 停，放棄或退回 |
+
+> 綠和紅一定會配 ✓ 和 ✗，所以就算你分不太出紅綠，也讀得懂。
 
 ---
 
@@ -31,23 +32,18 @@ flowchart LR
     T4["<b>第 4 步</b><br/>用第 9 章<br/>當裝配圖<br/><br/>找自己在哪一站"]
 
     T1 --> T2 --> T3 --> T4
-
-    classDef core fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
-    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
-    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
-    class T1 core
-    class T2 human
-    class T3 mid
-    class T4 ai
+    classDef key fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class T1 key
+    class T2,T3,T4 plain
 ```
 
 ### 第 1 步｜核心思想，一句話
 
-> **不押身家、不賣體力，把執行留給 AI，把決定留給自己。**
+> <mark>**不押身家、不賣體力，把執行留給 AI，把決定留給自己。**</mark>
 
 為什麼是這句？因為 AI 把「執行」變便宜了，**瓶頸就整個移到「判斷」**。
-能外包的全外包之後，剩下那件不能外包的，才是你的公司。
+能外包的全外包之後，<mark>**剩下那件不能外包的，才是你的公司**</mark>。
 
 這句話你記住，十二章每一章都是它的延伸。
 
@@ -64,7 +60,7 @@ flowchart LR
 
 > 工具改變時，你只需重新分配角色，不需要重新學習創業。
 
-這是個櫃子。**後面每看到一個方法，就問自己：它屬於哪一層？**
+這是個櫃子。<mark>**後面每看到一個方法，就問自己：它屬於哪一層？**</mark>
 答得出來，你就真的讀懂那一段了。
 
 ### 第 3 步｜四個 PART 在依序蓋這四層
@@ -86,38 +82,34 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    Q["<b>一個人，<br/>怎麼把事情真正做完？</b>"]
+    Q["<b>一個人，<br/>怎麼把事情<br/>真正做完？</b>"]
 
     subgraph S1["① 船長層　—　決策與風險"]
-      P1["<b>PART 1</b>　ch1–3<br/>站上決策位<br/><i>方向比速度重要</i>"]
+      P1["<b>PART 1</b>　ch1–3<br/>站上決策位<br/><br/><i>方向比速度重要</i>"]
     end
 
     subgraph S2["② 中介層　—　放大判斷"]
-      P2["<b>PART 2</b>　ch4–6<br/>把判斷說清楚、拿去驗證<br/><i>說清楚，才能做對</i>"]
+      P2["<b>PART 2</b>　ch4–6<br/>把判斷說清楚、<br/>拿去驗證<br/><br/><i>說清楚，才能做對</i>"]
     end
 
     subgraph S3["③ 執行層 ＋ ④ 系統層　—　完成任務、記錄優化"]
-      P3["<b>PART 3</b>　ch7–9<br/>組艦隊、留 SOP、走六階段<br/><i>一個人，也能像一支艦隊</i>"]
+      P3["<b>PART 3</b>　ch7–9<br/>組艦隊、留 SOP、<br/>走六階段<br/><br/><i>一個人，<br/>也能像一支艦隊</i>"]
     end
 
     subgraph S4["回到 ① 船長層"]
-      P4["<b>PART 4</b>　ch10–12<br/>守住不能外包的、留後路、開始<br/><i>準備好，是一個決定</i>"]
+      P4["<b>PART 4</b>　ch10–12<br/>守住不能外包的、<br/>留後路、開始<br/><br/><i>準備好，<br/>是一個決定</i>"]
     end
 
     Q --> P1 --> P2 --> P3 --> P4
     P4 -.->|"守得住這一層，<br/>才有下一輪"| P1
-    classDef core fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
-    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
-    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
-    class Q core
-    class P1,P4 human
-    class P2 mid
-    class P3 ai
-    style S1 fill:#FBF4E6,stroke:#8A5F17,stroke-width:2px
-    style S2 fill:#F5F1F7,stroke:#6B4C7A,stroke-width:2px
-    style S3 fill:#EFF5F7,stroke:#2F5F6E,stroke-width:2px
-    style S4 fill:#FBF4E6,stroke:#8A5F17,stroke-width:3px
+    classDef key fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class Q,P1,P4 key
+    class P2,P3 plain
+    style S1 fill:#FFF8D6,stroke:#8A6D00,stroke-width:3px
+    style S2 fill:#F2F2EF,stroke:#8A8A82,stroke-width:2px
+    style S3 fill:#F2F2EF,stroke:#8A8A82,stroke-width:2px
+    style S4 fill:#FFF8D6,stroke:#8A6D00,stroke-width:3px
 ```
 
 **為什麼是這個順序？**
@@ -143,8 +135,8 @@ flowchart LR
     C2["<b>ch2</b> 先交付再優化<br/>完成是風險決策"]
     C3["<b>ch3</b> 定義 ONE PIECE<br/>能自己航行的引擎"]
     C1 -->|"站上去之後，<br/>最難的是結束"| C2 -->|"那到底<br/>該交付什麼？"| C3
-    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-    class C1,C2,C3 human
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class C1,C2,C3 plain
 ```
 
 > ⬇︎ 知道要交付什麼了，**怎麼把這個判斷說給 AI 聽？**
@@ -157,8 +149,8 @@ flowchart LR
     C5["<b>ch5</b> 船長的望遠鏡<br/>痛點＝不解決的代價"]
     C6["<b>ch6</b> 低成本試航<br/>先定撤退條件"]
     C4 -->|"說得再清楚，<br/>要是假問題呢？"| C5 -->|"島嶼是真的，<br/>怎麼登陸？"| C6
-    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
-    class C4,C5,C6 mid
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class C4,C5,C6 plain
 ```
 
 > ⬇︎ 方向驗證完了，**誰來撐住每天的事？**
@@ -171,10 +163,10 @@ flowchart LR
     C8["<b>ch8</b> 瓶頸是重複勞動<br/>做對→留下→才自動化"]
     C9["<b>ch9</b> 六階段獲利路徑<br/>把零件裝起來的圖"]
     C7 -->|"有角色了，<br/>流程呢？"| C8 -->|"全部裝起來，<br/>從哪一步開始？"| C9
-    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
-    classDef core fill:#0F2230,stroke:#0F2230,stroke-width:2px,color:#FFFFFF
-    class C7,C8 ai
-    class C9 core
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    classDef key fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
+    class C7,C8 plain
+    class C9 key
 ```
 
 > ⬇︎ 路上 **AI 開始什麼都說得通**，怎麼辦？
@@ -187,8 +179,8 @@ flowchart LR
     C11["<b>ch11</b> 第二條曲線<br/>先寫停止條件"]
     C12["<b>ch12</b> 你已經準備好了<br/>第一顆骨牌，10 分鐘"]
     C10 -->|"這條路<br/>哪天走不動呢？"| C11 -->|"講完了，<br/>那你要不要開始？"| C12
-    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-    class C10,C11,C12 human
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class C10,C11,C12 plain
 ```
 
 ---
@@ -208,12 +200,10 @@ flowchart LR
     S6["<b>⑥ 銷售引擎</b><br/>Sales Engine<br/><br/>靠結構成交<br/>不靠即時說服"]
 
     S1 --> S2 --> S3 --> S4 --> S5 --> S6
-    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
-    classDef mid fill:#E6DCEA,stroke:#6B4C7A,stroke-width:2px,color:#2A1733
-    class S1,S2 human
-    class S3,S4 ai
-    class S5,S6 mid
+    classDef key fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class S1 key
+    class S2,S3,S4,S5,S6 plain
 ```
 
 **每一階段的放行條件**（答不出來就不要往下走）：
@@ -251,12 +241,12 @@ flowchart TB
 
     HUMAN -->|"把判斷寫成<br/>可執行的規格"| AI
     AI -->|"把結果交回來<br/>等你驗收"| HUMAN
-    classDef human fill:#F2E3C4,stroke:#8A5F17,stroke-width:3px,color:#3A2A08
-    classDef ai fill:#D9E8ED,stroke:#2F5F6E,stroke-width:2px,color:#0F2230
-    class H1,H2,H3,H4 human
-    class A1,A2,A3,A4 ai
-    style HUMAN fill:#FBF4E6,stroke:#8A5F17,stroke-width:3px
-    style AI fill:#EFF5F7,stroke:#2F5F6E,stroke-width:2px
+    classDef key fill:#FFE94A,stroke:#8A6D00,stroke-width:3px,color:#241C00
+    classDef plain fill:#ECECE8,stroke:#8A8A82,stroke-width:1px,color:#1F1F1C
+    class H1,H2,H3,H4 key
+    class A1,A2,A3,A4 plain
+    style HUMAN fill:#FFF8D6,stroke:#8A6D00,stroke-width:3px
+    style AI fill:#F2F2EF,stroke:#8A8A82,stroke-width:2px
 ```
 
 **同一條線，七個章節的七種說法**：
