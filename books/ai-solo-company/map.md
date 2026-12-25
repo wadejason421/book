@@ -303,5 +303,5 @@ flowchart TB
 ## 每一章的細節
 
 - 章節筆記（人和 AI 都看）：[`notes/chapter-notes/`](notes/chapter-notes/)
-- 全書導讀投影片（給你看）：[`deck/`](deck/) —— 43 頁，整本書走一遍
+- 全書導讀投影片（給你看）：[`deck/`](deck/) —— 44 頁，整本書走一遍
 - 每一章的圖解（給你看）：[`chapters/`](chapters/) —— 十二章全有
