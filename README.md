@@ -202,4 +202,5 @@ mkdir -p domains/<slug> skills/<slug>/references
 | **cangjie-skill** | 一本書 → 能力卡（別人的，`.claude/skills/cangjie-skill/`，submodule，不要重造）|
 | **add-book** | 整條流水線的指揮稿：哪幾階段必跑、哪兩個故意跳、哪四處要停下來問人（本 repo 自帶）|
 | **book-deck** | 一本書 → 全書導讀投影片（本 repo 自帶）|
+| **make-skill** | 一個領域的卡 → 人問得動的 skill（本 repo 自帶）|
 | **這個 repo** | 能力卡 → 跨書的領域 agent（倉頡不做這段）|

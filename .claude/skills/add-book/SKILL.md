@@ -11,12 +11,15 @@ description: 在這個 book repo 裡要加一本新書、重跑某本書的蒸�
 **從素材分出兩條線，先跑上面那條。**
 
 ```
-         ┌─ A1 讀 → notes/ → chapters/ → map.md ───────→ deck/        給人看
-素材 ────┤                                   │
-         └─ A2 〔cangjie 0 1 1.5 2 3 4〕 → 能力卡 → domains/ → skills/  給 agent 用
-                                                 ↑
-                                    任務清單從書裡長出來，不預先畫定
+         ┌─ A1 讀 ─→ notes/ → map.md → chapters/ ─〔book-deck〕→ deck/     給人看
+素材 ────┤                                     │
+         └─ A2 ─〔cangjie 0 1 1.5 2 3 4〕→ 能力卡 → domains/ ─〔make-skill〕→ skills/
+                                               ↑                            給 agent 用
+                                  任務清單從書裡長出來，不預先畫定
 ```
+
+每一段用哪個方法：`cangjie-skill` 抽卡、`book-deck` 做投影片、
+`make-skill` 把卡編成人問得動的 skill。這份是總指揮，細節在那三份裡。
 
 **A1 先跑，而且它的產出餵給 A2。** 先讀過一遍、畫出骨架，再去抽能力卡，
 抽出來的東西才知道擺在全書的哪裡。倒過來做會變成「抽了一堆卡，
@@ -177,8 +180,9 @@ capabilities:
 
 ## C. 出貨：領域 → skill ＋ 投影片
 
-1. `skills/<領域>/SKILL.md` 重編。frontmatter 只有 `name`、`description`，
-   `description` 寫**觸發條件**不是功能介紹；本體 500 行內。
+1. **用 `make-skill` skill 重編 `skills/<領域>/`**——骨架怎麼找、兜底入口怎麼設計、
+   每一步給幾個選項、卡接不住時說什麼，都在那份裡。
+   卡編進去還不算出貨，**人要問得動它才算**。
 2. `skills/<領域>/references/capabilities/` 從 `books/*/` 複製卡（副本，可覆蓋）。
 3. 版本 +1，`CHANGELOG.md` 寫明：**哪本書帶來哪個改變**、**哪些缺口還在**、
    **這批卡的驗證狀態**。
