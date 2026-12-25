@@ -58,9 +58,12 @@
 早期做過兩份說明 repo 架構的投影片。**只有 12-21 那份 10 頁的過時**
 （工作流把抽卡排在前面、投影片當附屬品），收在 [`archive/`](archive/)。
 
-12-22 那份 36 頁的
-[**從一本書到可用的 skill**](https://claude.ai/artifact/D3TmXZo4wu1ZUhjC2rpcjw)
-**是現行的架構說明**，流程畫的就是現在的「先讀再抽」。
+現行的架構說明是
+[**這個 repo 怎麼運作**](https://claude.ai/artifact/C8T9b4RM58ALmkM92TZmoo)（10 頁），
+原始檔在 [`deck/`](deck/)。那份只講機制，換一本書、換一個領域都還能用。
+
+12-22 那份 36 頁的「從一本書到可用的 skill」是**規劃提案書**，提案已執行完畢，
+收在 [`archive/`](archive/)。
 
 ## 現在的做法寫在哪
 

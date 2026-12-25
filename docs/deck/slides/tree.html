@@ -1,0 +1,21 @@
+<section class="pad-foot">
+  <p class="eyebrow"><span class="src m">我做的</span>GitHub 上長這樣</p>
+  <h2>資料夾架構</h2>
+  <div class="tree">
+    <div class="ln hd"><div class="pa">路徑</div><div class="tg">誰的</div><div class="cm">在幹嘛</div></div>
+    <div class="ln"><div class="pa"><b>README.md</b></div><div class="tg"><span class="src m">我</span></div><div class="cm">入口：架構圖、現在有多強、書架表</div></div>
+    <div class="ln"><div class="pa"><b>CLAUDE.md</b></div><div class="tg"><span class="src m">我</span></div><div class="cm">工作規則：8 條不可違反 ＋ 加一本書的標準動作</div></div>
+    <div class="ln"><div class="pa">.claude/skills/<b>cangjie-skill/</b></div><div class="tg"><span class="src c">別人</span></div><div class="cm">拆書工具，submodule 抓下來，只讀不改</div></div>
+    <div class="ln"><div class="pa">.claude/skills/<b>add-book/</b>　<b>book-deck/</b></div><div class="tg"><span class="src m">我</span></div><div class="cm">加一本書的完整流程／一本書 → 投影片（附量版面的腳本）</div></div>
+    <div class="ln"><div class="pa"><b>books/</b>_inbox/</div><div class="tg"><span class="src m">我</span></div><div class="cm">底線開頭＝不納入組裝，暫存用</div></div>
+    <div class="ln"><div class="pa">books/&lt;書&gt;/<b>source/</b>　<b>SOURCES.md</b></div><div class="tg">你的</div><div class="cm">原始素材。<span class="hl">.gitignore 擋住，不會上 GitHub</span>；連結另外記</div></div>
+    <div class="ln"><div class="pa">　　　<b>notes/　map.md　chapters/　deck/</b></div><div class="tg"><span class="src m">我</span></div><div class="cm"><span class="hl">給人看的四樣，照箭頭順序產出</span>：① 每章筆記 → ② 全書骨架 → ③ 每章圖 → ④ 導讀投影片</div></div>
+    <div class="ln"><div class="pa">　　　.cangjie/capabilities/<b>cards/</b></div><div class="tg"><span class="src c">格式</span></div><div class="cm"><span class="hl-teal">26 張能力卡 ← 整個 repo 的最小單位</span></div></div>
+    <div class="ln"><div class="pa">　　　<b>archive/</b></div><div class="tg">—</div><div class="cm">舊流程的產出，留著查帳。平常不用打開</div></div>
+    <div class="ln"><div class="pa">domains/<b>&lt;領域&gt;/domain.yaml</b></div><div class="tg"><span class="src m">我</span></div><div class="cm">12 項任務（各有 <b>from</b> 指回某一章）＋ 挑哪些卡 ＋ 下一本候選</div></div>
+    <div class="ln"><div class="pa">　　　　　<b>&lt;領域&gt;/coverage.md</b></div><div class="tg"><span class="src m">我</span></div><div class="cm">任務×能力矩陣、四種缺口、兩本書衝突時怎麼記</div></div>
+    <div class="ln"><div class="pa">skills/<b>&lt;領域&gt;/</b>SKILL.md　CHANGELOG.md</div><div class="tg"><span class="src m">我</span></div><div class="cm">出貨品，裝進 Claude 就能用／哪本書帶來哪個改變</div></div>
+  </div>
+  <p class="foot"><b>三個刻意的決定：</b>① 你的書不上 GitHub　② 未整理的放 <code>_inbox</code> 不污染組裝　③ 卡的正本在 <code>books/</code>，<code>skills/</code> 裡是副本</p>
+  <aside>books/ 的卡是正本，skills/references/ 是重編時覆蓋的副本。要改卡只改正本。給人看的那四樣有固定產出順序，倒過來做會變成抽了一堆卡卻說不出書在講什麼。</aside>
+</section>
