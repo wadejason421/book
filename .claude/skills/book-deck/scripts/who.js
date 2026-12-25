@@ -6,6 +6,7 @@
 const {chromium}=require('playwright'), fs=require('fs'), path=require('path');
 (async()=>{
   const deck=process.argv[2];
+  if(!deck||!process.argv[3]){console.error('用法: node who.js <deck目錄> <頁id...>');process.exit(1);}
   const css=fs.readFileSync(path.join(deck,'deck.css'),'utf8');
   const b=await chromium.launch(), p=await b.newPage({viewport:{width:1920,height:1080}});
   for(const id of process.argv.slice(3)){
