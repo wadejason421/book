@@ -12,6 +12,7 @@
 | **五分鐘看懂整本書** | [`map.md`](map.md) 骨架圖 | 5 分鐘 |
 | **看懂某一章** | [`chapters/`](chapters/) 十二章，一章一頁，全是圖 | 一章 3 分鐘 |
 | **查某一句話出自第幾頁** | [`notes/chapter-notes/`](notes/chapter-notes/) | 查得到 |
+| **看原始素材長什麼樣** | [`SOURCES.md`](SOURCES.md) 15 份 Google Docs 的連結 | 一眼 |
 | **叫 AI 用書裡的方法幫我做事** | `../../skills/startup/` | 直接用 |
 
 ---
@@ -30,7 +31,7 @@ books/ai-solo-company/
 │
 │   ── 查證用的 ──────────────────────────
 ├── notes/         每章的文字筆記，附頁碼
-├── SOURCES.md     素材清單：哪一份文件對應哪幾章
+├── SOURCES.md     素材清單＋**原始 Google Docs 連結**，附已知缺頁
 ├── source/        原始文本（私人，不進版控）
 │
 │   ── 給 AI 用的 ────────────────────────
