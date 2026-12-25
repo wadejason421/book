@@ -1,35 +1,41 @@
 # archive：過時的架構說明投影片
 
-**這些不用看，已經過時。** 留著是為了查「當初是怎麼說明的」。
+**這份不用看，已經過時。** 留著是為了查「當初是怎麼說明的」。
 
-## 兩份都做於流程改動之前
+## 過時的只有一份
 
-| 投影片 | 做於 | 為什麼過時 |
-|---|---|---|
-| [book repo 怎麼運作](https://claude.ai/artifact/C8T9b4RM58ALmkM92TZmoo)（10 頁） | 2026-12-21 | 流程圖畫成「素材 → 倉頡抽卡 → 能力卡」，沒有讀書那條線 |
-| [從一本書到可用的 skill](https://claude.ai/artifact/D3TmXZo4wu1ZUhjC2rpcjw)（36 頁） | 2026-12-22 | 同上，而且投影片規格那幾頁講的是一章一頁、全書 13 頁 |
+[**book repo 怎麼運作**](https://claude.ai/artifact/C8T9b4RM58ALmkM92TZmoo)（10 頁，2026-12-21）
 
-## 哪裡過時了
+它的工作流那頁畫的是：
 
-2026-12-25 把「**先讀完再抽卡**」寫進 `CLAUDE.md` 與 `add-book` skill：
-進料階段分兩條線，A1 讀（notes → map → chapters → deck）**先跑**，
-A2 萃取（cangjie → 能力卡）後跑，而且 A1 的產出餵給 A2。
+```
+① 拆書：讀懂整本 → 5 路提取 → 三道驗證 → 做成卡 → 盲測
+② 組裝：卡進領域 → 對任務 → 算覆蓋 → 標缺口
+③ 出貨：重編 skill → 寫 CHANGELOG → 更新 README → 做投影片
+```
 
-這兩份投影片畫的是改動之前的單線流程，所以：
+**投影片被排在最後當附屬品**，而且沒有「先讀完整本書、畫成圖」那一段。
+隔天（12-22）就改成「先讀再抽」了，所以這份只活了一天。
 
-- 流程圖少了 A1 那整條線
-- 「會停下來問你」那幾頁寫的是舊的四個停點
-- 投影片規格那幾頁寫一章一頁、全書 13 頁，現在是一章 1–3 頁、全書 45 頁
+## 沒過時的那份
+
+[**從一本書到可用的 skill**](https://claude.ai/artifact/D3TmXZo4wu1ZUhjC2rpcjw)（36 頁，2026-12-22）
+**是現行的架構說明**，不在 archive。它的工作流那頁畫的就是現在的做法：
+
+```
+0 收料 → 1 讀全書 → 2 畫骨架 →【停①】→ 3 畫各章 → 4 串投影片 ──► 交付一
+5 挑方法 → 6 寫成卡 →【停②】→ 7 編 skill → 8 收尾 ──────────► 交付二
+```
+
+2026-12-25 只改了它第 6 頁的資料夾表（原本列了一個沒做的 `digest.md`，
+`notes/` 的用途也寫錯），其餘 35 頁不動。
 
 ## 現在的說明在哪
 
 | 要找什麼 | 看哪裡 |
 |---|---|
-| 這個 repo 怎麼運作 | [`../../README.md`](../../README.md) |
+| 這個 repo 怎麼運作（投影片） | [36 頁那份](https://claude.ai/artifact/D3TmXZo4wu1ZUhjC2rpcjw) |
+| 這個 repo 怎麼運作（文字） | [`../../README.md`](../../README.md) |
 | 加一本書的完整流程 | `../../.claude/skills/add-book/` |
 | 做投影片的模板與判準 | `../../.claude/skills/book-deck/` |
-| 不可違反的規則 | [`../../CLAUDE.md`](../../CLAUDE.md) |
-
-**書本身的導讀投影片沒有過時**——
-[45 頁那份](https://claude.ai/artifact/WUB6UbMww33PcYJjmEF3nt)是最新的，入口在
-[`books/ai-solo-company/`](../../books/ai-solo-company/)。
+| 這本書的導讀投影片 | [45 頁那份](https://claude.ai/artifact/WUB6UbMww33PcYJjmEF3nt) |
