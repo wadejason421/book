@@ -1,0 +1,38 @@
+<section id="ch12c">
+<p class="eyebrow">第 12 章　·（續）　·　書裡最後一個案例</p>
+<h2>Book WEDO 的 19 天：船長在哪裡下刀</h2>
+
+<div class="give" style="flex:1; gap:14px">
+  <table style="font-size:22px">
+    <tr><th>時刻</th><th>船長面對的問題</th><th>船長下的決定</th><th>結果</th></tr>
+    <tr><td class="k">① v2.0.0<br>12/31</td><td>要不要開放多作者、轉型 SaaS？<br><b>這是不可逆決策</b>——沒有權限隔離，User A 會看到 User B 的草稿</td><td>接受首頁載入從 200ms 退化到 2,000ms。<br><b>安全性是不可逆決策，寧可延遲上線也不能讓船沉</b></td><td>三天完成 RLS 權限隔離重構</td></tr>
+    <tr><td class="k">② v2.1.0<br>01/02</td><td>首頁載入超過 5 秒，但資料庫查詢只要 0.11 秒</td><td>不是優化問題，是<b>生存問題</b>。<br>指令 Gemini 按嚴重程度排序三個可能原因</td><td>5,000ms → <b>421ms</b>（↓92%）<br>再次訪問低於 100ms</td></tr>
+    <tr><td class="k">③ v2.3.0<br>01/04</td><td>未來其他創作者會反覆問同樣的操作問題</td><td>不需要客服團隊，需要「<b>永不下班的伴讀書僮</b>」</td><td>2 小時把 9527 從彩蛋變成營運骨幹</td></tr>
+  </table>
+
+  <div class="two" style="gap:28px">
+    <div class="ask" style="flex:0 0 720px; gap:0">
+      <div class="a" style="padding:16px 24px">
+        <p class="lb">三個時刻，船長做的是同一件事</p>
+        <p class="tx" style="font-size:26px">船長不需要會寫程式碼或 SQL，<br>但要能<b>精準定義「漏水座標」</b>——<br>知道「5 秒 vs 0.11 毫秒」是不正常的。</p>
+      </div>
+    </div>
+    <div class="give" style="gap:10px">
+      <p class="tag" style="color:#B33A22">這個案例要小心引用</p>
+      <div class="box stopb" style="padding:14px 22px">
+        <p class="d" style="font-size:23px">① 19 天的紀錄是<b>作者自己寫的</b>，沒有第三方驗證<br>② 「19 天造出 SaaS」要跟「<b>AI 編程經驗不到三個月</b>」合起來看才公平</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="pg">40</p>
+<aside>這個案例值得留下來的不是 19 天這個數字，是三個決策時刻——船長在哪裡下刀。
+
+第一個時刻最能說明整本書：為了安全性，他接受效能退化十倍。因為安全性是不可逆決策，效能不是。這正好是第 7 章的「可逆性決策」原則。
+
+第二個時刻示範了什麼叫「精準定義漏水座標」：首頁 5 秒但查詢只要 0.11 秒，這個落差本身就是線索。船長不用會寫 SQL，但要知道這不正常。
+
+他的虛擬艦隊：執行主編 Claude（專長是說「不夠好，重做」）、系統顧問 Gemini（找漏水座標）、系統工程師 Antigravity（把指令變程式碼）。
+
+右下那塊是我們加的，不是書上的。</aside>
+</section>

@@ -12,7 +12,6 @@
 
   --hi: #FFE94A;
   --stop: #B33A22; --stop-ink: #4A1409;
-  --go: #2E5A24;   --go-ink: #132B0D;
 }
 
 section {
@@ -67,7 +66,6 @@ mark { background: var(--hi); color: #1A1A1A; padding: 0 6px; border-radius: 3px
 .key  { border-width: 4px; border-color: #1A1A1A; }
 .hot  { background: var(--hi); border: 4px solid #1A1A1A; color: #1A1A1A; }
 .stopb { background: var(--n-bg); border: 4px solid var(--stop); color: var(--stop-ink); }
-.gob   { background: var(--n-bg); border: 4px solid var(--go);   color: var(--go-ink); }
 
 .tag { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
 
@@ -117,3 +115,58 @@ td.k { font-weight: 700; }
   box-sizing: border-box; border-radius: 10px; padding: 10px 16px;
   font-weight: 700; white-space: nowrap;
 }
+
+
+/* ══ 章節頁骨架：左邊問題，右邊答案 ══════════════════
+   左欄上半固定回答「在解什麼問題」，下半固定回答「一句話怎麼解」。
+   黃螢光只出現在下半，位置固定，看到黃色就知道是解法。 */
+
+.two  { display: flex; gap: 40px; flex: 1; align-items: stretch; min-height: 0; }
+.ask  { flex: 0 0 620px; display: flex; flex-direction: column; gap: 22px; }
+.give { flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* 上半：這章在解什麼問題 */
+.q {
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 2px solid #DCDCD4;
+  border-left: 10px solid var(--stop);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.q .lb { font-size: 22px; font-weight: 700; letter-spacing: 3px; color: var(--stop); }
+.q .tx { font-size: 30px; line-height: 1.5; }
+.q .cite {
+  font-size: 23px; line-height: 1.5; color: var(--soft);
+  border-top: 1px dashed #D0D0C8; padding-top: 12px;
+}
+
+/* 下半：書的答案，一句話 */
+.a {
+  box-sizing: border-box;
+  background: var(--hi);
+  border: 4px solid #1A1A1A;
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.a .lb { font-size: 22px; font-weight: 700; letter-spacing: 3px; color: #6B5A00; }
+.a .tx { font-family: 'Noto Serif TC', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.45; }
+
+/* ══ 編號項目：有幾項就標幾號 ═════════════════════ */
+.n  { display: flex; gap: 14px; align-items: flex-start; }
+.n > .k { flex: 0 0 auto; font-size: 30px; line-height: 1.3; font-weight: 700; }
+.n > .v { flex: 1; min-width: 0; }
+.n .t   { font-family: 'Noto Serif TC', Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.3; }
+.n .d   { font-size: 25px; line-height: 1.45; color: var(--soft); }
+
+/* 編號項目排在一個有底色的方塊裡時，文字沿用方塊的顏色 */
+.box .n .d { color: inherit; opacity: .85; }
+
+/* ══ 去哪看細節 ═══════════════════════════════ */
+.more {
+  font-size: 23px; color: var(--soft); line-height: 1.5;
+  border-top: 1px solid #DCDCD4; padding-top: 14px;
+}
+.more code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
