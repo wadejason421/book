@@ -40,6 +40,12 @@ description: 使用者在推進一個（多半借助 AI 的）一人或小團隊
 | 「點子不錯，要不要辭職全力做」 | 不可逆決策 | `second-curve`（主責，答案是先不要）→ `reversibility` → `feedback-filter` |
 | 「想創業很久了，但事情太多動不了」 | 動起來 | `first-domino` |
 
+⚠️ **使用者的話對不進上面任何一列時，不要回「請提供更多資訊」。**
+「我想創業」「第一步是什麼」「不知道從哪開始」這種話，上表接不住——
+去 [`references/conversation.md`](references/conversation.md) 問兜底那一題，
+六個選項照書第 9 章的六個階段分，他一定落得進某一關。
+那份裡也有每一關的完整對話腳本：問什麼、給哪些選項、哪一關的卡不完整要先說。
+
 ⚠️ **很多情境會同時命中 5–6 張卡**（盲測確認）。照上表的順序走，不要自己挑。
 卡的 A2 段有重複的觸發語，光看卡本身分不出先後——**這張表才是路由**。
 
@@ -208,6 +214,15 @@ AI 在這一步是翻譯官不是決策者：人負責「這值得救嗎」，AI
 - **ch8 的正面範例（嶼野山隱）在 ch10 是金鑰外洩的事故現場**，兩章互不指涉。
 - **模型與工具版本前後不一致**（ch12 vs 附錄）。角色設計可用，**工具對應請忽略**。
 - **ch10 的 $6,100 帳單**實際帳單是 $0.00（促銷額度），真實損失是 0 元加 48 小時工時。引用時要說清楚。
+
+## 怎麼跟人對話
+
+[`references/conversation.md`](references/conversation.md)：兜底入口 ＋ 六關的對話腳本。
+格式與判準出自 `.claude/skills/make-skill/`。改完要跑：
+
+```bash
+node ../../.claude/skills/make-skill/scripts/check-dialog.js .
+```
 
 ## 參考
 - `references/capabilities/` — 26 張能力卡（R/I/A1/A2/E/B）
