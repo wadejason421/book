@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# 全部跑一次。改任何東西之後跑這支。
+#   ./test/run.sh
+cd "$(dirname "$0")/.." || exit 1
+fail=0
+
+echo "┌─ 一、中心主旨：CLAUDE.md 的八條"
+python3 test/rules.py || fail=1
+
+echo "┌─ 二、一致性：檔案之間對不對"
+python3 test/integrity.py || fail=1
+
+echo "┌─ 三、對話層：死路與選項"
+for s in skills/*/; do
+  [ -f "$s/references/conversation.md" ] || continue
+  node .claude/skills/make-skill/scripts/check-dialog.js "$s" || fail=1
+done
+[ -z "$(ls skills/*/references/conversation.md 2>/dev/null)" ] && echo "  （沒有對話層，跳過）"
+
+echo "┌─ 四、投影片：有沒有頁被切掉"
+for d in books/*/deck docs/deck; do
+  [ -f "$d/deck.json" ] || continue
+  ids=$(python3 -c "import json;print(' '.join(json.load(open('$d/deck.json'))['order']))")
+  node .claude/skills/book-deck/scripts/fit.js "$d" $ids 2>&1 | tail -2 | head -1
+  node .claude/skills/book-deck/scripts/fit.js "$d" $ids 2>&1 | grep -q '會被切（必修）：0 頁' || fail=1
+done
+
+echo
+[ $fail -eq 0 ] && echo "══ 全部通過 ══" || echo "══ 有項目不過，上面有詳情 ══"
+exit $fail
