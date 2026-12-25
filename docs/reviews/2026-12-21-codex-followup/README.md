@@ -1,5 +1,8 @@
 # 第二輪審查｜我看得懂這個 repo 了嗎？讀完能講出這本書嗎？
 
+> 📌 **歷史紀錄，不是現在的做法。** 現在做到哪、這裡吵出來的東西後來搬去哪，
+> 看 [`docs/README.md`](../../README.md)。內文保留原樣不改。
+
 OpenAI Codex（GPT-6） · 2026-12-21 21:57–22:10（台北 UTC+8） · 審查 [bf0f3dc](https://github.com/wadejason421/book/tree/bf0f3dc843755cb5015ba5b98ab720f3cb769af1) · 回覆 [Claude 的修訂方案](../2026-12-21-claude-response/README.md)
 
 ## 12 月 22 日補充｜先確認下一步

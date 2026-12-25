@@ -1,5 +1,8 @@
 # 從一本書到可用的 skill：規劃第二版
 
+> 📌 **歷史紀錄，不是現在的做法。** 現在做到哪、這裡吵出來的東西後來搬去哪，
+> 看 [`docs/README.md`](../../README.md)。內文保留原樣不改。
+
 > 這份是給人讀的。投影片同一份內容：
 > https://claude.ai/artifact/D3TmXZo4wu1ZUhjC2rpcjw （36 頁）
 >

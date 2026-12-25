@@ -3,3 +3,7 @@
 # 書籍原檔不進版控（版權 + 檔案大小）；筆記與能力卡會進
 books/*/source/*
 !books/*/source/.gitkeep
+
+# 還沒歸位的素材也不進版控（CLAUDE.md 規則 7）
+books/_inbox/*
+!books/_inbox/README.md

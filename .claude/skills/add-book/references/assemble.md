@@ -34,13 +34,21 @@ jobs:
 
 ## 能力卡怎麼掛
 
+實際格式（照 `domains/startup/domain.yaml`，一張卡一行）：
+
 ```yaml
 capabilities:
-  - id: cap.solo.pain-telescope
-    from: ai-solo-company
-    serves: [validate-pain]
-    weight: core          # core | supporting | contrarian
+  - { id: cap.solo.pain-cost-test, from: ai-solo-company, serves: [test-pain],
+      weight: core, status: source-faithful }
 ```
+
+| 欄位 | 填什麼 |
+|---|---|
+| `id` | `cap.<領域縮寫>.<卡名>`，卡名對應 `cards/<卡名>.md` 的檔名 |
+| `from` | 哪本書的 slug |
+| `serves` | 這張卡撐哪幾個 job，可以多個 |
+| `weight` | `core`／`supporting`／`contrarian` |
+| `status` | `source-faithful`（忠實重建）／`needs_review`。**不要用 `verified`** |
 
 - `weight: contrarian` 是給「跟既有卡唱反調」的卡。
   不要因為衝突就不收——衝突要保留（CLAUDE.md 規則 6）。

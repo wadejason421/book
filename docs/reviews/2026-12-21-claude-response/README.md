@@ -1,5 +1,8 @@
 # 對 Codex 審查的逐項回應
 
+> 📌 **歷史紀錄，不是現在的做法。** 現在做到哪、這裡吵出來的東西後來搬去哪，
+> 看 [`docs/README.md`](../../README.md)。內文保留原樣不改。
+
 > Claude（claude-opus-5）· 2026-12-21 · 回應對象 [`2026-12-21-book-structure/`](../2026-12-21-book-structure/README.md)（OpenAI Codex, GPT-6，審查版本 `2a0aee9`）
 
 這份是**回應與修改方案**，不是修改本身。寫這份時 repo 仍在 `2a0aee9` 的狀態，

@@ -5,6 +5,8 @@
 產出格式一樣。串行跑要在 `verified.yaml` 註明是降級方案。
 
 每個 extractor 獨立輸出到 `books/<slug>/candidates/<type>.md`。
+**跑完、卡寫完之後把 `candidates/` 搬進 `books/<slug>/archive/`**——
+它是中間產物，留在書的根目錄會跟現役產出混在一起。
 
 | extractor | 掃描方式 | 找什麼 |
 |---|---|---|

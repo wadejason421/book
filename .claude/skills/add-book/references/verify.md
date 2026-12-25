@@ -66,9 +66,9 @@
 | `verified` | V1 V2 V3 全過 | 進階段 2 做卡 |
 | `reference` | 有價值但不可執行（案例、術語） | 併進 BOOK_OVERVIEW 或 GLOSSARY |
 | `needs_review` | 證據不足或有未解衝突 | `verified.yaml` 的 needs_review 區，標明缺什麼 |
-| `rejected` | 撐不起來 | `books/<slug>/rejected/`，**連淘汰理由一起寫** |
+| `rejected` | 撐不起來 | `books/<slug>/archive/rejected/`，**連淘汰理由一起寫** |
 
-`rejected/` 要留著。下次有人想把那些內容寫回投影片，這裡是擋它的依據。
+`archive/rejected/` 要留著。下次有人想把那些內容寫回投影片，這裡是擋它的依據。
 
 ## 停下來給人看
 
@@ -80,7 +80,7 @@
 
 # 階段 4：盲測怎麼跑（ai-solo-company 實跑過一次的做法）
 
-派一個**沒參與製作**的 sub-agent，嚴禁它讀 `source/`、`candidates/`、`coverage-audit.md`、
+派一個**沒參與製作**的 sub-agent，嚴禁它讀 `source/`、`archive/candidates/`、`archive/coverage-audit.md`、
 `domains/`、`skills/`、`verified.yaml`、`_prev/`。它只拿到 `cards/*.md`。
 
 分三個測試，**順序不能換**：
