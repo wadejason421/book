@@ -32,11 +32,16 @@ chapters/ 還缺章就停下來說缺哪幾章，不要只用 notes/ 硬做。
 | 投影片要的東西 | 來源檔 |
 |---|---|
 | 核心思想、框架、主軸 | `books/<slug>/map.md` |
+| **書的比喻系統**（第 2 頁要用） | `map.md` 的「書怎麼講話」一節 |
+| **書自己講的流程**（第 3 頁要用） | `map.md` 的「書自己講的流程」一節 |
 | 每章的問題與答案 | `books/<slug>/chapters/chNN.md` |
 | 配色規則與色碼 | `books/<slug>/chapters/README.md` |
 | 書沒說清楚的地方 | 每章最後一節 |
 | 頁碼、引文 | `books/<slug>/notes/chapter-notes/` |
 | **作者的原話、書自己的比喻與流程** | `books/<slug>/source/`（唯讀） |
+
+中間兩列是 `add-book` 的 A1 階段讀書時就該記下來的。**如果 `map.md` 沒有這兩節，
+回去補 `map.md`，不要在這裡臨時挖**——挖完不寫回去，下次還要再挖一次。
 
 最後一列是這份 skill 最常被忘記的一條。**凡是宣稱「這是書的結構／書的講法」的，
 都要回 `source/` 查證**，不能用自己整理過的 `chapters/` 當證據——
@@ -106,6 +111,34 @@ chapters/ 還缺章就停下來說缺哪幾章，不要只用 notes/ 硬做。
 | `scripts/fit.js <deck目錄> <頁id...>` | 量每頁實際高度。**每次改完都要跑** |
 | `scripts/who.js <deck目錄> <頁id>` | 某頁超高時，找出是哪個元素撐的 |
 | `scripts/shot.js <deck目錄> <頁id> <png>` | 截圖給使用者看。改完一定重截 |
+
+---
+
+## 交付前的檢查清單
+
+全部打勾才算做完。可以直接照著跑：
+
+```bash
+cd books/<slug>
+D=deck; IDS=$(python3 -c "import json;print(' '.join(json.load(open('$D/deck.json'))['order']))")
+
+node ../../.claude/skills/book-deck/scripts/fit.js $D $IDS   # 1 沒有頁超出 1080
+grep -c '| 頁 | 檔案' $D/README.md                            # 2 deck/README 有頁序表
+grep -c "deck/" README.md map.md                              # 3 書的入口都指得到
+ls $D/slides | wc -l; python3 -c "import json;print(len(json.load(open('$D/deck.json'))['order']))"
+                                                              # 4 檔案數＝order 長度
+```
+
+人工再確認四件：
+
+| # | 檢查 | 不過怎麼辦 |
+|---|---|---|
+| 5 | 封面有顏色圖例 | 補上，讀者要在第 1 頁學會配色 |
+| 6 | **每一章都掛得上第 3 頁的流程圖** | 掛不上代表流程切錯，回去重找 |
+| 7 | 每章第一頁都有 `.q`（問題）＋ `.a`（答案） | 骨架是死的，不能有例外 |
+| 8 | 插刪頁之後**全部頁碼重算** | `.pg` 是手寫的，不會自己跟著動 |
+
+最後問一次開頭那一題：**沒看過這本書的人，看完前五頁說得出「這本書要我怎麼做」嗎？**
 
 ---
 

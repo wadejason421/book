@@ -13,7 +13,7 @@ const {chromium}=require('playwright'), fs=require('fs'), path=require('path');
   if(!deck||!ids.length){console.error('用法: node fit.js <deck目錄> <頁id...>');process.exit(1);}
   const css=fs.readFileSync(path.join(deck,'deck.css'),'utf8');
   const b=await chromium.launch(), p=await b.newPage({viewport:{width:1920,height:1080}});
-  let bad=0;
+  let over=0, tight=0;
   for(const id of ids){
     const slide=fs.readFileSync(path.join(deck,'slides',`${id}.html`),'utf8');
     // aside 是講稿，真實渲染不顯示；.pg 是 absolute，不佔流
@@ -22,9 +22,10 @@ const {chromium}=require('playwright'), fs=require('fs'), path=require('path');
     await p.waitForTimeout(250);
     const h=await p.evaluate(()=>Math.round(document.querySelector('section').getBoundingClientRect().height));
     const tag=h>1080?`★ 超出 ${h-1080}px`:h>1040?`⚠ 只剩 ${1080-h}px`:`ok 餘 ${1080-h}px`;
-    if(h>1040)bad++;
+    if(h>1080)over++; else if(h>1040)tight++;
     console.log(`${id.padEnd(10)} ${String(h).padStart(5)}px  ${tag}`);
   }
-  console.log(`\n要處理的頁數：${bad}`);
+  console.log(`\n★ 會被切（必修）：${over} 頁　⚠ 臨界（餘<40px，字級一變就爆）：${tight} 頁`);
+  if(over===0)console.log('沒有頁被切。');
   await b.close();
 })();
