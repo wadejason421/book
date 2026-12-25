@@ -1,0 +1,3 @@
+[submodule ".claude/skills/cangjie-skill"]
+	path = .claude/skills/cangjie-skill
+	url = https://github.com/kangarooking/cangjie-skill

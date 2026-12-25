@@ -1,0 +1,45 @@
+<section id="ch10c">
+<p class="eyebrow">第 10 章　·（續）　·　一次真實的事故</p>
+<h2>API 金鑰事故，和出航前必檢五項</h2>
+
+<div class="two">
+  <div class="ask" style="flex:0 0 680px; gap:14px">
+    <p class="tag" style="color:#B33A22">2025 年 11 月　·　作者自己的事故</p>
+    <div class="box stopb" style="padding:14px 22px">
+      <p class="d" style="font-size:24px; line-height:1.5">把 Google AI 的 API 金鑰<b>寫死在前端 HTML</b><br>↓　推送到<b>公開 GitHub</b><br>↓　10/30 單日近 900 萬次請求、4,000 萬 Token<br>↓　帳單超過 <b>$6,100 美元</b>（約 18 萬台幣）</p>
+      <p class="d" style="font-size:23px; border-top:1px solid #C08B78; padding-top:10px">新用戶促銷額度剛好抵銷，實付 $0.00——<b>那是運氣，不是風控</b>。</p>
+    </div>
+    <div class="box nn" style="padding:14px 22px">
+      <p class="d" style="font-size:23px">⚠️ 作者忽略了 <b>AI 本身給過的警告</b>：<br>「此金鑰僅能用於測試環境、不要直接部署上線」。</p>
+    </div>
+    <p class="tag" style="color:#7A5400">已經犯錯怎麼辦</p>
+    <div class="box hu" style="padding:12px 22px">
+      <p class="d" style="font-size:23px">① 立刻<b>作廢</b>金鑰　② 建立新金鑰並正確存放<br>③ 檢查異常費用　④ 聯繫雲端服務商</p>
+    </div>
+  </div>
+
+  <div class="give" style="gap:12px">
+    <p class="tag" style="color:#7A5400">負責人安全清單：出航前必檢五項</p>
+    <table style="font-size:23px">
+      <tr><td class="k">① 金鑰存放位置</td><td>後端而非前端、環境變數而非寫死在程式碼</td></tr>
+      <tr><td class="k">② GitHub 儲存庫</td><td>公開庫中沒有金鑰、<code>.env</code> 已加入 <code>.gitignore</code></td></tr>
+      <tr><td class="k">③ 雲端服務監控</td><td>已設用量警報與每日預算上限</td></tr>
+      <tr><td class="k">④ 權限最小化</td><td>只開必要最小權限、測試與正式金鑰分離</td></tr>
+      <tr><td class="k">⑤ 自動化部署安全</td><td>金鑰透過 Secrets 注入、部署記錄看不到明文</td></tr>
+    </table>
+    <div class="a" style="padding:14px 22px">
+      <p class="lb">錯誤訊息是最誠實的朋友</p>
+      <p class="tx" style="font-size:25px">AI 可能給出五個「說得通」的方向，<br>但只有錯誤訊息會告訴你真相。</p>
+    </div>
+    <p class="more"><code>403</code> / <code>401</code> 金鑰與權限　·　<code>404</code> 模型或版本選錯　·　<code>Missing API Key</code> 後端讀不到環境變數</p>
+  </div>
+</div>
+<p class="pg">35</p>
+<aside>這個案例放在「主權宣言章」裡是有道理的：承擔後果的人是你，所以風控也是你的事，不能外包給 AI。
+
+最值得注意的細節：AI 其實警告過他「此金鑰僅能用於測試環境」，他忽略了。這不是 AI 失誤，是人沒看。
+
+實付 $0.00 是因為新用戶促銷額度剛好抵銷——書裡誠實寫出這點，而那是運氣不是風控。
+
+右邊五項清單可以直接當 checklist 用。最後那段「錯誤訊息是最誠實的朋友」接回這章的主題：AI 給你五個說得通的方向，只有錯誤訊息不會說謊。</aside>
+</section>

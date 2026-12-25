@@ -1,0 +1,208 @@
+:root {
+  --ink: #1F1F1C;
+  --paper: #F8F8F6;
+  --dark: #1F1F1C;
+  --soft: #55554E;
+  --mute: #8A8A82;
+
+  --h-bg: #F8DFAE; --h-line: #B37C00; --h-ink: #3A2800;
+  --b-bg: #CBE5F7; --b-line: #2C7CA8; --b-ink: #0A2B3D;
+  --a-bg: #F0D5E4; --a-line: #9B4E78; --a-ink: #3D0F29;
+  --n-bg: #F4F4F1; --n-line: #8A8A82;
+
+  --hi: #FFE94A;
+  --stop: #B33A22; --stop-ink: #4A1409;
+}
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif;
+  font-weight: 400;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: 'Noto Serif TC', Georgia, serif; margin: 0; }
+p, ul, ol, table { margin: 0; }
+
+h1 { font-size: 96px; font-weight: 900; line-height: 1.15; letter-spacing: 1px; }
+h2 { font-size: 56px; font-weight: 700; line-height: 1.15; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.3; }
+
+.eyebrow {
+  font-size: 24px; font-weight: 700; letter-spacing: 5px;
+  color: var(--h-line);
+}
+.lede   { font-size: 32px; color: var(--soft); }
+.big    { font-size: 40px; font-weight: 500; line-height: 1.45; }
+.small  { font-size: 24px; color: var(--soft); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; font-size: 24px; color: var(--mute); }
+.pg   { position: absolute; right: 128px; bottom: 64px; font-size: 24px; color: #55554E; }
+
+mark { background: var(--hi); color: #1A1A1A; padding: 0 6px; border-radius: 3px; }
+
+/* ── 方塊：底色說分層，框線說狀態 ───────────────── */
+.box {
+  box-sizing: border-box;
+  border-radius: 14px;
+  padding: 20px 26px;
+  font-size: 28px;
+  line-height: 1.42;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.box .t { font-family: 'Noto Serif TC', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.25; }
+.box .d { font-size: 26px; line-height: 1.45; }
+
+.hu { background: var(--h-bg); border: 2px solid var(--h-line); color: var(--h-ink); }
+.bo { background: var(--b-bg); border: 2px solid var(--b-line); color: var(--b-ink); }
+.ai { background: var(--a-bg); border: 2px solid var(--a-line); color: var(--a-ink); }
+.nn { background: var(--n-bg); border: 1px solid var(--n-line); color: var(--ink); }
+
+.key  { border-width: 4px; border-color: #1A1A1A; }
+.hot  { background: var(--hi); border: 4px solid #1A1A1A; color: #1A1A1A; }
+.stopb { background: var(--n-bg); border: 4px solid var(--stop); color: var(--stop-ink); }
+
+.tag { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+
+/* ── 版面 ──────────────────────────────────── */
+.row  { display: flex; gap: 24px; }
+.row > * { flex: 1; }
+.col  { display: flex; flex-direction: column; gap: 20px; }
+.grow { flex: 1; }
+
+.chain { display: flex; align-items: stretch; gap: 0; }
+.chain .box { flex: 1; }
+.arrow { align-self: center; flex: 0 0 56px; display: flex; justify-content: center; }
+
+/* ── PART 隔頁 ─────────────────────────────── */
+.divider {
+  background: var(--dark);
+  color: var(--paper);
+  justify-content: center;
+  gap: 28px;
+}
+.divider h2 { font-size: 88px; font-weight: 900; color: var(--paper); }
+.divider .eyebrow { color: var(--hi); }
+.divider .lede { color: #BDBDB4; font-size: 34px; }
+.divider .pg, .divider .foot { color: #6E6E66; }
+
+/* ── 黃螢光宣告頁 ───────────────────────────── */
+.statement {
+  background: var(--hi);
+  color: #1A1A1A;
+  justify-content: center;
+  gap: 40px;
+}
+.statement h2 { font-size: 76px; font-weight: 900; line-height: 1.3; }
+.statement .eyebrow { color: #6B5A00; }
+.statement .lede { color: #3D3400; }
+.statement .pg, .statement .foot { color: #8A7600; }
+
+/* ── 表格 ──────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; font-size: 26px; }
+th, td { text-align: left; padding: 11px 18px; border-bottom: 1px solid #D8D8D0; vertical-align: top; }
+th { font-weight: 700; font-size: 24px; letter-spacing: 1px; color: var(--soft); border-bottom: 2px solid var(--ink); }
+td.k { font-weight: 700; }
+
+/* ── 圖例條 ────────────────────────────────── */
+.legend { display: flex; gap: 14px; font-size: 22px; }
+.legend > div {
+  box-sizing: border-box; border-radius: 10px; padding: 10px 16px;
+  font-weight: 700; white-space: nowrap;
+}
+
+
+/* ══ 章節頁骨架：左邊問題，右邊答案 ══════════════════
+   左欄上半固定回答「在解什麼問題」，下半固定回答「一句話怎麼解」。
+   黃螢光只出現在下半，位置固定，看到黃色就知道是解法。 */
+
+.two  { display: flex; gap: 32px; flex: 1; align-items: stretch; min-height: 0; }
+.ask  { flex: 0 0 620px; display: flex; flex-direction: column; gap: 16px; }
+.give { flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* 上半：這章在解什麼問題 */
+.q {
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 2px solid #DCDCD4;
+  border-left: 10px solid var(--stop);
+  border-radius: 12px;
+  padding: 18px 26px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.q .lb { font-size: 22px; font-weight: 700; letter-spacing: 3px; color: var(--stop); }
+.q .tx { font-size: 30px; line-height: 1.5; }
+.q .cite {
+  font-size: 23px; line-height: 1.5; color: var(--soft);
+  border-top: 1px dashed #D0D0C8; padding-top: 12px;
+}
+
+/* 下半：書的答案，一句話 */
+.a {
+  box-sizing: border-box;
+  background: var(--hi);
+  border: 4px solid #1A1A1A;
+  border-radius: 12px;
+  padding: 18px 26px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.a .lb { font-size: 22px; font-weight: 700; letter-spacing: 3px; color: #6B5A00; }
+.a .tx { font-family: 'Noto Serif TC', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.45; }
+
+/* ══ 編號項目：有幾項就標幾號 ═════════════════════ */
+.n  { display: flex; gap: 14px; align-items: flex-start; }
+.n > .k { flex: 0 0 auto; font-size: 30px; line-height: 1.3; font-weight: 700; }
+.n > .v { flex: 1; min-width: 0; }
+.n .t   { font-family: 'Noto Serif TC', Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.3; }
+.n .d   { font-size: 25px; line-height: 1.45; color: var(--soft); }
+
+/* 編號項目排在一個有底色的方塊裡時，文字沿用方塊的顏色 */
+.box .n .d { color: inherit; opacity: .85; }
+
+/* ══ 去哪看細節 ═══════════════════════════════ */
+.more {
+  font-size: 23px; color: var(--soft); line-height: 1.5;
+  border-top: 1px solid #DCDCD4; padding-top: 14px;
+}
+.more code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+
+/* ══ 全書地圖頁：一章一句書的原話 ═════════════════
+   「不是 A」退成灰，「而是 B」留黑粗體，
+   視線自然落在右半邊，十二句的共同形狀才看得出來。 */
+.qt {
+  font-size: 24px; line-height: 1.45;
+  border-left: 5px solid #DCDCD4;
+  padding: 3px 0 3px 16px; margin: 7px 0;
+}
+.qt .ch { font-weight: 700; margin-right: 10px; }
+.qt .no { color: #9A9A92; }
+.qt b   { font-weight: 700; }
+
+/* ══ 循環圖：四站＋回退線 ══════════════════════
+   站的方塊一律白底灰框——顏色在這頁只用來講「誰做」，
+   不用來講「第幾站」，不然和分層那套撞在一起。 */
+.st {
+  box-sizing: border-box; flex: 1; min-width: 0;
+  background: #FFFFFF; border: 2px solid #C8C8C0; border-radius: 12px;
+  padding: 14px 17px; display: flex; flex-direction: column; gap: 8px;
+}
+.st .num  { font-size: 25px; font-weight: 700; line-height: 1.2; }
+.st .what { font-size: 21px; line-height: 1.4; color: #3A3A34; }
+.st .who  { font-size: 20px; line-height: 1.35; display: flex; gap: 8px; }
+.st .who .tg {
+  flex: 0 0 auto; font-weight: 700; font-size: 19px;
+  padding: 1px 7px; border-radius: 4px; height: fit-content;
+}
+.st .src {
+  font-size: 19px; color: var(--soft); line-height: 1.35;
+  border-top: 1px solid #E2E2DA; padding-top: 6px; margin-top: auto;
+}
+.back {
+  border: 2px dashed #8A8A82; border-radius: 10px;
+  padding: 11px 22px; font-size: 22px; line-height: 1.4; background: #FAFAF7;
+}

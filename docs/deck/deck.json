@@ -1,0 +1,53 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-18T08:30:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "book repo 怎麼運作",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "who",
+    "bigpipe",
+    "tree",
+    "flow",
+    "stages",
+    "card",
+    "jobs",
+    "didnt",
+    "choose"
+  ],
+  "sections": {
+    "s1": {
+      "description": "哪些是借來的方法、哪些是我做的設計，以及整個三層架構。",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "GitHub 上的資料夾、一頁看完的工作流、拆書 8 階段與能力卡格式。",
+      "start": "tree"
+    },
+    "s3": {
+      "description": "8 項任務是誰列的、現在做到哪、哪裡還沒驗證、下一步。",
+      "start": "jobs"
+    }
+  },
+  "faces": {
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

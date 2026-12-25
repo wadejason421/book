@@ -1,0 +1,19 @@
+<section class="pad-foot">
+  <p class="eyebrow"><span class="src c">別人的</span>最小單位長這樣</p>
+  <h2>一張能力卡 = 六段</h2>
+  <p class="sub" style="margin-bottom:6px">六段格式是 cangjie 定的，<span class="hl">內容是我寫的</span>。</p>
+  <p class="sub" style="margin-bottom:0">舉例：<code style="font-size:22px;background:#EEF3F4;padding:2px 8px;color:#336877">cap.solo.pain-cost-test</code>（判斷痛點是真是假）</p>
+  <div class="anat" style="margin-top:22px">
+    <div class="seg"><div class="ltr">R</div><div class="wh">書裡怎麼說</div><p>原文講的做法，附頁碼。<br>「痛點不是需求，是不解決會付出的代價」</p></div>
+    <div class="seg"><div class="ltr">I</div><div class="wh">翻成我的話</div><p>拿掉比喻，講成可操作的規則。</p></div>
+    <div class="seg"><div class="ltr">A1</div><div class="wh">書裡的例子</div><p>原書案例。沒有就老實標「這是演練」。</p></div>
+    <div class="seg"><div class="ltr">A2</div><div class="wh">什麼時候用</div><p>觸發條件。<br>agent 靠這段決定要不要叫出這張卡。</p></div>
+    <div class="seg"><div class="ltr">E</div><div class="wh">實際步驟</div><p>輸入什麼、輸出什麼、什麼叫做完。</p></div>
+    <div class="seg"><div class="ltr">B</div><div class="wh">界線</div><p>什麼情況不適用。</p></div>
+  </div>
+  <div style="margin-top:40px;background:#FFF;border-left:6px solid #336877;padding:26px 32px">
+    <p style="font-size:24px;color:#4C6070">六段是固定的，<strong style="color:#0F2230">不是我自己訂的格式</strong>——這樣不同書的卡才長得一樣，才湊得起來。<br>少了哪一段都不行：少 A2 叫不出來，少 E 不知道怎麼做，少 B 會被亂用。</p>
+  </div>
+  <p class="foot">卡存在 <code style="font-size:20px;background:#EEF3F4;padding:2px 7px;color:#336877">books/&lt;書&gt;/.cangjie/capabilities/cards/</code>　·　26 張都指得回原文頁碼，這是規則要求的「可追溯」</p>
+  <aside>A2 那段最關鍵——它是 agent 的觸發條件，寫不好這張卡就永遠不會被叫出來。</aside>
+</section>
