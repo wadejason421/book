@@ -1,0 +1,140 @@
+# 題庫：真實的創業提問
+#
+# 來源是 Indie Hackers 的貼文標題（人自己打出來的字，不是文章作者整理的），
+# 2026-12-25 搜到。中文是翻成「使用者會怎麼跟 skill 講」的說法。
+#
+# expect  預期落到第幾關。歧義的題目標 ambiguous，那是故意的——
+#         真實的問題本來就會卡在兩關之間，兜底判得準不準看這些。
+
+questions:
+  # ── 第 1 關：有沒有人真的需要 ──────────────────────────
+  - id: q01
+    ask: 我有個點子，想知道到底有沒有人真的需要
+    src: "IH: how do you validate your ideas"
+    url: https://www.indiehackers.com/post/how-do-you-validate-your-ideas-971d0544b4
+    expect: 1
+  - id: q02
+    ask: 我花了一週想驗證點子，但不確定自己做的對不對
+    src: "IH: my takeaways from one week of trying to validate my idea"
+    url: https://www.indiehackers.com/post/my-takeaways-from-one-week-of-trying-to-validate-my-idea-7e0c7c7b33
+    expect: 1
+  - id: q03
+    ask: 朋友都說我的想法很好，但我不知道這算不算數
+    src: "IH: this is how i am validating my idea currently help me to understand where i am going wrong"
+    url: https://www.indiehackers.com/post/this-is-how-i-am-validating-my-idea-currently-help-me-to-understand-where-i-am-going-wrong-2674d9ef99
+    expect: 1
+
+  # ── 第 2 關：別人看不看得懂 ────────────────────────────
+  - id: q04
+    ask: 東西做好了，但別人還是不知道它在幹嘛
+    src: "IH: i built a working product and people still dont understand what it does"
+    url: https://www.indiehackers.com/post/i-built-a-working-product-and-people-still-dont-understand-what-it-does-da12f55eea
+    expect: 2
+  - id: q05
+    ask: 做越久越不會解釋自己的產品，是不是只有我這樣
+    src: "IH: anyone else find they got worse at explaining their product the longer they built it"
+    url: https://www.indiehackers.com/post/anyone-else-find-they-got-worse-at-explaining-their-product-the-longer-they-built-it-b7758d32ab
+    expect: 2
+  - id: q06
+    ask: 有人覺得我的產品是 A，有人覺得是 B，同一個東西每個人看到的都不一樣
+    src: "IH: show ih solving a real problem wasn't enough"
+    url: https://www.indiehackers.com/post/show-ih-solving-a-real-problem-wasn-t-enough-86607015ff
+    expect: 2
+
+  # ── 第 3 關：撐不撐得住 ───────────────────────────────
+  - id: q07
+    ask: 做了三年、花了三十萬，到現在零收入，我該收手嗎
+    src: "IH: 30k 3yrs in with 0 revenue do i quit"
+    url: https://www.indiehackers.com/post/30k-3yrs-in-with-0-revenue-do-i-quit-73948a9419
+    expect: 3
+  - id: q08
+    ask: 什麼時候該放棄一個專案？我不知道怎麼判斷
+    src: "IH: when do you give up on a project"
+    url: https://www.indiehackers.com/post/indie-hackers-when-do-you-give-up-on-a-project-a4f3c3e484
+    expect: 3
+  - id: q09
+    ask: 五個月內轉了七次方向，現在覺得當初不該那麼快放棄
+    src: "IH: i shouldnt have quit this soon lessons learned from pivoting 7 times in 5 months"
+    url: https://www.indiehackers.com/post/i-shouldnt-have-quit-this-soon-lessons-learned-from-pivoting-7-times-in-5-months-38f145e3e9
+    expect: 3
+
+  # ── 第 4 關：離不離得開你 ─────────────────────────────
+  - id: q10
+    ask: 一個人做真的很硬，什麼角色都要我自己扛
+    src: "IH: struggling with so many hats as a founder"
+    url: https://www.indiehackers.com/post/struggling-with-so-many-hats-as-a-founder-969fdb336f
+    expect: 4
+  - id: q11
+    ask: 我想放假，但生意沒有我就停了，怎麼辦
+    src: "IH: how do indie hackers deal with their business when on holiday"
+    url: https://www.indiehackers.com/post/how-do-indie-hackers-deal-with-their-business-when-on-holiday-1e08e7dbf6
+    expect: 4
+  - id: q12
+    ask: 光是要記住所有待辦就快把我榨乾了
+    src: "IH: nobody warns you how much of founder burnout is just remembering things"
+    url: https://www.indiehackers.com/post/nobody-warns-you-how-much-of-founder-burnout-is-just-remembering-things-715df8da56
+    expect: 4
+
+  # ── 第 5 關：有沒有人知道、有沒有人信 ──────────────────
+  - id: q13
+    ask: 上線了，但沒有人找得到我的東西
+    src: "IH: you launched so why is nobody finding your product"
+    url: https://indiehackers.com/post/you-launched-so-why-is-nobody-finding-your-product-51634c4846
+    expect: 5
+  - id: q14
+    ask: 三個產品都上線了，零付費客戶，我覺得問題出在沒人知道
+    src: "IH: 3 products live 0 paying customers heres what i've learned about distribution in 30 days"
+    url: https://www.indiehackers.com/post/3-products-live-0-paying-customers-heres-what-i-ve-learned-about-distribution-in-30-days-552dc73251
+    expect: 5
+  - id: q15
+    ask: 我沒有任何受眾就上線了，第一週什麼都沒發生
+    src: "IH: show ih i launched a saas with no audience heres what happened in the first week"
+    url: https://www.indiehackers.com/post/show-ih-i-launched-a-saas-with-no-audience-heres-what-happened-in-the-first-week-7d911dae8e
+    expect: 5
+
+  # ── 第 6 關：成交靠不靠你本人 ─────────────────────────
+  - id: q16
+    ask: 我不知道該收多少錢
+    src: "IH: how to decide pricing for your new saas project"
+    url: https://www.indiehackers.com/post/how-to-decide-pricing-for-your-new-saas-project-6e9081928e
+    expect: 6
+  - id: q17
+    ask: 怕定太貴沒人買，定太便宜又養不活自己
+    src: "IH: your saas pricing is probably wrong"
+    url: https://www.indiehackers.com/post/your-saas-pricing-is-probably-wrong-ff919fb857
+    expect: 6
+  - id: q18
+    ask: 有三週、十六個真實訪客，零成交
+    src: "IH: three weeks selling 16 real visitors 0 customers"
+    url: https://www.indiehackers.com/post/three-weeks-selling-16-real-visitors-0-customers-25d849c3f4
+    expect: 6
+
+  # ── 故意歧義：真實問題本來就卡在兩關之間 ───────────────
+  - id: q19
+    ask: 我終於把夢想中的專案做出來了，現在卡在零使用者，該怎麼辦
+    src: "IH: i finally built my dream project now i m stuck at 0 users what would you do"
+    url: https://www.indiehackers.com/post/i-finally-built-my-dream-project-now-i-m-stuck-at-0-users-what-would-you-do-79dc05744b
+    expect: ambiguous
+    between: [1, 5]
+    why: 零使用者可能是「沒人要」（第 1 關）也可能是「沒人知道」（第 5 關）。書的順序說要先回第 1 關查。
+  - id: q20
+    ask: 花四個月做的東西，上線當天零註冊
+    src: "IH: i spent 4 months building a saas that got 0 signups on launch day"
+    url: https://www.indiehackers.com/post/i-spent-4-months-building-a-saas-that-got-0-signups-on-launch-day-heres-what-actually-worked-659a35f9e9
+    expect: ambiguous
+    between: [1, 2, 5]
+    why: 可能是沒人要、可能是看不懂、可能是沒人知道。三關都有可能。
+
+  # ── 亂講：測兜底接不接得住 ────────────────────────────
+  - id: q21
+    ask: 我想創業，第一步是什麼
+    src: 使用者原話（2026-12-24）
+    expect: fallback
+  - id: q22
+    ask: 不知道從哪開始
+    src: 使用者原話（2026-12-24）
+    expect: fallback
+  - id: q23
+    ask: 幫我看看我這個生意
+    src: 自己編的——最含糊的那種開場
+    expect: fallback

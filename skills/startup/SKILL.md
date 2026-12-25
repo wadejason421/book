@@ -30,7 +30,8 @@ description: 使用者在推進一個（多半借助 AI 的）一人或小團隊
 | 「想做一個不用每天盯的東西，但不知道那是什麼」 | 定義目標 | `one-piece-define` |
 | 「叫 AI 寫出來的東西很通順，但不是我要的」 | 交辦 | `order-five-fields` |
 | 「我覺得這個痛點很痛」「朋友都說很棒」 | 驗證痛點 | `pain-cost-test` → `pain-3rounds` |
-| 「客戶都說不錯但沒人買」「不知道該繼續還是收手」 | 判讀回饋 | `feedback-filter` → `stop-signals` |
+| 「客戶都說不錯但沒人買」（**有回饋可以篩**） | 判讀回饋 | `feedback-filter` → `stop-signals` |
+| 「投了很久還是零收入」「不知道該繼續還是收手」（**沒有回饋可篩**） | 判讀回饋 | `stop-signals`（三個 STOP）→ 有回饋再用 `feedback-filter` |
 | 「想試一個方向，但怕投太多」 | 低成本試錯 | `lifeboat-loop` → `experiment-guardrails` |
 | 「同時跑四個 AI，每次都要重講背景」 | 編制角色 | `role-contract` → `mvo-fleet` → `relay-24h` |
 | 「每天都在回同樣的問題，想自動化但不知從哪開始」 | 系統化 | `sop-middleware` → `automation-frontline` |

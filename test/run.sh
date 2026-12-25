@@ -17,7 +17,10 @@ for s in skills/*/; do
 done
 [ -z "$(ls skills/*/references/conversation.md 2>/dev/null)" ] && echo "  （沒有對話層，跳過）"
 
-echo "┌─ 四、投影片：有沒有頁被切掉"
+echo "┌─ 四、題目：真實的提問打進來接不接得住"
+python3 test/questions.py | tail -12 || fail=1
+
+echo "┌─ 五、投影片：有沒有頁被切掉"
 for d in books/*/deck docs/deck; do
   [ -f "$d/deck.json" ] || continue
   ids=$(python3 -c "import json;print(' '.join(json.load(open('$d/deck.json'))['order']))")
