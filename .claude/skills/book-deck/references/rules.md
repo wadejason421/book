@@ -104,8 +104,7 @@
 
 `section` 是固定 1080px 的 flex column，內容過多時子元素被 flex 壓扁
 （`flex-shrink` 預設 1），文字從框裡擠出去，但元素的 bounding box 還在畫布內，
-emulator 的檢查過得了。**曾經 44 頁裡有 20 頁超出畫布，emulator 全程報空陣列，
-是使用者自己看出字被切掉的。**
+emulator 的檢查過得了。**一份 44 頁的 deck 可以有 20 頁超出畫布而 emulator 全程報空陣列。**
 
 所以順序是：**先量，再看**。
 

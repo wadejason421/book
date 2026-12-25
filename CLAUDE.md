@@ -11,7 +11,9 @@
 3. **不要改使用者的原料**：`books/*/source/` 只讀不寫。
    （`books/*/notes/` 是我們讀完書寫的產出，可以改；`source/` 才是使用者給的。）
 4. **能力卡要可追溯**：`domains/*/domain.yaml` 的每個 capability 都要能指回
-   `books/<slug>/.cangjie/capabilities/cards/<slug>.md`。指不到的不要寫進 domain。
+   `books/<書的 slug>/.cangjie/capabilities/cards/<卡的 slug>.md`。
+   例：`cap.solo.pain-cost-test` → `books/ai-solo-company/.cangjie/capabilities/cards/pain-cost-test.md`。
+   指不到的不要寫進 domain。
 5. **缺口要誠實**：某個 job 沒有能力卡支撐，就在 `coverage.md` 寫「未覆蓋」，
    不要用相近的能力卡硬湊。缺口就是下一本書的挑選依據。
 6. **衝突要保留**：兩本書講相反的事，在 `coverage.md` 記下雙方主張與適用條件，不要折衷。
