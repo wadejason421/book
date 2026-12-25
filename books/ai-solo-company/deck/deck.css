@@ -191,15 +191,15 @@ td.k { font-weight: 700; }
   background: #FFFFFF; border: 2px solid #C8C8C0; border-radius: 12px;
   padding: 14px 17px; display: flex; flex-direction: column; gap: 8px;
 }
-.st .num  { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.st .what { font-size: 22px; line-height: 1.4; color: #3A3A34; }
-.st .who  { font-size: 21px; line-height: 1.35; display: flex; gap: 8px; }
+.st .num  { font-size: 25px; font-weight: 700; line-height: 1.2; }
+.st .what { font-size: 21px; line-height: 1.4; color: #3A3A34; }
+.st .who  { font-size: 20px; line-height: 1.35; display: flex; gap: 8px; }
 .st .who .tg {
   flex: 0 0 auto; font-weight: 700; font-size: 19px;
   padding: 1px 7px; border-radius: 4px; height: fit-content;
 }
 .st .src {
-  font-size: 20px; color: var(--soft); line-height: 1.35;
+  font-size: 19px; color: var(--soft); line-height: 1.35;
   border-top: 1px solid #E2E2DA; padding-top: 6px; margin-top: auto;
 }
 .back {
