@@ -22,7 +22,7 @@ section {
   padding: 128px 128px 160px;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 26px;
   line-height: 1.5;
 }
 
@@ -30,7 +30,7 @@ h1, h2, h3 { font-family: 'Noto Serif TC', Georgia, serif; margin: 0; }
 p, ul, ol, table { margin: 0; }
 
 h1 { font-size: 96px; font-weight: 900; line-height: 1.15; letter-spacing: 1px; }
-h2 { font-size: 60px; font-weight: 700; line-height: 1.15; }
+h2 { font-size: 56px; font-weight: 700; line-height: 1.15; }
 h3 { font-size: 32px; font-weight: 700; line-height: 1.3; }
 
 .eyebrow {
@@ -50,10 +50,10 @@ mark { background: var(--hi); color: #1A1A1A; padding: 0 6px; border-radius: 3px
 .box {
   box-sizing: border-box;
   border-radius: 14px;
-  padding: 26px 30px;
+  padding: 20px 26px;
   font-size: 28px;
-  line-height: 1.45;
-  display: flex; flex-direction: column; gap: 10px;
+  line-height: 1.42;
+  display: flex; flex-direction: column; gap: 8px;
 }
 .box .t { font-family: 'Noto Serif TC', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.25; }
 .box .d { font-size: 26px; line-height: 1.45; }
@@ -105,7 +105,7 @@ mark { background: var(--hi); color: #1A1A1A; padding: 0 6px; border-radius: 3px
 
 /* ── 表格 ──────────────────────────────────── */
 table { width: 100%; border-collapse: collapse; font-size: 26px; }
-th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid #D8D8D0; vertical-align: top; }
+th, td { text-align: left; padding: 11px 18px; border-bottom: 1px solid #D8D8D0; vertical-align: top; }
 th { font-weight: 700; font-size: 24px; letter-spacing: 1px; color: var(--soft); border-bottom: 2px solid var(--ink); }
 td.k { font-weight: 700; }
 
@@ -121,8 +121,8 @@ td.k { font-weight: 700; }
    左欄上半固定回答「在解什麼問題」，下半固定回答「一句話怎麼解」。
    黃螢光只出現在下半，位置固定，看到黃色就知道是解法。 */
 
-.two  { display: flex; gap: 40px; flex: 1; align-items: stretch; min-height: 0; }
-.ask  { flex: 0 0 620px; display: flex; flex-direction: column; gap: 22px; }
+.two  { display: flex; gap: 32px; flex: 1; align-items: stretch; min-height: 0; }
+.ask  { flex: 0 0 620px; display: flex; flex-direction: column; gap: 16px; }
 .give { flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 
 /* 上半：這章在解什麼問題 */
@@ -132,8 +132,8 @@ td.k { font-weight: 700; }
   border: 2px solid #DCDCD4;
   border-left: 10px solid var(--stop);
   border-radius: 12px;
-  padding: 24px 28px;
-  display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 26px;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .q .lb { font-size: 22px; font-weight: 700; letter-spacing: 3px; color: var(--stop); }
 .q .tx { font-size: 30px; line-height: 1.5; }
@@ -148,8 +148,8 @@ td.k { font-weight: 700; }
   background: var(--hi);
   border: 4px solid #1A1A1A;
   border-radius: 12px;
-  padding: 24px 28px;
-  display: flex; flex-direction: column; gap: 10px;
+  padding: 18px 26px;
+  display: flex; flex-direction: column; gap: 8px;
 }
 .a .lb { font-size: 22px; font-weight: 700; letter-spacing: 3px; color: #6B5A00; }
 .a .tx { font-family: 'Noto Serif TC', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.45; }
@@ -170,3 +170,15 @@ td.k { font-weight: 700; }
   border-top: 1px solid #DCDCD4; padding-top: 14px;
 }
 .more code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+
+/* ══ 全書地圖頁：一章一句書的原話 ═════════════════
+   「不是 A」退成灰，「而是 B」留黑粗體，
+   視線自然落在右半邊，十二句的共同形狀才看得出來。 */
+.qt {
+  font-size: 24px; line-height: 1.45;
+  border-left: 5px solid #DCDCD4;
+  padding: 3px 0 3px 16px; margin: 7px 0;
+}
+.qt .ch { font-weight: 700; margin-right: 10px; }
+.qt .no { color: #9A9A92; }
+.qt b   { font-weight: 700; }

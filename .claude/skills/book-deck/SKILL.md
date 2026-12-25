@@ -124,8 +124,24 @@ chapters/ 還缺章就停下來說缺哪幾章，不要只用 notes/ 硬做。
 4. **第一送**：`project/deck.json` ＋ `project/deck.css` ＋ 封面，一次送出去，
    使用者才不會一直看空白。
 5. **之後一個 PART 送一次**，送完立刻看一遍再往下。
-6. **看一遍**：用 artifact-emulator 的 `auto_look.py see`，
-   把 `errors` 修到 **空陣列**。常見三類在下面。
+6. **量一遍，再看一遍**。兩件事都要做，順序不能反：
+
+   ```bash
+   node .claude/skills/book-deck/scripts/fit.js books/<slug>/deck <所有頁 id>
+   ```
+
+   **emulator 的 `errors: []` 不代表版面沒問題。** 這次 44 頁裡有 20 頁內容
+   超出 1080px 的畫布，emulator 全程報空陣列，是使用者自己看出字被切掉的。
+   原因：`section` 是固定 1080px 的 flex column，內容過多時子元素被 flex
+   壓扁（`flex-shrink` 預設 1），文字從框裡擠出去，但元素的 bounding box
+   還在畫布內，emulator 的檢查過得了。
+
+   判讀：**超過 1080 就是會被切；1040–1080 是臨界，留不到 40px 餘裕就要處理。**
+   某頁超高時用 `who.js` 找兇手——注意 `.ask` 和 `.give` 因為
+   `align-items: stretch` 一定一樣高，要再往下看一層才知道是哪邊撐的。
+
+   量完沒問題，再用 artifact-emulator 的 `auto_look.py see` 看視覺，
+   把 `errors` 修到空陣列。
 7. **存回 repo**：`cp -r` 整個 `project/` 到 `books/<slug>/deck/`，
    寫一份 `deck/README.md` 說明頁序與版型規則。
 8. **更新索引**：書的 `README.md`、`map.md` 加上 `deck/` 的入口。
@@ -144,6 +160,22 @@ chapters/ 還缺章就停下來說缺哪幾章，不要只用 notes/ 硬做。
 
 **中文一個字約等於 font-size 的寬度**。欄寬 800px、字級 25px → 一行 32 字。
 算完再寫，不要寫完再縮。
+
+### 版面超高了怎麼砍
+
+照這個順序，先改共用的，再改單頁的，最後才砍內容：
+
+| 順序 | 動作 | 一頁省多少 |
+|---|---|---|
+| 1 | `section` 的 `gap`（36→26） | 20px |
+| 2 | `th, td` 的 `padding`（16→11px） | 每列 10px，六列的表省 60px |
+| 3 | `.box` 的 `padding`（26→20）、`.q` `.a` 的 `padding`（24→18） | 12px 一個 |
+| 4 | 該頁 inline 的 `font-size` −1 到 −2px | 看行數，通常 30–60px |
+| 5 | 說明性的 `.box nn` 改成 `.more`（無框純文字） | 省掉框的 padding，約 40px |
+| 6 | 砍內容：長引文換成書裡更短的原話，細節移進 `<aside>` | 一句 50px |
+
+**1–3 改 `deck.css`，會讓每一頁都鬆一點，沒有副作用。** 先做完這三步再處理單頁。
+第 6 步要留到最後，而且砍的時候優先砍「我寫的轉述」，留「書的原話」。
 
 ## 這次踩到的三個坑
 
