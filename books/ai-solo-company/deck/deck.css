@@ -182,3 +182,27 @@ td.k { font-weight: 700; }
 .qt .ch { font-weight: 700; margin-right: 10px; }
 .qt .no { color: #9A9A92; }
 .qt b   { font-weight: 700; }
+
+/* ══ 循環圖：四站＋回退線 ══════════════════════
+   站的方塊一律白底灰框——顏色在這頁只用來講「誰做」，
+   不用來講「第幾站」，不然和分層那套撞在一起。 */
+.st {
+  box-sizing: border-box; flex: 1; min-width: 0;
+  background: #FFFFFF; border: 2px solid #C8C8C0; border-radius: 12px;
+  padding: 14px 17px; display: flex; flex-direction: column; gap: 8px;
+}
+.st .num  { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.st .what { font-size: 22px; line-height: 1.4; color: #3A3A34; }
+.st .who  { font-size: 21px; line-height: 1.35; display: flex; gap: 8px; }
+.st .who .tg {
+  flex: 0 0 auto; font-weight: 700; font-size: 19px;
+  padding: 1px 7px; border-radius: 4px; height: fit-content;
+}
+.st .src {
+  font-size: 20px; color: var(--soft); line-height: 1.35;
+  border-top: 1px solid #E2E2DA; padding-top: 6px; margin-top: auto;
+}
+.back {
+  border: 2px dashed #8A8A82; border-radius: 10px;
+  padding: 11px 22px; font-size: 22px; line-height: 1.4; background: #FAFAF7;
+}

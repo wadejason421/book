@@ -1,5 +1,5 @@
 {
-  "v": 10,
+  "v": 11,
   "createdOnFiles": {
     "v": 1,
     "at": "2026-12-23T09:33:39Z"
@@ -16,9 +16,9 @@
   "order": [
     "cover",
     "core",
+    "loop",
     "framework",
     "spine",
-    "oneline",
     "part1",
     "ch1a",
     "ch1b",
@@ -56,6 +56,7 @@
     "ch12b",
     "ch12c",
     "thread",
+    "oneline",
     "honest",
     "howto"
   ],
