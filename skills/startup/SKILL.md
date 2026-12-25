@@ -26,6 +26,7 @@ description: 使用者在推進一個（多半借助 AI 的）一人或小團隊
 |---|---|---|
 | 「什麼都做得出來，但不知道哪件值得做」「每天很忙但離結果很遠」 | 定位 | `position-ladder` |
 | 「做了三個月不敢上線」「總覺得還差一點」 | 交付 | `ship-it-first` → `rejectable-version` → `harbor-check` |
+| 「做出來了，但不知道算不算可以拿出去」 | 交付 | `prototype-standard`（10 人裡 8 人 30 秒內看懂）→ `harbor-check` |
 | 「想做一個不用每天盯的東西，但不知道那是什麼」 | 定義目標 | `one-piece-define` |
 | 「叫 AI 寫出來的東西很通順，但不是我要的」 | 交辦 | `order-five-fields` |
 | 「我覺得這個痛點很痛」「朋友都說很棒」 | 驗證痛點 | `pain-cost-test` → `pain-3rounds` |
