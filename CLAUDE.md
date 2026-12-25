@@ -23,6 +23,19 @@
    清單再找書填，那會把後面的書往猜出來的框裡塞。也不要寫 `out_of_scope`：
    邊界由累積的任務自然浮現。
 
+## 改完要跑測試
+
+```bash
+./test/run.sh
+```
+
+加書、改 skill、動投影片、改 `domain.yaml`——**動完就跑**，不要等到最後。
+測的是中心主旨（CLAUDE.md 八條）、檔案之間對不對、對話層有沒有死路、
+投影片有沒有頁被切。細節看 [`test/README.md`](test/README.md)。
+
+加新測試的判準：**它能不能抓到一個我真的會犯的錯？**
+寫完先故意弄壞一次，確認它會報錯——不會報錯的測試比沒有測試更糟。
+
 ## SKILL.md 的要求
 
 - frontmatter 只有 `name`、`description`；`description` 寫觸發條件，不是功能介紹
@@ -50,6 +63,8 @@
 4. 重算 `coverage.md`：四種缺口 `claimed-not-covered` / `card-orphan` /
    `single-source` / `conflict`，每種附證據
 5. 重新編譯 `skills/<領域>/`，版本 +1，CHANGELOG 寫明哪本書帶來哪個改變、
-   **以及這批卡的驗證狀態**
+   **以及這批卡的驗證狀態**。用 `make-skill` 編——卡編進去還不算出貨，
+   **人要問得動它才算**
 6. 用 book-deck 產投影片。**導讀五頁做完先給使用者看**，確認沒看過書的人看得懂，
    再往下做章節頁。做完更新 README 與既有投影片會過期的頁
+7. 跑 `./test/run.sh`，全過才算完成
