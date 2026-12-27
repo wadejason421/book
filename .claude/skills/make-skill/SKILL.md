@@ -111,8 +111,20 @@ description: 在這個 book repo 裡，要把一個領域的能力卡做成「�
 | 層 | 測什麼 | 怎麼跑 |
 |---|---|---|
 | 機械 | 死連結、死路、沒翻譯的詞 | `node scripts/check-dialog.js skills/<領域>` |
+| **規則繼承** | **`references/dialog.md` 的規則，編出來的 skill 有沒有** | `python3 test/inherit.py` |
 | 冷讀 | 沒讀過書的人問 20 題，接不接得住 | 見 [`references/blind-test.md`](references/blind-test.md) |
 | 人 | 像不像真人 | 一份完整逐字稿給使用者看 |
+
+🔴 **「規則繼承」這一層是 2026-12-27 加的，因為它漏過一次**：
+`references/dialog.md` 當時寫了七條「測試打出來的」規則，
+**編進 `skills/startup/` 的只有三條**。漏掉的四條裡，有一條正是
+「用一條判準之前，先確認它的前提成立」——而 `dialog.md` 自己記著
+那一條是隔離對照測試打出來的、**那一場 skill 輸給了沒有 skill 的對照組**。
+
+**規則寫在這裡不會生效，要編進去才會。** 顧問讀的是 `skills/<領域>/`，不是這裡。
+
+加新規則到 `dialog.md` 時，**同時加進 `test/inherit.yaml`**，
+否則下一本書重新編譯會再漏一次。那支測試會雙向檢查，反向那半就是在抓這件事。
 
 **機械檢查過不了就不要給人看。** 死路和死連結用眼睛找不出來，
 跟 `book-deck` 的版面一樣——emulator 會報空陣列，但字就是被切掉了。
@@ -124,6 +136,7 @@ description: 在這個 book repo 裡，要把一個領域的能力卡做成「�
 ```bash
 cd skills/<領域>
 node ../../.claude/skills/make-skill/scripts/check-dialog.js .
+cd ../.. && python3 test/inherit.py
 ```
 
 腳本查前四項，後三項人工看：
