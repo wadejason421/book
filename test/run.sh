@@ -10,7 +10,7 @@ python3 test/rules.py || fail=1
 echo "┌─ 二、一致性：檔案之間對不對"
 python3 test/integrity.py || fail=1
 
-echo "┌─ 三、三道關：用卡之前擋不擋得住"
+echo "┌─ 三、四道關：用卡之前擋不擋得住"
 python3 test/gates.py || fail=1
 
 echo "┌─ 四、對話層：死路與選項"

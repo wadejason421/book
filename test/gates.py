@@ -21,7 +21,7 @@ def t(name, cond, detail=""):
         fail += 1
         print(f"  ✗ {name}" + (f"\n      {detail}" if detail else ""))
 
-print("┌─ 三道關")
+print("┌─ 四道關")
 
 for skill in sorted(glob.glob("skills/*/")):
     name = os.path.basename(skill.rstrip("/"))
@@ -75,10 +75,11 @@ for skill in sorted(glob.glob("skills/*/")):
       not unmarked, f"沒講明的：{' '.join(sorted(unmarked))}")
 
     # ── 三道關本身要在 SKILL.md 裡，而且要在路由表前面（用卡前就要跑）
-    gate_at = body.find("用卡之前，先跑這三道關")
+    gate_at = body.find("用卡之前，先跑這四道關")
     route_at = body.find("先對位：使用者說什麼，翻哪張卡")
-    t(f"{name} SKILL.md 有「用卡之前，先跑這三道關」", gate_at > 0)
-    t(f"{name} 三道關排在路由表之後、主線流程之前",
+    t(f"{name} SKILL.md 有「用卡之前，先跑這四道關」", gate_at > 0)
+    t(f"{name} 有第四關（說得出是哪一張）", "### 第四關" in body)
+    t(f"{name} 四道關排在路由表之後、主線流程之前",
       gate_at > route_at > 0 and gate_at < body.find("## 主線流程"),
       f"關在 {gate_at}、路由在 {route_at}")
 
@@ -90,8 +91,10 @@ for skill in sorted(glob.glob("skills/*/")):
         ("不要替他決定", "關三：一半一半不准下定論"),
         ("有沒有一個關鍵環節是書裡找不到的", "關三的判斷方式"),
         ("我在這一輪丟掉的事實，有沒有彼此相關", "回頭看：被一件一件移出的事實"),
+        ("不准說「照這套判準」", "關四：說不出是哪一張就是誤用的溫床"),
+        ("括號裡附卡名", "關四：怎麼標"),
     ]:
         t(f"{name} 保留了「{must}」（{why}）", must in body)
 
-print(f"★ 三道關：{ok} 過、{fail} 不過")
+print(f"★ 四道關：{ok} 過、{fail} 不過")
 sys.exit(1 if fail else 0)
