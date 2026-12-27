@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""對話逐字稿的機械檢查：五個改動有沒有在實際對話裡出現。
+
+為什麼要這一支：`gates.py` 查的是「SKILL.md 有沒有寫那條要求」，
+這一支查的是「**實際對話裡做到了沒**」。寫了不等於做到。
+
+不取代裁判——裁判讀原文判內容，這一支只抓機械性的違規（條號、沒標推測、沒卡名）。
+機械抓得到的就不要花一個 agent 去抓。
+
+用法：python3 test/transcript-check.py [逐字稿路徑...]
+      不給路徑則檢查 verification/ 底下最新一批的全部 transcript.md
+"""
+import glob, os, re, sys
+
+ok = fail = 0
+def t(name, cond, note=""):
+    global ok, fail
+    if cond: ok += 1; print(f"  ✓ {name}" + (f"  {note}" if note else ""))
+    else:    fail += 1; print(f"  ✗ {name}" + (f"  {note}" if note else ""))
+
+paths = sys.argv[1:]
+if not paths:
+    batches = sorted(glob.glob("verification/2*/"), reverse=True)
+    paths = sorted(glob.glob(os.path.join(batches[0], "*", "transcript.md"))) if batches else []
+
+print("┌─ 逐字稿：五個改動在實際對話裡做到了沒")
+if not paths:
+    print("  ⓘ 沒有找到逐字稿，跳過"); sys.exit(0)
+
+for p in paths:
+    b = open(p, encoding="utf-8").read()
+    # 只檢查顧問說的話。「### 客戶」之後、下一個「### 顧問」之前的是客戶的話。
+    name = "/".join(p.split("/")[-3:-1])
+
+    # 一、對外的話裡不准有條號（卡名可以、條號不行）
+    nums = re.findall(r"B-\d+|判準\s*\d+|第\s*\d+\s*題|邊界第[一二三四五六七八九十\d]+條", b)
+    t(f"{name} 對外零條號", not nums,
+      f"找到 {len(set(nums))} 種：{sorted(set(nums))[:3]}" if nums else "")
+
+    # 二、要說得出是哪一張卡
+    cards = set(re.findall(r"`([a-z][a-z0-9-]{3,})`", b))
+    t(f"{name} 說得出是哪幾張卡", len(cards) >= 3, f"{len(cards)} 張")
+
+    # 三、自己推的要標明
+    t(f"{name} 推測有標明",
+      bool(re.search(r"我自己編|我猜的|我推的|我自己接的|書沒有這樣寫|照做出事算我的|是我判斷的", b)))
+
+    # 四、「這張卡擋你」要跟「這本書沒有」分開
+    t(f"{name} 有區分「卡擋你」與「書沒有」",
+      bool(re.search(r"自己寫著|自己寫明|自己標著|接不住你|不在它的範圍|這張卡自己", b)))
+
+    # 五、說「沒有」之後要接做法（抓「整段只有沒有然後結束」）
+    has_none = bool(re.search(r"一個字都沒有|完全沒有|我這邊沒有|書裡沒有|是空的", b))
+    has_how  = bool(re.search(r"具體怎麼做|下面.{0,8}是我自己編|你可以|先做|第一步|明天", b))
+    t(f"{name} 說「沒有」之後有接做法", (not has_none) or has_how)
+
+print(f"★ 逐字稿：{ok} 過、{fail} 不過")
+sys.exit(1 if fail else 0)

@@ -17,6 +17,8 @@ echo "┌─ 四、四道關：用卡之前擋不擋得住"
 python3 test/gates.py || fail=1
 echo
 python3 test/no-leak.py || fail=1
+echo
+python3 test/transcript-check.py || fail=1
 
 echo "┌─ 五、對話層：死路與選項"
 for s in skills/*/; do
