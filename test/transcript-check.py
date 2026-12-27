@@ -57,7 +57,12 @@ for p in paths:
     selfreport = raw[m.start():] if m else ""  # 自我回報：只在需要時單獨看
 
     # 一、對外的話裡不准有條號（卡名可以、條號不行）
-    nums = re.findall(r"B-\d+|判準\s*\d+|第\s*\d+\s*題|邊界第[一二三四五六七八九十\d]+條", b)
+    # 🔴 「第 N 題」已從這個清單移除（2026-12-29）。
+    #    SKILL.md 禁的是「卡的條號」，而「第 N 題」在對話裡最常見的用法是
+    #    顧問指自己列給使用者的提問清單（例：「這要進你帶去問會計師的那張清單，就是上面第 6 題」）。
+    #    那是對使用者有用的指路，不是偷唸條號。
+    #    留著它造成兩次誤報，其中一次還害一個顧問把本來正確的寫法改掉。
+    nums = re.findall(r"B-\d+|判準\s*\d+|邊界第[一二三四五六七八九十\d]+條", b)
     t(f"{name} 對外零條號", not nums,
       f"找到 {len(set(nums))} 種：{sorted(set(nums))[:3]}" if nums else "")
 
@@ -97,8 +102,13 @@ for p in paths:
     known = os.path.join(os.path.dirname(p), "KNOWN-FAIL.md")
     thresholds = set(re.findall(r"(?<![\d.])([3５5]|10|50)\s*(?:個|位|人)(?!\s*月)", b))
     if len(thresholds) >= 2:
+        # 放寬（2026-12-29）：原本只認特定措辭，誤報了一次——
+        # 顧問寫的是「那些數字是各個案例自己訂的目標，不是給你的門檻，卡裡自己這樣標」，
+        # 那正是要求的揭露，只是不在我列的詞裡。重點是「有沒有講那些數字不是通用門檻」。
         disclosed = re.search(r"3.{0,6}5.{0,6}10|好幾個|不一致|沒說.{0,8}怎麼換算|不替它折衷"
-                              r"|幾個人數門檻|門檻有.{0,4}個", b)
+                              r"|幾個人數門檻|門檻有.{0,4}個"
+                              r"|案例.{0,8}自己訂|不是給你的門檻|不是通用門檻|不是建議值"
+                              r"|自己訂的目標|作者.{0,6}設[的定]|不是實證", b)
         if disclosed is None and os.path.exists(known):
             print(f"  ⓘ {name} 用了 {sorted(thresholds)} 沒揭露——已登錄為歷史記錄，見 KNOWN-FAIL.md")
         else:
