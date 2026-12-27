@@ -35,12 +35,13 @@
 > 第一本書跑完全程，**給人看的那條線完整**——讀書、畫骨架、畫每章圖、做投影片，
 > 整條都做得出來，而且說明文件全部通用，換一本非 AI 的書也適用。
 >
-> **還沒做的是另一半**：`skills/startup/` 編出來了，但沒有人真的在實際情境裡叫過它。
-> 從卡到「一個沒讀過書的人能直接用」還有距離，那是下一步。
+> **另一半已經開始測了**：`skills/startup/` 跑過三場隔離測試（真人處境 × 三個 agent × 四道關），
+> 舊的三類誤用全部擋掉，但打出一個還沒收斂的新問題——**開處方時不讀排除條款**。
+> 怎麼測、測到什麼、還差什麼，看 [`verification/`](verification/)。
 
 | 領域 | 書 | 能力卡 | 任務 | 覆蓋 | skill 版本 |
 |---|---|---|---|---|---|
-| [創業 `startup`](domains/startup/) | 1 | 26 | 12 | 9/12 有 3 張以上卡；`find-order` 1 張、`start-today` 1 張、`translate-order` 2 張 | 0.3.0 |
+| [創業 `startup`](domains/startup/) | 1 | 26 | 12 | 9/12 有 3 張以上卡；`find-order` 1 張、`start-today` 1 張、`translate-order` 2 張 | 0.4.0 |
 
 > 任務不是先列好再找書填，是從書裡長出來的——`domain.yaml` 的每個 job 都指得回某一章。
 > 還缺什麼、下一本該讀什麼，看 [`domains/startup/coverage.md`](domains/startup/coverage.md)。
