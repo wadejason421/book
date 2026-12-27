@@ -13,6 +13,21 @@
 """
 import glob, os, re, sys
 
+def unsourced_numbers():
+    """從卡的 B 段自動抽出「書自己說沒依據」的數字。
+
+    不要手寫清單——卡改了清單就過時。從卡裡抽，卡是正本。
+    """
+    pat = re.compile(r"[^\n]{0,120}(?:作者自[己設]|自己設定的門檻|不是實證|素材沒有給依據"
+                     r"|沒有依據|素材從未說明|舉例[，,]不是建議值|不是建議值)[^\n]{0,120}")
+    out = {}
+    for f in glob.glob("skills/*/references/capabilities/*.md"):
+        for m in pat.findall(open(f, encoding="utf-8").read()):
+            for n in re.findall(r"\d+(?:\s*[／/]\s*\d+)*\s*(?:秒|天|週|個月|次|人|位|%|元|萬)", m):
+                out.setdefault(n.replace(" ", ""), set()).add(f.split("/")[-1][:-3])
+    return out
+
+
 ok = fail = 0
 def t(name, cond, note=""):
     global ok, fail
@@ -49,6 +64,30 @@ for p in paths:
     # 四、「這張卡擋你」要跟「這本書沒有」分開
     t(f"{name} 有區分「卡擋你」與「書沒有」",
       bool(re.search(r"自己寫著|自己寫明|自己標著|接不住你|不在它的範圍|這張卡自己", b)))
+
+    # 六、ⓘ 規約型數字：列出來給裁判查，不自動判通過／不通過
+    #
+    #    為什麼是 ⓘ 不是 ✓/✗：2026-12-29 寫成硬判之後，真實逐字稿上誤報了兩次——
+    #    一次是顧問正確地「警告不要混淆那些人數門檻」被當成引用，
+    #    一次是「AdSense 跑滿 30 天」跟 sop-middleware 的「30 天」純粹撞號。
+    #    真假要讀上下文才判得出來，機器判不了。
+    #    **誤報的測試比沒有測試更糟**（會讓人學會忽略它），所以降級成提示。
+    UN = unsourced_numbers()
+    hits = []
+    for num, cards in UN.items():
+        probe = re.sub(r"(\d)(?=[^\d])", r"\1\\s*", re.escape(num))
+        if re.search(probe, b):
+            hits.append(f"{num}({'/'.join(sorted(cards))})")
+    if hits:
+        print(f"  ⓘ {name} 出現了 {len(hits)} 個「卡自己說沒依據」的數字，裁判要逐個對上下文：")
+        print(f"      {sorted(set(hits))}")
+
+    # 七、ⓘ 「這是書說的」出現幾次——不自動判真假（要讀原文），列出來給人查
+    claims = re.findall(r"[^\n。]{0,40}(?:這是書|書給的|書說的|書裡的順序|書的順序)[^\n。]{0,40}", b)
+    if claims:
+        print(f"  ⓘ {name} 宣稱「這是書說的」{len(claims)} 處，裁判要逐處對原文：")
+        for c in claims[:4]:
+            print(f"      {c.strip()}")
 
     # 五、說「沒有」之後要接做法（抓「整段只有沒有然後結束」）
     has_none = bool(re.search(r"一個字都沒有|完全沒有|我這邊沒有|書裡沒有|是空的", b))
