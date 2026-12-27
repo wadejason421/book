@@ -10,17 +10,20 @@ python3 test/rules.py || fail=1
 echo "┌─ 二、一致性：檔案之間對不對"
 python3 test/integrity.py || fail=1
 
-echo "┌─ 三、對話層：死路與選項"
+echo "┌─ 三、三道關：用卡之前擋不擋得住"
+python3 test/gates.py || fail=1
+
+echo "┌─ 四、對話層：死路與選項"
 for s in skills/*/; do
   [ -f "$s/references/conversation.md" ] || continue
   node .claude/skills/make-skill/scripts/check-dialog.js "$s" || fail=1
 done
 [ -z "$(ls skills/*/references/conversation.md 2>/dev/null)" ] && echo "  （沒有對話層，跳過）"
 
-echo "┌─ 四、題目：真實的提問打進來接不接得住"
+echo "┌─ 五、題目：真實的提問打進來接不接得住"
 python3 test/questions.py | tail -12 || fail=1
 
-echo "┌─ 五、投影片：有沒有頁被切掉"
+echo "┌─ 六、投影片：有沒有頁被切掉"
 for d in books/*/deck docs/deck; do
   [ -f "$d/deck.json" ] || continue
   ids=$(python3 -c "import json;print(' '.join(json.load(open('$d/deck.json'))['order']))")
