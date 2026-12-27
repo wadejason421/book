@@ -121,6 +121,15 @@ for skill in sorted(glob.glob("skills/*/")):
     t(f"{name} 「完全沒有」要接一個明標為推測的做法",
       re.search(r"明標為推測的具體做法|這是我猜的、書沒有這樣寫", body) is not None)
 
+    # ── 2026-12-27 裁判查到的：規則文件自己違反自己的規則
+    # 研究說「例子跟指令衝突，通常是例子贏」（verification/fixes/LOG.md 第 1 圈），
+    # 所以一個示範了違規行為的 ✅ 範例，比沒有範例更糟。
+    good_ex = re.findall(r"^>\s*✅\s*(.+)$", body, re.M)
+    bad_ex  = [e for e in good_ex if re.search(r"判準\s*\d|B-\d|第\s*\d+\s*題", e)]
+    t(f"{name} 的 ✅ 範例沒有示範它自己列為 ❌ 的行為",
+      not bad_ex,
+      f"這些 ✅ 範例唸了條號：{bad_ex}" if bad_ex else "")
+
     # ── 不可以再出現的東西（回歸守門）
     #    這張摘要表曾經讓顧問讀摘要代替讀原文，而且表裡有一列是錯的。
     t(f"{name} 沒有把各張卡 B 段條件的摘要表加回來",
