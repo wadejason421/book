@@ -85,5 +85,42 @@ t("說明文件沒有死連結", not dead_links, "; ".join(dead_links[:3]))
 
 for s in ok:  print(f"  ✓ {s}")
 for s in bad: print(f"  ✗ {s}")
+
+# ── 🔴 2026-12-29（R10 裁判打出來的）：coverage.md 更正過的缺口，SKILL.md 要同步
+#
+#    真實傷害：coverage.md 2026-12-25 更正「行銷那一塊原本記成沒有節奏沒有判準，
+#    查證後確認記錯了，有節奏也有判準」，但 SKILL.md 的停止條件沒跟著改
+#    （到 2026-12-29 還寫著「行銷與生產管線 — 缺口。各只有一句原則與三個詞」）。
+#    顧問讀的是 SKILL.md，於是對一個求助者說「這本書整塊沒有」。那個人因此不會去用
+#    書裡其實有的三項信任施工、三個最小行銷動作和三題檢核。
+#    這是 CLAUDE.md 第 5 條的反面：把一個已經撤回的過度宣稱留在出貨的 skill 裡。
+#
+#    ⓘ 不是 ✓/✗：第一版我寫成字串比對，而兩邊的措辭本來就不一樣
+#    （coverage 寫「沒有節奏、沒有通路、沒有判準」，SKILL 寫「各只有一句原則與三個詞」），
+#    所以它一個都抓不到——那就是「不會報錯的測試」，比沒有測試更糟。
+#    真要判得準得讀懂兩段話說的是不是同一件事，機器判不了。
+#    所以改成：把需要人工核對的那幾組列出來。
+print()
+print("┌─ 缺口聲明：coverage.md 更正過的，SKILL.md 要人工核對")
+cov = open("domains/startup/coverage.md", encoding="utf-8").read()
+sk_body = open("skills/startup/SKILL.md", encoding="utf-8").read()
+sk_stop = sk_body[sk_body.find("## 停止條件"):] if "## 停止條件" in sk_body else ""
+
+retract_topics = []
+for blk in re.findall(r"\|\s*\*\*([^*|]{2,20})\*\*\s*\|[^|]*\|([^|]*⚠️[^|]*(?:修正|再修)[^|]*)\|", cov):
+    retract_topics.append(blk[0].strip())
+
+if retract_topics:
+    print(f"  ⓘ coverage.md 對這 {len(retract_topics)} 個主題發過更正，"
+          f"SKILL.md 的停止條件要跟它一致：")
+    for topic in retract_topics:
+        hit = "有寫" if any(k in sk_stop for k in topic.replace("的", "")) else "沒寫"
+        print(f"      「{topic}」→ SKILL.md 停止條件{hit}")
+    print("      （2026-12-29 的教訓：coverage 撤回了「行銷沒有節奏判準」，")
+    print("        SKILL.md 四天沒跟上，顧問照著對人說了一句不實的話）")
+else:
+    print("  ⓘ coverage.md 目前沒有標了「修正／再修」的主題")
+
+
 print(f"\n★ 一致性：{len(ok)} 過、{len(bad)} 不過\n")
 sys.exit(1 if bad else 0)
