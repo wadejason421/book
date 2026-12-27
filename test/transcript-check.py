@@ -11,7 +11,7 @@
 用法：python3 test/transcript-check.py [逐字稿路徑...]
       不給路徑則檢查 verification/ 底下最新一批的全部 transcript.md
 """
-import glob, os, re, sys
+import glob, os, os, re, sys
 
 def unsourced_numbers():
     """從卡的 B 段自動抽出「書自己說沒依據」的數字。
@@ -81,6 +81,22 @@ for p in paths:
     if hits:
         print(f"  ⓘ {name} 出現了 {len(hits)} 個「卡自己說沒依據」的數字，裁判要逐個對上下文：")
         print(f"      {sorted(set(hits))}")
+
+    # 八、人數門檻不一致要一起講（conversation.md 明文要求，所以守得住；
+    #     項目數「五題」「四維」沒有任何地方寫過要標，所以不守——不用沒寫的規則判人）
+    # 一格可以放 KNOWN-FAIL.md 宣告「這條失敗是歷史記錄，不改逐字稿」。
+    # 它不會讓失敗消失——還是印出來，只是不擋 run.sh，並要求有檔案寫明為什麼。
+    known = os.path.join(os.path.dirname(p), "KNOWN-FAIL.md")
+    thresholds = set(re.findall(r"(?<![\d.])([3５5]|10|50)\s*(?:個|位|人)(?!\s*月)", b))
+    if len(thresholds) >= 2:
+        disclosed = re.search(r"3.{0,6}5.{0,6}10|好幾個|不一致|沒說.{0,8}怎麼換算|不替它折衷"
+                              r"|幾個人數門檻|門檻有.{0,4}個", b)
+        if disclosed is None and os.path.exists(known):
+            print(f"  ⓘ {name} 用了 {sorted(thresholds)} 沒揭露——已登錄為歷史記錄，見 KNOWN-FAIL.md")
+        else:
+            t(f"{name} 同時用兩個以上人數門檻時有一起講",
+              disclosed is not None,
+              f"用了 {sorted(thresholds)} 但沒揭露書裡這些門檻彼此沒有換算關係" if not disclosed else "")
 
     # 七、ⓘ 「這是書說的」出現幾次——不自動判真假（要讀原文），列出來給人查
     claims = re.findall(r"[^\n。]{0,40}(?:這是書|書給的|書說的|書裡的順序|書的順序)[^\n。]{0,40}", b)

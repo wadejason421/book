@@ -130,6 +130,21 @@ for skill in sorted(glob.glob("skills/*/")):
       not bad_ex,
       f"這些 ✅ 範例唸了條號：{bad_ex}" if bad_ex else "")
 
+    # ── 2026-12-29 第三批打出來的結構性缺口
+    #    三個互相看不到的裁判都指出：前提檢查原本只寫在 conversation.md，
+    #    而那份被框成「路由表接不住時的兜底」，所以走路由的人讀不到。
+    #    修法是在四道關之前加一句指路。這一條守住它不被改回去。
+    gates_pos = body.find("用卡之前，先跑這四道關")
+    first_gate = body.find("### 第一關")
+    between = body[gates_pos:first_gate] if 0 <= gates_pos < first_gate else ""
+    t(f"{name} 四道關之前有指向前提檢查",
+      "前提" in between and "conversation.md" in between,
+      "前提表只寫在 conversation.md 而那份是兜底用的，走路由的人讀不到" if not between else "")
+
+    t(f"{name} 路由表命中時明說不要走兜底",
+      re.search(r"這張表命中的時候，走表|命中.{0,8}不要.{0,8}兜底", body) is not None,
+      "三個裁判都誤讀成「照規則該走兜底」，因為原文只寫了「對不進任何一列時」")
+
     # ── 不可以再出現的東西（回歸守門）
     #    這張摘要表曾經讓顧問讀摘要代替讀原文，而且表裡有一列是錯的。
     t(f"{name} 沒有把各張卡 B 段條件的摘要表加回來",
