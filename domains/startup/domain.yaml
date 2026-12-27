@@ -104,7 +104,7 @@ candidates:
   - { title: "The Lean Startup", gap: "與本書高度重疊，優先度低" }
 
 status:
-  skill_version: "0.5.0"
+  skill_version: "0.5.1"
   books: 1
   capabilities: 26
   jobs: 12
