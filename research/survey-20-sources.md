@@ -1,12 +1,153 @@
-# 大家到底怎麼做？（2026-12-29，調查 10 個公開來源）
+# 大家到底怎麼做？（2026-12-29，調查 34 個公開來源）
 
 **使用者的問題**：
 > 「我希望整個 skill 有個中心思想，像投影片那一頁，給沒看過書的人知道這本書在講什麼。
 > **以那個為出發點，把卡片塞進每一個步驟、每一個大方塊裡。**
 > 你去確認一下別人有沒有做這一項。」
 
-**調查方式**：讀了 22 個網址，其中 **10 個是真正在做「書 → skill」的專案**。
-另有四個網站被這個環境的網路擋掉（見文末）。
+**調查方式**：分兩輪。
+- **第一輪**（讀 22 個網址）：找**「書 → skill」的專案**，拿到 **10 個**
+- **第二輪**（讀 24 個來源 ＋ 6 組 GitHub 程式碼搜尋）：找**「skill 該怎麼組織」的慣例**
+
+**合計 34 個來源。** 被網路擋掉的見文末。
+
+---
+
+# 🔴 第二輪的結論先講：**你要的做法真的存在，而且在生產環境裡**
+
+第一輪我回報「十個來源零個做到」——**那是因為第一輪只查「書 → skill」的專案。**
+第二輪查「skill 怎麼組織」，**找到了兩個正在用這個做法的生產 skill**：
+
+### 例一：Apache 孵化器的 `concierge/SKILL.md`
+
+它的**第一節**（在任何路由之前）逐字是：
+
+> **## The one distinction that matters most**
+> 「Before anything else, decide which kind of question this is: **Normative** ... **Empirical** ...
+> **Mixed — most real questions.** ... The classic failure is answering a normative question
+> with statistics... **Notice which one you are doing.**」
+
+**然後**才是 `## Who is asking`（四種提問者）、`## Routing`（九條路由）、
+`## Handoffs`（什麼時候該換別的 skill 接手）。
+
+**而且它對缺口的處理跟我們一樣**：
+> 「Missing tools are a **coverage gap in the answer, not a reason to guess.**」
+
+### 例二：Metabase（真實產品的 repo）的 `fe-modularization/SKILL.md`
+
+> 「The module is the unit of blast radius...
+> **Every decision here serves one goal**: make the file locations tell the truth about
+> who owns what and who may depend on whom.」
+
+**然後**是 `## Hard rules`（先檢查這些）、`## The model`、再來才是：
+
+> **## Deciding where code lives（apply in order; first decisive test wins）**
+> 1. Who owns the concept? …　2. Consumer-tier check. …　3. Only four legitimate fixes …
+
+🔴 **這就是你說的「中心思想放最上面，然後把東西掛在每一步底下」。**
+**它不是我們發明的，是已經在跑的做法。**
+
+### 第二輪調查者的原話
+
+> 「**The best examples put a stated organizing idea ABOVE the router.**
+> The router dispatches; **the thesis constrains every branch.**
+> This is the pattern the caller is describing, and it **does exist**
+> — in Apache's concierge and Metabase's fe-modularization.」
+
+---
+
+# 🔴 第二個大發現：「每一塊都掛得上嗎」**有現成的檢查工具**
+
+第一輪我回報「十個來源零個檢查孤兒」。第二輪找到**兩個獨立的 linter 在做這件事**：
+
+| 工具 | 規則 |
+|---|---|
+| `sqs-skills`（107 條規則） | **`ST005 — Orphan file`**：「Nothing links to it.」 |
+| `skill-lint` | **「Unreferenced reference file」**：references/ 裡沒被提到的檔**永遠不會載入** |
+| `addyosmani/agent-skills` | **CI 閘**：`sync-shared-references.js --check`，連結失效或沒被連到就 fail |
+
+🔴 **而 `sqs-skills` 對「為什麼要查」的描述，完全命中我們的狀況**：
+
+> 「A skill loads in two stages: `SKILL.md` first, then its references through the links inside it.
+> **When a link breaks, nothing crashes and nothing complains.**
+> The agent silently skips the step, and the only symptom is that
+> **the work came out worse than usual, with no explanation.**」
+
+**Anthropic 官方文件也有這條**，但是當成觀察法則不是自動檢查：
+
+> 「**Ignored content**: If Claude never accesses a bundled file,
+> it might be unnecessary or **poorly signaled in the main instructions**.」
+
+---
+
+# 第三個發現：路由**必須有兜底**
+
+每一個成熟的路由器都有明確的預設出口：
+
+| 專案 | 兜底那一列 |
+|---|---|
+| `yann-lauwers/skills` | `| None of the above | references/quick-reference.md, **naming the closest row** |` |
+| OpenAI 的 `sora` skill | `**Otherwise → create**` |
+
+> 「the agent must **say which row was closest** rather than silently guess.」
+
+**我們的 SKILL.md 有兜底入口，但要確認編出來的版本真的有。**
+
+---
+
+# 第四個發現：🔴 有實證數據，而且不好看
+
+從一篇論文（透過兩個 linter 的文件轉引，arxiv.org 被這個環境擋住）：
+
+| 問題 | 盛行率 |
+|---|---|
+| **沒有驗證步驟** | **69%** |
+| 流程寫成一整塊散文（沒有分步） | **32%**（238 個市集 skill） |
+| 缺範例 | 34% |
+| 缺範本 | 25% |
+
+另一份（55,315 個公開 skill）：
+- **26.4% 完全沒有路由描述**
+- 🔴 **超過 60% 的本體內容是不可執行的**
+
+還有一個最值得記的：
+> 「curated skills 讓平均通過率**提升 16.2 個百分點**；
+> 🔴 **模型自己寫給自己的 skill，平均沒有效益（-1.3）。**」
+
+**以及一個警告**：
+> 「skills authored against one model's execution failures can leave a stronger model
+> performing **worse than with no skill at all**.」
+> （針對某個模型的失敗寫的 skill，換到更強的模型可能**比完全沒有 skill 還糟**。）
+
+---
+
+# 第五個發現：官方的硬性規矩
+
+| 規矩 | 出處 |
+|---|---|
+| **SKILL.md 主體 500 行以內** | Anthropic 官方 |
+| 🔴 **引用只能一層深**——「Keep references one level deep from SKILL.md」 | Anthropic 官方。理由是機制面的：**巢狀引用的檔案 Claude 可能只讀一部分** |
+| 超過 100 行的參考檔要加目錄 | Anthropic 官方 |
+| **先寫評測再寫文件**——「Create evaluations BEFORE writing extensive documentation」 | Anthropic 官方 |
+
+**我們的 `CLAUDE.md` 已經有 500 行那條。** 「一層深」那條要查。
+
+---
+
+# 路由器這個形狀有多普遍（GitHub 程式碼搜尋）
+
+| 在 `SKILL.md` 裡搜 | 命中 |
+|---|---|
+| `"decision tree"` | **150,272** |
+| `"Routing table"` | 33,408 |
+| `"## Routing" "references/"` | 32,864 |
+| `"| Task | Approach |"`（Anthropic 自己的 pptx/docx 格式被抄） | 3,680 |
+
+**（GitHub 的全文搜尋很寬鬆，這些數字只能當「很普遍」看，不是精確普查。）**
+
+---
+
+
 
 ---
 
@@ -121,7 +262,38 @@
 9. [mym0404/book-studio-template](https://github.com/mym0404/book-studio-template)
 10. [habedi/dcc-skill](https://github.com/habedi/dcc-skill)
 
-**網路擋掉、只拿到搜尋摘要的**：builderhustle.com、pierresabbagh.com、genaiuniversity.com、
-x.com（Ruben Hassid 的五分鐘流程）、substack.com、skillvault.md、mcpmarket.com。
+**第二輪讀到的 24 個來源**（找「skill 該怎麼組織」）：
+
+*官方文件*
+- [Anthropic：Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)　← **最有用的一份**
+- [Anthropic Engineering：Equipping agents with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+- [`anthropics/skills`](https://github.com/anthropics/skills) 的 README、`skill-creator`、`pptx`、`docx`
+
+*🔴 有「中心思想在路由之上」的生產 skill*
+- [`apache/incubator` 的 `tools/concierge/SKILL.md`](https://github.com/apache/incubator)
+- [`metabase/metabase` 的 `.claude/skills/fe-modularization/SKILL.md`](https://github.com/metabase/metabase)
+- [`oracle/skills` 的 `graal/SKILL.md`](https://github.com/oracle/skills)（純路由，**每個葉子都在表裡，結構上不可能有孤兒**）
+- [`JetBrains/skills` 的 `sora/SKILL.md`](https://github.com/JetBrains/skills)（OpenAI 寫的，**決策樹 ＋ 工作流並列**）
+
+*🔴 孤兒檢查*
+- [`letsloose501/sqs-skills`](https://github.com/letsloose501/sqs-skills)（107 條規則，`ST005 — Orphan file`）
+- [`himself65/skill-lint`](https://github.com/himself65/skill-lint)（Unreferenced reference file）
+- [`skillland-io/skill-validator`](https://github.com/skillland-io/skill-validator)
+- [`dndungu/agent-skills` 的 `lint/SKILL.md`](https://github.com/dndungu/agent-skills)
+
+*寫 skill 的方法論*
+- [`obra/superpowers`](https://github.com/obra/superpowers)（含 `writing-skills`、`flowcharts.md`、`discovery.md`）
+- [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills)（含 `docs/skill-anatomy.md`、`using-agent-skills/SKILL.md`）
+- [`e9tgldr/skill-router`](https://github.com/e9tgldr/skill-router)
+- [`yann-lauwers/skills` PR #38](https://github.com/yann-lauwers/skills)（把 SKILL.md **砍到只剩路由表**）
+- [一篇踩到路由互搶觸發的實作紀錄](https://dev.to/fonecc)
+- `agent-sh/agnix`、`NeoLabHQ/context-engineering-kit`（查過，沒提到這些主題）
+
+**網路擋掉、只拿到搜尋摘要或轉引的**：
+`arxiv.org`（那幾個盛行率數字是**透過兩個 linter 的文件轉引的**，沒讀到論文原文）、
+`simonwillison.net`、`marcuyyy.com`、builderhustle.com、pierresabbagh.com、
+genaiuniversity.com、x.com、substack.com、skillvault.md、mcpmarket.com。
+
+**一個失效的連結**：`dotagent-ai/awesome-claude-skills` 已 404。
 
 **另有一批抽驗與一致性的研究**，見 [`../verification/METHOD-sampling.md`](../verification/METHOD-sampling.md)。

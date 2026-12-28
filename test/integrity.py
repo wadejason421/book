@@ -75,6 +75,23 @@ for s in skills:
 # 2026-12-29 擴充範圍：原本只掃 docs/ 和根目錄，漏了產線各層自己的 README
 #    （domains/、skills/、test/、verification/、books/<書>/）。
 #    整理資料夾最容易做的事就是搬檔案，搬完忘記改連結，README 就變成死路。
+# 🔴 出貨的 skill 不准叫 agent 去讀一個不存在的檔（2026-12-29 加）。
+#    為什麼要查：skill 裝到別人電腦之後，repo 裡的檔案都不在了。
+#    「照 `honesty.md` 的三句順序」這種句子，那邊根本沒有 honesty.md——
+#    而且**不會報錯**：agent 默默跳過那一步，唯一的症狀是答得比平常差。
+#    （業界兩個 linter 都把斷鏈列為 error：sqs-skills ST001-ST004、skill-lint。
+#     它們的孤兒規則 ST005 自評誤報率 medium，所以這裡**只查斷鏈，不查孤兒**。）
+for sf in glob.glob(os.path.join(R, "skills", "*", "**", "*.md"), recursive=True):
+    base = os.path.join(R, os.path.relpath(sf, R).split(os.sep)[0],
+                        os.path.relpath(sf, R).split(os.sep)[1])
+    body = open(sf, encoding="utf-8").read()
+    # 只抓「叫人去照著做」的引用：`檔名.md` 被反引號包住，且同句有照/見/依
+    for m in re.finditer(r"[照見依按](?:本檔)?[^。\n]{0,12}`([a-z0-9_-]+\.md)`", body):
+        tgt = m.group(1)
+        hit = glob.glob(os.path.join(base, "**", tgt), recursive=True)
+        t(f"{os.path.relpath(sf, R)} 叫 agent 讀的 {tgt} 真的在 skill 裡",
+          bool(hit), "skill 裝出去之後這個檔不存在，agent 會默默跳過" if not hit else "")
+
 docs = glob.glob(os.path.join(R, "docs", "**", "*.md"), recursive=True) + \
        glob.glob(os.path.join(R, "*", "README.md")) + \
        glob.glob(os.path.join(R, "books", "*", "README.md")) + \
