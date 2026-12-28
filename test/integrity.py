@@ -72,7 +72,12 @@ for s in skills:
         t(f"{name} 對話層的數字都在卡裡找得到", not made_up, " ".join(made_up))
 
 # 說明文件的相對連結
+# 2026-12-29 擴充範圍：原本只掃 docs/ 和根目錄，漏了產線各層自己的 README
+#    （domains/、skills/、test/、verification/、books/<書>/）。
+#    整理資料夾最容易做的事就是搬檔案，搬完忘記改連結，README 就變成死路。
 docs = glob.glob(os.path.join(R, "docs", "**", "*.md"), recursive=True) + \
+       glob.glob(os.path.join(R, "*", "README.md")) + \
+       glob.glob(os.path.join(R, "books", "*", "README.md")) + \
        [os.path.join(R, "README.md"), os.path.join(R, "CLAUDE.md")]
 dead_links = []
 for f in docs:
