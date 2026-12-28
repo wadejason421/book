@@ -31,13 +31,23 @@ def unsourced_numbers():
 ok = fail = 0
 def t(name, cond, note=""):
     global ok, fail
+    if SCAN_ALL and not cond:
+        print(f"  ⓘ {name}" + (f"  {note}" if note else "")); return
     if cond: ok += 1; print(f"  ✓ {name}" + (f"  {note}" if note else ""))
     else:    fail += 1; print(f"  ✗ {name}" + (f"  {note}" if note else ""))
 
-paths = sys.argv[1:]
+# --all：把所有批次的逐字稿都掃一遍，但結果一律降級成 ⓘ。
+# 為什麼要有這個模式：平常只守最新一批（舊逐字稿是證據，不准改，
+# 新規則套上去本來就會紅）。但那表示改了規則之後不會回頭看舊案例，
+# 而「新規則對過去的案例會怎麼判」正是我想知道的事。
+SCAN_ALL = "--all" in sys.argv
+paths = [a for a in sys.argv[1:] if a != "--all"]
 if not paths:
-    batches = sorted(glob.glob("verification/2*/"), reverse=True)
-    paths = sorted(glob.glob(os.path.join(batches[0], "*", "transcript.md"))) if batches else []
+    if SCAN_ALL:
+        paths = sorted(glob.glob("verification/*/*/transcript.md"))
+    else:
+        batches = sorted(glob.glob("verification/2*/"), reverse=True)
+        paths = sorted(glob.glob(os.path.join(batches[0], "*", "transcript.md"))) if batches else []
 
 print("┌─ 逐字稿：五個改動在實際對話裡做到了沒")
 if not paths:
