@@ -13,7 +13,7 @@ description: 使用者在推進一個（多半借助 AI 的）一人或小團隊
 > 卡頭寫的 `source-faithful` 只代表**忠實重建了書裡的做法、機制完整到換一組輸入也能執行**，
 > **不代表這套做法在現實中有效**：全書只有一個外部公開案例（Zeabur），
 > 其餘 45 個案例中作者自身 17、假設演練 14、無法判斷 8、作者轉述 4。
-> 拿去用之前先看 `../../domains/startup/coverage.md`。
+> 拿去用之前先看這本書的**缺口清單**（在這個 skill 的來源 repo，`domains/startup/coverage.md`）。
 
 ---
 
@@ -70,7 +70,7 @@ description: 使用者在推進一個（多半借助 AI 的）一人或小團隊
 
 ## 用卡之前，先跑這四道關
 
-**這四關是驗證打出來的**（見 `../../verification/`）。沒跑的話，每一句都查得到出處，
+**這四關是真人案例的實測打出來的**，不是憑空訂的。沒跑的話，每一句都查得到出處，
 但照做的人會被帶到錯的地方——**誤用比編造更難抓，因為它不留痕跡**。
 
 > 🔴 **四道關之前還有一件事，而且它跟路由走不走得通無關：**
@@ -94,7 +94,7 @@ description: 使用者在推進一個（多半借助 AI 的）一人或小團隊
 1. **B 段**——標題寫「邊界」的那一段
 2. **A2 段的最後幾行**——常寫成「不要用它來⋯⋯」「這張卡只攔⋯⋯不給⋯⋯」
 
-> ⚠️ 只引 B 段會漏掉第二種，**而這是實際發生過最多次的漏**（`../../verification/`）。
+> ⚠️ 只引 B 段會漏掉第二種，**而這是實測裡發生過最多次的漏**。
 > A2 段末尾那種限制長這樣：「不要用它來決定某件事該不該交給 AI（那是另一張卡的事）」——
 > 它不會出現在 B 段，而它一旦命中，**整個處方要換一張卡**。
 
@@ -485,11 +485,13 @@ AI 在這一步是翻譯官不是決策者：人負責「這值得救嗎」，AI
 格式與判準出自 `.claude/skills/make-skill/`。改完要跑：
 
 ```bash
-node ../../.claude/skills/make-skill/scripts/check-dialog.js .
+node .claude/skills/make-skill/scripts/check-dialog.js skills/startup   # 在來源 repo 的根目錄跑
 ```
 
 ## 參考
 - `references/capabilities/` — 26 張能力卡（R/I/A1/A2/E/B）
-- `../../domains/startup/coverage.md` — 四種缺口與下一本該讀什麼
-- `../../books/ai-solo-company/archive/GLOSSARY.md` — 術語表（含 4 個用詞的坑）
-- `../../books/ai-solo-company/map.md` — 全書骨架圖，看懂整本書在幹嘛
+**以下都在這個 skill 的來源 repo，不隨 skill 一起裝進來**：
+
+- `domains/startup/coverage.md` — 四種缺口與下一本該讀什麼
+- `books/ai-solo-company/archive/GLOSSARY.md` — 術語表（含 4 個用詞的坑）
+- `books/ai-solo-company/map.md` — 全書骨架圖，看懂整本書在幹嘛
