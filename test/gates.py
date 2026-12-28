@@ -76,11 +76,16 @@ for skill in sorted(glob.glob("skills/*/")):
 
     # ── 三道關本身要在 SKILL.md 裡，而且要在路由表前面（用卡前就要跑）
     gate_at = body.find("用卡之前，先跑這四道關")
-    route_at = body.find("先對位：使用者說什麼，翻哪張卡")
+    # 🔴 2026-12-29 改成不綁措辭：原本寫死「先對位：使用者說什麼，翻哪張卡」
+    #    和「## 主線流程」，那是 v1 的標題。守的是「關要在路由之後、給方法之前」
+    #    這個要求，不是當初的字。換個骨架就報錯的測試是誤報。
+    route_at = max(body.find(h) for h in
+                   ("先對位：使用者說什麼，翻哪張卡", "定位：他說的話落在哪一格"))
     t(f"{name} SKILL.md 有「用卡之前，先跑這四道關」", gate_at > 0)
     t(f"{name} 有第四關（說得出是哪一張）", "### 第四關" in body)
     t(f"{name} 四道關排在路由表之後、主線流程之前",
-      gate_at > route_at > 0 and gate_at < body.find("## 主線流程"),
+      gate_at > route_at > 0 and gate_at < max(
+          body.find(h) for h in ("## 主線流程", "## 每一格有哪些卡")),
       f"關在 {gate_at}、路由在 {route_at}")
 
     # ── 四道關各自的「要求」都要在
