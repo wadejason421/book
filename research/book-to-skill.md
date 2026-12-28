@@ -144,6 +144,45 @@
 
 ---
 
+## 八、🔴 skill 有沒有「中心思想」：查到的共識是**要有**
+
+**查到的共識**：主檔應該是一個**路由器**，不是一本摘要。
+
+| 說法 | 來源 |
+|---|---|
+| 主檔是「**thin sparse router**，agent 載入的第一個檔」 | [book-to-skill-distillation](https://github.com/runyuan-wang/book-to-skill-distillation) |
+| 🔴 **「references should be split by decision: one file per decision, not one file per source」**（一個檔對一個**決策**，不是一個檔對一個**來源**） | [Claude Code skills 指南](https://felipefontoura.com/articles/how-to-create-claude-code-skills/) |
+| 🔴 路由還要決定**什麼時候不要講話**——「a router that also decides **when to stay silent**」 | [agent memory 論文](https://arxiv.org/html/2607.14390v1) |
+| 「distillation is not compression」——留的是**原則、判準、驅動選擇的例子** | 同上指南 |
+
+### 我們現在的狀況：有，而且是兩層
+
+`skills/startup/SKILL.md` 的骨架：
+
+```
+① 先對位：使用者說什麼，翻哪張卡      ← 路由表
+② 用卡之前，先跑這四道關              ← 🔴 什麼時候不要講話
+   第一關　這張卡排不排除他？
+   第二關　這一句是書說的，還是我們補的？
+   第三關　書裡有多少？按這三檔回答
+   第四關　說得出是哪一張
+③ 主線流程 0–8                        ← 書自己講的流程（從 map.md 來）
+```
+
+**所以不是「看到什麼答什麼」。** 而且第 ② 層正好是論文說的
+「a router that also decides when to stay silent」。
+
+### 🔴 一個我們做得比它們對的地方
+
+| | 檔案怎麼命名 |
+|---|---|
+| **它們** | `chapters/ch05-xxx.md`——**照書的章號**（指南稱為 archive-style） |
+| **我們** | `pain-cost-test.md`、`ship-it-first.md`——**照它支援的決策** |
+
+指南明講後者才對：**「one file per decision, not one file per source」**。
+
+---
+
 ## 來源
 
 **讀到全文的**：
