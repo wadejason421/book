@@ -99,6 +99,66 @@
 
 ---
 
-## 八、抓到的貼文（抓完才填）
+## 🔴 八、執行時的兩個偏離（抓完立刻記，不是事後補）
 
-<待填>
+### 偏離 1：三個站沒有用同一組詞
+
+| 站 | 實際怎麼搜 | 為什麼 |
+|---|---|---|
+| `news.ycombinator.com` | ✅ 照五個詞各取前 3 則（去重後 9 則） | `hn.algolia.com` 有搜尋 API |
+| `dev.to` | ❌ **沒照規則** | 它的搜尋 API 回空（`search/feed_content` 不回 JSON）。<br>只從 WebSearch 的結果裡拿到 1 則 |
+| `www.indiehackers.com` | ❌ **沒照規則** | 沒有公開搜尋 API。改用 WebSearch 一次查詢，<br>拿到的是混在一起的 10 則，不是「每詞前 3 則」 |
+
+**影響**：Indie Hackers 與 dev.to 的結果順序由搜尋引擎決定，不是由我寫的詞序決定。
+這比原規則**更難被我操弄**（我控制不了排序），但也代表「每詞前 3 則」這條沒有執行。
+
+### 🔴 偏離 2：我寫的五個搜尋詞本身有偏差
+
+五個詞全部偏向**「做出來了但沒人用」**這一種處境：
+
+```
+1  "no one is using" OR "no users" solo founder
+2  "built it but" nobody signed up
+3  "how do I know" if people want this
+4  stuck "three months" side project launch
+5  validate idea before building solo
+```
+
+只有第 3、5 個詞勉強碰到「還沒做」那一端，而且搜出來的結果幾乎都是已經做完的人。
+
+**後果**：這一輪抽到的 5 則會集中在循環的 ②③ 兩站，
+**測不到 ① 找痛點、④ 快速修正、入口、出口。**
+
+**我沒有換詞。** 規則第 3 條禁止「因為結果不滿意就換詞」，
+而且換詞就是在挑對自己有利的題目。
+
+**處置**：照原規則取這 5 則，並在報告裡明說這一輪沒測到哪幾站。
+🔴 **涵蓋不足本身就是要寫進報告的發現**，不是要掩蓋的瑕疵。
+下一輪（補到 15 則）再寫一組涵蓋 ①④ 與入口出口的詞，一樣先寫先 commit。
+
+---
+
+## 九、排序與取樣結果
+
+排序：**站名字母序 → 搜尋引擎給的順序**（偏離 1 之後，詞序這一層不存在了）
+
+| 序 | 站 | 標題 | 判定 |
+|---|---|---|---|
+| 1 | dev.to | My site has been live for 5 months. Zero registered users. | ✅ **取（V3-1）** |
+| 2 | IH | solo founder from India — $0 MRR, 0 paying users | ✅ **取（V3-2）** |
+| 3 | IH | I went from $0 to 50+ users, then made it free forever | 跳過②：經驗分享不是求助 |
+| 4 | IH | Here is how I built Pallyy to $74K MRR solo | 跳過②：同上 |
+| 5 | IH | The Newest from Indie Hackers | 跳過②：列表頁不是貼文 |
+| 6 | IH | Solo dev here. nobody using my app. how do you actually do marketing? | ✅ **取（V3-3）** |
+| 7 | IH | My first 8 months as a solo founder | 跳過②：經驗分享 |
+| 8 | IH | I launched a Mac app on December 16 and I still have zero sales | ✅ **取（V3-4）** |
+| 9 | IH | Product success without an audience? | ✅ **取（V3-5）** |
+| 10 | IH | Share your product if you haven not made your first sale | 跳過②：招募 |
+| 11– | HN | （9 則，照字母序排在後面，這一輪取不到） | — |
+
+🔴 **HN 的 9 則裡有一則是不同處境的**（`3087143`「兩個非技術共同創辦人，這是不是壞主意」
+——那是入口／① 那一端）。**照字母序它排在後面，這一輪取不到。**
+我沒有為了涵蓋度把它提前——那會是挑。記在這裡，下一輪優先。
+
+**跳過的全部是②「不是求助」**。沒有任何一則是因為
+「這題書答不出來」或「這題書剛好答得出來」而跳過。
