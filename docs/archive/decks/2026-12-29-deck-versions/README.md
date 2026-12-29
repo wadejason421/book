@@ -13,5 +13,5 @@
 | `plan1` | 🔴 **要你決定**：第一本書的卡是反著做的，重抽還是對帳 |
 | `plan2` | v3 的六步 checklist（先判格再翻卡）＋ 驗證怎麼做 |
 
-**證據**在 [`../../verification/2026-12-29-V2/`](../../verification/2026-12-29-V2/)，
-調查報告在 [`../../research/survey-20-sources.md`](../../research/survey-20-sources.md)。
+**證據**在 [`../../verification/2026-12-29-V2/`](../../../../verification/2026-12-29-V2/)，
+調查報告在 [`../../research/survey-20-sources.md`](../../../../research/survey-20-sources.md)。
