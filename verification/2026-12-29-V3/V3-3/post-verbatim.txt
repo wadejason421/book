@@ -1,0 +1,23 @@
+Ask HN: What is wrong with my bookmarking tool?
+
+Hello! A couple of years ago, I wrote a bookmarking tool to scratch my own itch. However, nobody wants to use it. My question is: why?
+
+The tool is this: https://www.homepagr.com/
+
+I ask because I've tried to create this as a small business using "textbook" techniques, but without much user feedback or traction. I'm interested to see where the formula is breaking down!
+
+- I built a tool that I myself wanted
+
+- Started with an MVP a couple of years ago, with a simple UX, and then iterated to where it is today
+
+- Put together a landing page, try to explain value proposition and collect email addresses (nobody signed up)
+
+- Currently giving away the product for free - but even people who use it tend to stop after a week
+
+There is clearly a market: pinboard.io, lots of positive feedback for raindrop.io, and I see bookmarking tool threads on HN very frequently.
+
+Often, people ask me "why should I use this instead of x product?" I don't have a good answer: except that I like mine better because it has the features that I care about (an uncomplicated UX), and none of the features that, to me, are a distraction.
+
+Could it be that this is, essentially, a tool which is too specific to my own preferences? Am I marketing or positioning this poorly? What am I doing wrong?
+
+(Incidentally! This is not a complaint - the tool is something that I built for myself, and have been using for a few years, and will continue to use! But, I am very much interested in help debugging why this is lacking traction compared to others!)
