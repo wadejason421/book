@@ -11,11 +11,13 @@ description: 在這個 book repo 裡要加一本新書、重跑某本書的蒸�
 **從素材分出兩條線，先跑上面那條。**
 
 ```
-         ┌─ A1 讀 ─→ notes/ → map.md → chapters/ ─〔book-deck〕→ deck/     給人看
-素材 ────┤                                     │
-         └─ A2 ─〔cangjie 0 1 1.5 2 3 4〕→ 能力卡 → domains/ ─〔make-skill〕→ skills/
-                                               ↑                            給 agent 用
-                                  任務清單從書裡長出來，不預先畫定
+素材 ─→ A1 讀 ─→ notes/ → map.md → chapters/ ─〔book-deck〕→ deck/      給人看
+                                                              │
+                                        🔴 投影片給使用者看過 ─┤  ← 這是閘門，沒過不准往下
+                                                              ↓
+         A2 ─〔cangjie 0 1 1.5 2 3 4〕→ 能力卡 → domains/ ─〔make-skill〕→ skills/
+                                          ↑                            給 agent 用
+                             任務清單從書裡長出來，不預先畫定
 ```
 
 每一段用哪個方法：`cangjie-skill` 抽卡、`book-deck` 做投影片、
