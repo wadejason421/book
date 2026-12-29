@@ -31,10 +31,11 @@ echo "┌─ 六、題目：真實的提問打進來接不接得住"
 python3 test/questions.py | tail -12 || fail=1
 
 echo "┌─ 七、投影片：有沒有頁被切掉"
-for d in books/*/deck docs/deck; do
+for d in books/*/deck docs/deck*; do   # 🔴 deck* 不是 deck：2026-12-29 加了 docs/deck-versions/ 才發現寫死的路徑漏掉它
   [ -f "$d/deck.json" ] || continue
   ids=$(python3 -c "import json;print(' '.join(json.load(open('$d/deck.json'))['order']))")
-  node .claude/skills/book-deck/scripts/fit.js "$d" $ids 2>&1 | tail -2 | head -1
+  printf "  %-22s " "$d"   # 🔴 印出是哪個 deck：三個 deck 只印兩行，看不出漏了誰
+  node .claude/skills/book-deck/scripts/fit.js "$d" $ids 2>&1 | grep '會被切（必修）' 
   node .claude/skills/book-deck/scripts/fit.js "$d" $ids 2>&1 | grep -q '會被切（必修）：0 頁' || fail=1
 done
 

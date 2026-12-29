@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "兩個版本差在哪、該用哪一個",
+  "cover": "cover",
+  "order": ["cover", "what", "result", "thesis", "pick", "repo"],
+  "faces": {
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
