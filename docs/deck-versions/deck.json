@@ -1,10 +1,24 @@
 {
   "v": 1,
   "lists": "css",
-  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
   "title": "兩個版本差在哪、該用哪一個",
   "cover": "cover",
-  "order": ["cover", "what", "result", "thesis", "pick", "repo"],
+  "order": [
+    "cover",
+    "what",
+    "result",
+    "thesis",
+    "pick",
+    "repo",
+    "plan1",
+    "plan2"
+  ],
   "faces": {
     "noto-sans-tc": {
       "family": "Noto Sans TC",
