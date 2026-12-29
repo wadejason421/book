@@ -45,7 +45,7 @@ const fail = (what, detail) => { console.log(`  ✗ ${what}  ${detail}`); bad++;
 
 // 1 — 提到的卡，檔案在不在
 console.log('\n【1】對話裡提到的卡，檔案都存在嗎');
-const WORDS = /^(needs-review|source-faithful|claimed-not-covered|single-source|card-orphan|conflict|out-of-scope)$/;
+const WORDS = /^(needs-review|source-faithful|claimed-not-covered|single-source|card-orphan|conflict|out-of-scope|make-skill|book-deck|add-book|cangjie-skill|check-dialog|ai-solo-company)$/;
 const named = [...new Set([...txt.matchAll(/`([a-z][a-z0-9-]{2,})`/g)].map(m => m[1]))]
   .filter(n => n.includes('-') && !n.endsWith('.md') && !n.endsWith('.yaml') && !WORDS.test(n));
 const dead = named.filter(n => !cards.has(n) && !jobs.has(n));
