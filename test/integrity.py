@@ -135,7 +135,15 @@ for s in bad: print(f"  ✗ {s}")
 print()
 print("┌─ 缺口聲明：coverage.md 更正過的，SKILL.md 要人工核對")
 cov = open("domains/startup/coverage.md", encoding="utf-8").read()
-sk_body = open("skills/startup/SKILL.md", encoding="utf-8").read()
+# 🔴 2026-12-29：原本寫死 skills/startup/SKILL.md，V3 重做期間那個檔不存在，
+#    測試整支 Traceback 掛掉——掛掉不等於報錯，後面的檢查全都沒跑。
+#    改成：檔不在就說「還沒有出貨的 skill」，然後跳過這一段。
+_sk = "skills/startup/SKILL.md"
+if not os.path.exists(_sk):
+    print(f"  ⓘ {_sk} 不存在，跳過缺口核對（重做期間是正常的）")
+    sk_body = ""
+else:
+    sk_body = open(_sk, encoding="utf-8").read()
 sk_stop = sk_body[sk_body.find("## 停止條件"):] if "## 停止條件" in sk_body else ""
 
 retract_topics = []

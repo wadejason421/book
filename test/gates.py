@@ -23,7 +23,11 @@ def t(name, cond, detail=""):
 
 print("┌─ 四道關")
 
-for skill in sorted(glob.glob("skills/*/")):
+# 🔴 2026-12-29：底線開頭不納入組裝（CLAUDE.md 規則 7）。_archive/ 裡是退役的版本，
+#    它們的規則停在退役那天，拿現在的尺去量只會製造誤報。
+skill_dirs = [d for d in sorted(glob.glob("skills/*/"))
+              if not os.path.basename(d.rstrip("/")).startswith("_")]
+for skill in skill_dirs:
     name = os.path.basename(skill.rstrip("/"))
     sk = os.path.join(skill, "SKILL.md")
     if not os.path.exists(sk):
@@ -155,6 +159,14 @@ for skill in sorted(glob.glob("skills/*/")):
     t(f"{name} 沒有把各張卡 B 段條件的摘要表加回來",
       not re.search(r"B 段的條件（原文關鍵字）", body),
       "摘要一旦放進來就會被拿去代替原文（verification/fixes/LOG.md 第 1 圈）")
+
+# 🔴 2026-12-29 補：原本一個 skill 都沒掃到時印「0 過、0 不過」，測試還是綠的。
+#    把 v1 v2 搬進 _archive/ 那一刻就發生了——最該報錯的時候它靜悄悄。
+#    這一支的工作就是檢查出貨的 skill，沒有東西可檢查本身就是要講出來的事。
+if ok == 0 and fail == 0:
+    print("  ✗ skills/ 底下沒有任何可檢查的 skill（扣掉 _ 開頭的）")
+    print("    這一支測不到東西等於沒跑。重做期間是預期的，做完要補回來。")
+    fail += 1
 
 print(f"★ 四道關：{ok} 過、{fail} 不過")
 sys.exit(1 if fail else 0)
