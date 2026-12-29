@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "兩版比較與 V3 規劃",
+  "cover": "s01-cover",
+  "order": [
+    "s01-cover",
+    "s02-diff",
+    "s03-result",
+    "s04-thesis",
+    "s05-problem",
+    "s06-why",
+    "s07-fix",
+    "s08-what-v3",
+    "s09-verify",
+    "s10-repo"
+  ],
+  "faces": {
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    },
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
