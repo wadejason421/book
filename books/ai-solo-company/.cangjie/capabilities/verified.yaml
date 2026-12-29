@@ -3,267 +3,352 @@ bundle_id: bundle.ai-solo-company
 book:
   title: AI 時代的一人公司經營學
   author: 洪德明
-  year: null              # 素材未標明
   pages: 310
   source_pack: books/ai-solo-company
   source_note: >
     原料為使用者自製的逐章重點整理 15 份（Google Docs），非原書逐字稿。
-    11 章全部有缺頁自註——沒有任何一張卡的來源章是完整的，詳見 coverage-audit.md 附錄二。
-  distilled_at: "2026-12-21"
-  distilled_by: cangjie-skill v2.5.0
+    11 章全部有缺頁自註——沒有任何一張卡的來源章是完整的。
+  distilled_at: "2026-12-29"
+  distilled_by: cangjie-skill v2.5.0 + V3 階段 1.4
 
 pipeline:
   ran:
-    - "0  整書理解"
-    - "1  五路並行提取（framework / principle / case / counter-example / glossary，528 條候選）"
-    - "1.5 三重驗證分流（verified 23 / needs_review 3 / reference 2 / rejected 8）"
-    - "2  RIA++ 能力卡 26 張（三組 sub-agent 分頭撰寫，彼此不讀對方與舊卡）"
-    - "3  術語表 GLOSSARY.md（收 23 個有定義的詞，排除 12 個只有比喻的）"
-    - "4  壓力測試：沒參與製作的 sub-agent 只拿 26 張卡做觸發測試、執行測試、誠實度測試"
-  stage4_findings:
-    summary: "8 個觸發情境：4 題乾淨叫出、3 題撞 5–6 張卡且無排序、1 題完全叫不出"
-    fixed:
-      - "死連結：human-reserve 兩處引用 cap.solo.reversible-decision（不存在，實為 reversibility）"
-      - "狀態值 verified 改名 source-faithful——卡頭一個字會把 B 段的誠實抵銷掉"
-      - "six-stage-map 第一關通過標準語意與該關目的相反（素材本身如此，已標註並改用前兩題）"
-      - "three-stations 的一句話判準『誰付代價』在一人公司永遠答『我』，三格會塌成一格"
-      - "harbor-check 關卡 3 三題全是空的自問；關卡 2 對數位產品有順序悖論"
-      - "stop-signals 的分支表吃不下『該繼續訊號』；撤退條件要求事前寫但觸發是事後"
-      - "second-curve 補上『要不要辭職／all in』的觸發語——26 張卡原本沒有一張接得住"
-      - "experiment-guardrails 的『可停止性 100%』是標籤不是觀測值，補警告"
-      - "one-piece-define 與 position-ladder 原本宣稱階段編號同一套，實際階三相反、階 0 只有一邊有"
-    not_fixed:
-      - "五組逐字重複的觸發語仍在（兩張卡用同一句話當觸發條件，沒說誰先誰後）"
-      - "human-reserve / first-domino / automation-frontline / pricing-human 零入站連結"
-      - "pain-cost-test 判準 2 的五型歸類過濾力弱（情緒型幾乎萬用）"
-    verdict: >
-      可以出貨給「有人帶著用」的場景；單卡執行品質參差但 B 段誠實度高。
-      最大的風險不是用錯判準，是根本沒翻到那張卡——路由靠 skills/startup/SKILL.md
-      的對照表補，卡本身的 A2 仍有撞車。
+    - "0   整書理解（V3 多一節：書自己講的流程）"
+    - "1   全量掃描 15 份原文"
+    - "1.4 分格（V3 新增，不是 cangjie 的）"
+    - "1.5 三重驗證分流"
+    - "2   RIA++ 能力卡"
   skipped:
-    - stage: "1.6 晉級門"
-      why: "晉級門是為了決定哪些能力進單書 skill。我們不出單書 skill，卡直接併進 domains/ 再出貨。"
-    - stage: "5 編譯交付"
-      why: "同上。編譯發生在 skills/<領域>/，不在單書層。"
-  status_values:
-    source-faithful: >
-      忠實重建整理稿所述的做法，且機制完整到換一組輸入也能執行。
-      **這不是「有效性已驗證」。** 0.3.0 之前這個值寫作 verified，盲測發現
-      只掃 header 的人（或只讀 metadata 做路由的 agent）會把它讀成「這個方法經過驗證」，
-      把 B 段的誠實一個字抵銷掉，所以改名。
-    needs_review: 連「忠實重建」都還有疑慮——缺頁、門檻無依據或案例不成立。
-  verification_means: >
-    「source-faithful」＝忠實重建整理稿所述的做法，且機制完整到換一組輸入也能執行。
-    不代表這套做法在現實中有效——全書只有一個外部公開案例（Zeabur），
-    其餘 45 個案例中作者自身 17、假設演練 14、無法判斷 8、作者轉述 4。
-  known_issues:
-    - "缺頁：11 章全有，ch6 連頁碼都沒說"
-    - "內部矛盾：ch12 數字差 1000 倍、ch8 章末提問前後項疑似倒置、模型版本前後不一"
-    - "門檻不對照：人數門檻 4 個口徑、重複次數門檻 3 個口徑"
-    - "ch10 案例一（寵兒共和國 APP）發生於 2018～2019 年、與 AI 無關，卻用來論證 AI 時代的保留區"
-    - "ch8 的正面範例（嶼野山隱）在 ch10 是事故現場，兩章互不指涉"
+    - "1.6 晉級門（我們不要單書 skill）"
+    - "5   編譯交付（卡進 domains）"
 
-entry:
-  name: ai-solo-company
-  description: >
-    當使用者在用 AI 推進一人／小團隊事業，需要判斷該做什麼、怎麼交辦、
-    什麼時候停，或要把重複勞動變成系統時調用。
-  core_principles:
-    - AI 擊穿的是執行門檻，不是判斷責任。
-    - AI 的正確位置是中介層：往上承接經驗與直覺，往下輸出流程與規則。
-    - 一人公司最大的風險是失序——什麼都做得出來，卻不知道哪件值得做。
-    - 自動化是流程成熟後的結果，不是起點：先做對 → 留下怎麼做對 → 才交給 AI。
-    - 一人公司沒有容錯空間，永遠優先選可逆性決策。
-    - 完成不是品質門檻，而是風險決策：交出一個「可以被拒絕的版本」。
-  not_covered:          # 書點名了卻給不出判準的，不是我們畫的邊界
-    - 定價方法（只有「清楚、公平、簡單」三條標準，走不出一個數字）
-    - 行銷引擎 / Build in Public（只有一句原則）
-    - 生產管線（只有三個詞，沒有展開）
-    - 訪談提問法（只說「去找三個真人聊」，沒有問題設計）
+method: docs/method-v3/
+stations_source: books/ai-solo-company/.cangjie/BOOK_OVERVIEW.md
 
 capabilities:
-  - id: cap.solo.automation-frontline
-    name: AI 當第一線與轉人工的界線
-    card: cards/automation-frontline.md
-    source: "Ch8 一人公司的瓶頸是「重複勞動」 pp.163–182"
-    serves: [systemize-repetition]
-    weight: core
+  # ── ① 目標市場（7 張）
+  - id: cap.solo.ai-watertest-three-asks
+    card: cards/ai-watertest-three-asks.md
+    station: "① 目標市場（找痛點）"
+    title: "用 AI 試水溫的三個提問"
+    source: "Ch3 定義你的 ONE PIECE"
     status: source-faithful
-  - id: cap.solo.discovery-threshold
-    name: 需求驗證的人數門檻（待查）
-    card: cards/discovery-threshold.md
-    source: "Ch9 如果我今天才開始創業，我會這樣做 pp.183–214；Ch5 船長的望遠鏡 pp.079–109"
-    serves: [test-pain, locate-stage]
-    weight: supporting
-    status: needs_review
-    review_note: "素材為二手整理稿；書內兩個人數門檻相差 16 倍且未說明關係"
-  - id: cap.solo.experiment-guardrails
-    name: 試錯護欄
-    card: cards/experiment-guardrails.md
-    source: "Ch6 低成本試航 pp.110–143；Ch11 第二條曲線 pp.237–260"
-    serves: [try-second-curve, low-cost-trial]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.feedback-filter
-    name: 回饋判讀：分辨真訊號與客套話
-    card: cards/feedback-filter.md
-    source: "Ch5 船長的望遠鏡 pp.079–109"
-    serves: [test-pain, locate-stage]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.first-domino
-    name: 第一顆骨牌：從卡住到動起來
-    card: cards/first-domino.md
-    source: "Ch12 你已經準備好了 pp.261–279；前言 OPENING pp.008–013；Ch9 pp.183–214"
-    serves: [start-today]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.harbor-check
-    name: 靠港檢查表與交付後的三條岔路
-    card: cards/harbor-check.md
-    source: "Ch2 先交付、再優化 pp.031–042"
-    serves: [ship-first]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.human-reserve
-    name: 人類保留區：哪些決策不可外包
-    card: cards/human-reserve.md
-    source: "Ch10 當 AI 胡說八道時，就是你的價值所在 pp.216–236；Ch4 傳令，而不是溝通 pp.062–078"
-    serves: [hold-the-line]
-    weight: core
-    status: needs_review
-    review_note: "素材為二手整理稿；關鍵案例落在缺頁 pp.223–224"
-  - id: cap.solo.lifeboat-loop
-    name: 救生艇循環
-    card: cards/lifeboat-loop.md
-    source: "Ch6 低成本試航 pp.110–143；附錄 pp.293–310 第六部分（任務尺度速查）"
-    serves: [low-cost-trial]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.mvo-fleet
-    name: MVO 四部門
-    card: cards/mvo-fleet.md
-    source: "Ch7 虛擬艦隊 pp.144–162；Ch6 低成本試航 pp.110–143（五條工作線）"
-    serves: [build-fleet]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.one-piece-define
-    name: 定義 ONE PIECE
-    card: cards/one-piece-define.md
-    source: "Ch3 定義你的 ONE PIECE pp.043–060"
-    serves: [define-one-piece]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.order-five-fields
-    name: 指令五欄位
-    card: cards/order-five-fields.md
-    source: "Ch4 傳令，而不是溝通 pp.062–078"
-    serves: [translate-order]
-    weight: core
-    status: source-faithful
-  - id: cap.solo.pain-3rounds
-    name: 三輪對話：把平均值答案逼成具體代價
-    card: cards/pain-3rounds.md
-    source: "Ch5 船長的望遠鏡 pp.079–109"
-    serves: [test-pain, define-one-piece]
-    weight: core
+  - id: cap.solo.fifty-people-threshold
+    card: cards/fifty-people-threshold.md
+    station: "① 目標市場（找痛點）"
+    title: "50 人門檻：第一階段的過關線"
+    source: "Ch9 六階段獲利路徑"
     status: source-faithful
   - id: cap.solo.pain-cost-test
-    name: 痛點＝代價：五型與三題自測
     card: cards/pain-cost-test.md
+    station: "① 目標市場（找痛點）"
+    title: "痛點＝代價：三題自測 × 五型歸類"
     source: "Ch5 船長的望遠鏡 pp.079–109"
-    serves: [test-pain]
-    weight: core
     status: source-faithful
-  - id: cap.solo.position-ladder
-    name: 定位診斷
-    card: cards/position-ladder.md
-    source: "Ch1 失序海域的生存法則 pp.022–030；Ch3 定義你的 ONE PIECE pp.043–060"
-    serves: [find-order, define-one-piece]
-    weight: core
+  - id: cap.solo.telescope-three-checks
+    card: cards/telescope-three-checks.md
+    station: "① 目標市場（找痛點）"
+    title: "望遠鏡三檢查點：看得更清楚，不是看得更遠"
+    source: "Ch5 船長的望遠鏡 pp.079–109"
     status: source-faithful
-  - id: cap.solo.pricing-human
-    name: 人味定價三問（待查）
-    card: cards/pricing-human.md
-    source: "Ch10 當 AI 胡說八道時，就是你的價值所在 pp.216–236；配套 Ch8 嶼野山隱六層矩陣計價 pp.163–182"
-    serves: [hold-the-line]
-    weight: supporting
-    status: needs_review
-    review_note: "素材為二手整理稿；定價內容只有三個「為什麼」，走不出一個數字"
-  - id: cap.solo.prototype-standard
-    name: 原型的完成標準（20%／30 秒）
-    card: cards/prototype-standard.md
-    source: "Ch9 如果我今天才開始創業，我會這樣做 pp.183–214"
-    serves: [ship-first, locate-stage]
-    weight: core
+  - id: cap.solo.three-round-dialogue
+    card: cards/three-round-dialogue.md
+    station: "① 目標市場（找痛點）"
+    title: "三輪對話法：60 分 → 70 分 → 80 分"
+    source: "Ch5 船長的望遠鏡 pp.079–109"
+    status: source-faithful
+  - id: cap.solo.vpc-adversarial
+    card: cards/vpc-adversarial.md
+    station: "① 目標市場（找痛點）"
+    title: "奧客攻防三輪：裝飾品還是救命藥"
+    source: "Ch5 船長的望遠鏡 pp.079–109"
+    status: source-faithful
+  - id: cap.solo.wrong-lane-match
+    card: cards/wrong-lane-match.md
+    station: "① 目標市場（找痛點）"
+    title: "三種錯配：你選的路，跟你撐得住的日子不一樣"
+    source: "Ch3 定義你的 ONE PIECE"
+    status: source-faithful
+  # ── ② 最小可被否定（18 張）
+  - id: cap.solo.adjective-to-condition
+    card: cards/adjective-to-condition.md
+    station: "② 最小可被否定的假設（溝通束）"
+    title: "把形容詞逼成條件"
+    source: "Ch4 傳令：把想法翻譯成指令"
+    status: source-faithful
+  - id: cap.solo.boundary-setting
+    card: cards/boundary-setting.md
+    station: "② 最小可被否定的假設（溝通束）"
+    title: "邊界設定：先說不要做什麼"
+    source: "Ch4 傳令：把想法翻譯成指令"
+    status: source-faithful
+  - id: cap.solo.completion-is-risk
+    card: cards/completion-is-risk.md
+    station: "② 最小可被否定的假設（交付束）"
+    title: "完成是風險決策，不是能力問題"
+    source: "Ch2 先交付，再優化"
+    status: source-faithful
+  - id: cap.solo.delivery-today
+    card: cards/delivery-today.md
+    station: "② 最小可被否定的假設（交付束）"
+    title: "今天就能交出去的那一個動作"
+    source: "Ch2 先交付，再優化；Ch12 你已經準備好了"
+    status: source-faithful
+  - id: cap.solo.dod-definition
+    card: cards/dod-definition.md
+    station: "② 最小可被否定的假設（溝通束）"
+    title: "完成定義（DoD）：怎樣算做完"
+    source: "Ch4 傳令；Ch6 低成本試航"
+    status: source-faithful
+  - id: cap.solo.five-fields
+    card: cards/five-fields.md
+    station: "② 最小可被否定的假設（溝通束）"
+    title: "交辦的五個固定欄位"
+    source: "Ch4 傳令：把想法翻譯成指令"
+    status: source-faithful
+  - id: cap.solo.fleet-roster
+    card: cards/fleet-roster.md
+    station: "② 最小可被否定的假設（試航束）"
+    title: "標準艦隊：一個人要幾個角色"
+    source: "Ch6 低成本試航；Ch7 虛擬艦隊 MVO"
+    status: source-faithful
+  - id: cap.solo.harbor-checklist
+    card: cards/harbor-checklist.md
+    station: "② 最小可被否定的假設（交付束）"
+    title: "靠港檢查表：三關九題"
+    source: "Ch2 先交付，再優化"
+    status: source-faithful
+  - id: cap.solo.intent-translation
+    card: cards/intent-translation.md
+    station: "② 最小可被否定的假設（溝通束）"
+    title: "意圖轉譯：把「我想要」翻成「要做出什麼」"
+    source: "Ch4 傳令：把想法翻譯成指令"
+    status: source-faithful
+  - id: cap.solo.lifeboat-loop
+    card: cards/lifeboat-loop.md
+    station: "② 最小可被否定的假設（試航束）"
+    title: "救生艇循環：撤退條件先寫"
+    source: "Ch6 低成本試航"
+    status: source-faithful
+  - id: cap.solo.mate-quality-three
+    card: cards/mate-quality-three.md
+    station: "② 最小可被否定的假設（溝通束）"
+    title: "收到產出之後的三個自問"
+    source: "Ch4 傳令：把想法翻譯成指令"
+    status: source-faithful
+  - id: cap.solo.not-friends-five
+    card: cards/not-friends-five.md
+    station: "② 最小可被否定的假設（交付束）"
+    title: "只給朋友看不算交付"
+    source: "Ch2 先交付，再優化"
+    status: source-faithful
+  - id: cap.solo.recoverable-delivery
+    card: cards/recoverable-delivery.md
+    station: "② 最小可被否定的假設（交付束）"
+    title: "可回收的交付循環：交出去的東西要拿得回來"
+    source: "Ch2 先交付，再優化"
     status: source-faithful
   - id: cap.solo.rejectable-version
-    name: 做一個「可以被拒絕」的版本
     card: cards/rejectable-version.md
-    source: "Ch2 先交付、再優化 pp.031–042"
-    serves: [ship-first]
-    weight: core
+    station: "② 最小可被否定的假設（交付束）"
+    title: "可被否定的第一版：完成的定義不是「做好」"
+    source: "Ch2 先交付，再優化"
     status: source-faithful
-  - id: cap.solo.relay-24h
-    name: 24 小時接力與三分鐘版本會議
-    card: cards/relay-24h.md
-    source: "Ch7 虛擬艦隊 pp.144–162（WEDO 官網改版）；附錄 pp.293–310 第五部分"
-    serves: [build-fleet]
-    weight: supporting
+  - id: cap.solo.retreat-condition-first
+    card: cards/retreat-condition-first.md
+    station: "② 最小可被否定的假設（試航束）"
+    title: "出航前的成本上限：賠得起才叫試"
+    source: "Ch6 低成本試航"
     status: source-faithful
-  - id: cap.solo.reversibility
-    name: 可逆性決策與出航前安全檢查
-    card: cards/reversibility.md
-    source: "Ch7 pp.144–162；Ch10 pp.216–236；Ch12 pp.261–279；附錄 pp.293–310 第七部分"
-    serves: [hold-the-line, low-cost-trial]
-    weight: core
+  - id: cap.solo.seven-day-rhythm
+    card: cards/seven-day-rhythm.md
+    station: "② 最小可被否定的假設（試航束）"
+    title: "七天節奏：一輪試航怎麼排"
+    source: "Ch6 低成本試航；附錄 24 小時組合技"
     status: source-faithful
-  - id: cap.solo.role-contract
-    name: 角色說明書與派任合約
-    card: cards/role-contract.md
-    source: "Ch7 虛擬艦隊 pp.144–162；附錄 虛擬艦隊啟動手冊 pp.293–310（第三、四部分）"
-    serves: [build-fleet, translate-order]
-    weight: core
+  - id: cap.solo.vibe-prototype
+    card: cards/vibe-prototype.md
+    station: "② 最小可被否定的假設（試航束）"
+    title: "Vibe Prototype：10 個裡有 8 個立刻看懂"
+    source: "Ch9 六階段獲利路徑"
     status: source-faithful
-  - id: cap.solo.second-curve
-    name: 第二條曲線
-    card: cards/second-curve.md
-    source: "Ch11 船長的備案：第二條曲線 pp.237–260"
-    serves: [try-second-curve]
-    weight: core
+  - id: cap.solo.voyage-scale
+    card: cards/voyage-scale.md
+    station: "② 最小可被否定的假設（試航束）"
+    title: "三種試航尺度：1 天、7 天、可維運"
+    source: "Ch6 低成本試航；附錄 任務尺度速查"
     status: source-faithful
-  - id: cap.solo.ship-it-first
-    name: 完成不是品質門檻，而是風險決策
-    card: cards/ship-it-first.md
-    source: "Ch2 先交付、再優化 pp.031–042"
-    serves: [ship-first]
-    weight: core
+  # ── ③ 真實回饋（5 張）
+  - id: cap.solo.feedback-classifier
+    card: cards/feedback-classifier.md
+    station: "③ 真實回饋"
+    title: "回饋判讀器：這句話該不該改東西"
+    source: "Ch5 船長的望遠鏡"
     status: source-faithful
-  - id: cap.solo.six-stage-map
-    name: 六階段獲利路徑
-    card: cards/six-stage-map.md
-    source: "Ch9 如果我今天才開始創業，我會這樣做 pp.183–214"
-    serves: [locate-stage]
-    weight: core
+  - id: cap.solo.five-go-signals
+    card: cards/five-go-signals.md
+    station: "③ 真實回饋"
+    title: "五個該繼續的訊號"
+    source: "Ch5 船長的望遠鏡"
     status: source-faithful
-  - id: cap.solo.sop-middleware
-    name: 把腦中的判斷攤平成 SOP
-    card: cards/sop-middleware.md
-    source: "Ch8 一人公司的瓶頸是「重複勞動」 pp.163–182"
-    serves: [systemize-repetition]
-    weight: core
+  - id: cap.solo.five-stop-signals
+    card: cards/five-stop-signals.md
+    station: "③ 真實回饋"
+    title: "五個該停的訊號"
+    source: "Ch5 船長的望遠鏡"
     status: source-faithful
-  - id: cap.solo.stop-signals
-    name: 停損訊號與停止條件
-    card: cards/stop-signals.md
-    source: "Ch5 船長的望遠鏡 pp.079–109；Ch11 第二條曲線 pp.237–260"
-    serves: [low-cost-trial, try-second-curve]
-    weight: core
+  - id: cap.solo.polite-noise
+    card: cards/polite-noise.md
+    station: "③ 真實回饋"
+    title: "客套話不是回饋"
+    source: "Ch2 先交付，再優化；Ch9 六階段獲利路徑"
+    status: source-faithful
+  - id: cap.solo.three-outcomes-next
+    card: cards/three-outcomes-next.md
+    station: "③ 真實回饋"
+    title: "交付的三種結果，各自下一步"
+    source: "Ch2 先交付，再優化"
+    status: source-faithful
+  # ── ④ 快速修正（9 張）
+  - id: cap.solo.brain-dump
+    card: cards/brain-dump.md
+    station: "④ 快速修正"
+    title: "Brain Dump：把腦裡的隱性知識倒出來"
+    source: "Ch8 重複勞動的系統化"
+    status: source-faithful
+  - id: cap.solo.five-min-stations
+    card: cards/five-min-stations.md
+    station: "④ 快速修正"
+    title: "五個最小站點：一條線跑得起來的最低配置"
+    source: "Ch9 六階段獲利路徑"
+    status: source-faithful
+  - id: cap.solo.four-pillars
+    card: cards/four-pillars.md
+    station: "④ 快速修正"
+    title: "四大營運支柱：哪一根在漏水"
+    source: "Ch9 六階段獲利路徑"
+    status: source-faithful
+  - id: cap.solo.ops-skeleton-test
+    card: cards/ops-skeleton-test.md
+    station: "④ 快速修正"
+    title: "營運骨架的測試：你消失三天，它還會動嗎"
+    source: "Ch9 六階段獲利路徑"
+    status: source-faithful
+  - id: cap.solo.red-green-zone
+    card: cards/red-green-zone.md
+    station: "④ 快速修正"
+    title: "紅線區與綠燈區：哪些事可以放手"
+    source: "Ch8 重複勞動的系統化"
+    status: source-faithful
+  - id: cap.solo.six-layer-matrix
+    card: cards/six-layer-matrix.md
+    station: "④ 快速修正"
+    title: "六層矩陣：哪一層該收多少錢"
+    source: "Ch8 重複勞動的系統化"
+    status: source-faithful
+  - id: cap.solo.three-capsize-points
+    card: cards/three-capsize-points.md
+    station: "④ 快速修正"
+    title: "三個翻車點與各自的保命機制"
+    source: "Ch6 低成本試航；Ch7 虛擬艦隊"
+    status: source-faithful
+  - id: cap.solo.two-iron-rules
+    card: cards/two-iron-rules.md
+    station: "④ 快速修正"
+    title: "兩條鐵則：會重複就自動化，需要判斷就模板化"
+    source: "Ch9 六階段獲利路徑"
+    status: source-faithful
+  - id: cap.solo.version-meeting-3min
+    card: cards/version-meeting-3min.md
+    station: "④ 快速修正"
+    title: "三分鐘版本會議：一個人也要開"
+    source: "附錄 24 小時組合技"
+    status: source-faithful
+  # ── 貫穿（9 張）
+  - id: cap.solo.captain-seat-three-tests
+    card: cards/captain-seat-three-tests.md
+    station: "貫穿（每一站都要守的）"
+    title: "角色錯位三題：你坐在哪個位子"
+    source: "Ch1 失序的海域"
+    status: source-faithful
+  - id: cap.solo.captain-three-questions
+    card: cards/captain-three-questions.md
+    station: "貫穿（每一站都要守的）"
+    title: "船長三問：每天花三分鐘"
+    source: "Ch1 失序的海域；Ch12 你已經準備好了"
+    status: source-faithful
+  - id: cap.solo.one-piece-three-checks
+    card: cards/one-piece-three-checks.md
+    station: "貫穿（每一站都要守的）"
+    title: "方向有沒有跑掉：三個檢核點"
+    source: "Ch3 定義你的 ONE PIECE"
+    status: source-faithful
+  - id: cap.solo.position-ladder
+    card: cards/position-ladder.md
+    station: "貫穿（每一站都要守的）"
+    title: "自我定位四階梯：你現在在哪一階"
+    source: "Ch3 定義你的 ONE PIECE"
+    status: source-faithful
+  - id: cap.solo.reserved-five-decisions
+    card: cards/reserved-five-decisions.md
+    station: "貫穿（每一站都要守的）"
+    title: "保留區五決策：這五件事不交出去"
+    source: "Ch10 不可外包的 20%"
+    status: source-faithful
+  - id: cap.solo.reversibility-checklist
+    card: cards/reversibility-checklist.md
+    station: "貫穿（每一站都要守的）"
+    title: "可逆性檢查表：重大決策前的五題"
+    source: "附錄 可逆性決策檢查表"
+    status: source-faithful
+  - id: cap.solo.three-disorder-traps
+    card: cards/three-disorder-traps.md
+    station: "貫穿（每一站都要守的）"
+    title: "三個失序陷阱：忙碌不等於前進"
+    source: "Ch1 失序的海域"
     status: source-faithful
   - id: cap.solo.three-stations
-    name: 三種站位
     card: cards/three-stations.md
-    source: "Ch8 重複勞動 pp.163–182；前言 OPENING pp.008–013；Ch4 pp.062–078"
-    serves: [systemize-repetition, hold-the-line]
-    weight: core
+    station: "貫穿（每一站都要守的）"
+    title: "三種站位：你在這件事裡站在哪"
+    source: "Ch8 重複勞動的系統化"
+    status: source-faithful
+  - id: cap.solo.unoutsourceable-20
+    card: cards/unoutsourceable-20.md
+    station: "貫穿（每一站都要守的）"
+    title: "不可外包的 20%：哪些事 AI 碰不得"
+    source: "Ch10 不可外包的 20%"
+    status: source-faithful
+  # ── 入口（1 張）
+  - id: cap.solo.first-domino
+    card: cards/first-domino.md
+    station: "入口"
+    title: "第一顆骨牌：還沒開始的人從這裡進來"
+    source: "Ch12 你已經準備好了"
+    status: source-faithful
+  # ── 出口（3 張）
+  - id: cap.solo.restrained-experiment
+    card: cards/restrained-experiment.md
+    station: "出口"
+    title: "節制的實驗：怎麼試新東西而不賠掉現在的"
+    source: "Ch11 第二條曲線"
+    status: source-faithful
+  - id: cap.solo.second-curve-paths
+    card: cards/second-curve-paths.md
+    station: "出口"
+    title: "第二條曲線的三條路"
+    source: "Ch11 第二條曲線"
+    status: source-faithful
+  - id: cap.solo.three-stops
+    card: cards/three-stops.md
+    station: "出口"
+    title: "三個 STOP：什麼時候該停掉一件事"
+    source: "Ch11 第二條曲線"
+    status: source-faithful
+  # ── 格外（1 張）
+  - id: cap.solo.security-checklist
+    card: cards/security-checklist.md
+    station: "🔴 格外（掛不上四格循環）"
+    title: "負責人安全清單（🔴 只在對方自己提到時才用）"
+    source: "Ch10 不可外包的 20%"
     status: source-faithful

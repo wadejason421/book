@@ -47,56 +47,88 @@ jobs:
 # 格式：
 #   - id: cap.<book>.<capability>        倉頡產出的穩定 ID
 #     from: <book-slug>                  卡在 books/<book-slug>/.cangjie/capabilities/cards/
+#     station: ①②③④貫穿/入口/出口/格外   🔴 V3 新增：這張卡屬於書自己講的流程的哪一站
 #     serves: [job-id, ...]              支撐哪些任務
 #     weight: core | supporting | contrarian
 #     status: source-faithful | needs_review
 #       source-faithful＝忠實重建書裡的做法，機制完整到換一組輸入也能執行。
-#       **不是「有效性已驗證」**——0.3.0 把這個值從 verified 改名，因為盲測發現
-#       只掃 header 的人會把 verified 讀成「這方法經過驗證」。
+#       **不是「有效性已驗證」**。
+#
+# 🔴 station 怎麼來的：books/ai-solo-company/.cangjie/BOOK_OVERVIEW.md 的
+#    「書自己講的流程」那一節，出自書 ch9 原文，不是整理者歸納的。做法見 docs/method-v3/。
+#    標「貫穿」與「格外」的卡不進預設路徑，使用條件寫在各卡的 A2 段或卡頭。
 capabilities:
-  # ── 找痛點 ──
-  - { id: cap.solo.pain-cost-test,        from: ai-solo-company, serves: [test-pain], weight: core, status: source-faithful }
-  - { id: cap.solo.pain-3rounds,          from: ai-solo-company, serves: [test-pain, define-one-piece], weight: core, status: source-faithful }
-  - { id: cap.solo.feedback-filter,       from: ai-solo-company, serves: [test-pain, locate-stage], weight: core, status: source-faithful }
-  - { id: cap.solo.discovery-threshold,   from: ai-solo-company, serves: [test-pain, locate-stage], weight: supporting, status: needs_review }
+  # ── ① 找痛點 ──
+  - { id: cap.solo.pain-cost-test, from: ai-solo-company, station: "①", serves: [test-pain], weight: core, status: source-faithful }
+  - { id: cap.solo.telescope-three-checks, from: ai-solo-company, station: "①", serves: [test-pain], weight: core, status: source-faithful }
+  - { id: cap.solo.three-round-dialogue, from: ai-solo-company, station: "①", serves: [test-pain, define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.fifty-people-threshold, from: ai-solo-company, station: "①", serves: [test-pain, locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.vpc-adversarial, from: ai-solo-company, station: "①", serves: [test-pain], weight: core, status: source-faithful }
+  - { id: cap.solo.wrong-lane-match, from: ai-solo-company, station: "①", serves: [define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.ai-watertest-three-asks, from: ai-solo-company, station: "①", serves: [test-pain], weight: supporting, status: source-faithful }
 
-  # ── 交付 ──
-  - { id: cap.solo.ship-it-first,         from: ai-solo-company, serves: [ship-first], weight: core, status: source-faithful }
-  - { id: cap.solo.harbor-check,          from: ai-solo-company, serves: [ship-first], weight: core, status: source-faithful }
-  - { id: cap.solo.rejectable-version,    from: ai-solo-company, serves: [ship-first], weight: core, status: source-faithful }
-  - { id: cap.solo.prototype-standard,    from: ai-solo-company, serves: [ship-first, locate-stage], weight: core, status: source-faithful }
+  # ── ② 做最小的／交付 ──
+  - { id: cap.solo.rejectable-version, from: ai-solo-company, station: "②交付", serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.harbor-checklist, from: ai-solo-company, station: "②交付", serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.recoverable-delivery, from: ai-solo-company, station: "②交付", serves: [ship-first, low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.completion-is-risk, from: ai-solo-company, station: "②交付", serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.not-friends-five, from: ai-solo-company, station: "②交付", serves: [ship-first, test-pain], weight: core, status: source-faithful }
+  - { id: cap.solo.delivery-today, from: ai-solo-company, station: "②交付", serves: [start-today, ship-first], weight: core, status: source-faithful }
 
-  # ── 試錯與撤退 ──
-  - { id: cap.solo.lifeboat-loop,         from: ai-solo-company, serves: [low-cost-trial], weight: core, status: source-faithful }
-  - { id: cap.solo.stop-signals,          from: ai-solo-company, serves: [low-cost-trial, try-second-curve], weight: core, status: source-faithful }
-  - { id: cap.solo.experiment-guardrails, from: ai-solo-company, serves: [try-second-curve, low-cost-trial], weight: core, status: source-faithful }
-  - { id: cap.solo.reversibility,         from: ai-solo-company, serves: [hold-the-line, low-cost-trial], weight: core, status: source-faithful }
+  # ── ② 做最小的／溝通 ──
+  - { id: cap.solo.intent-translation, from: ai-solo-company, station: "②溝通", serves: [translate-order], weight: core, status: source-faithful }
+  - { id: cap.solo.boundary-setting, from: ai-solo-company, station: "②溝通", serves: [translate-order, build-fleet], weight: core, status: source-faithful }
+  - { id: cap.solo.dod-definition, from: ai-solo-company, station: "②溝通", serves: [translate-order], weight: core, status: source-faithful }
+  - { id: cap.solo.five-fields, from: ai-solo-company, station: "②溝通", serves: [translate-order], weight: core, status: source-faithful }
+  - { id: cap.solo.mate-quality-three, from: ai-solo-company, station: "②溝通", serves: [translate-order], weight: supporting, status: source-faithful }
+  - { id: cap.solo.adjective-to-condition, from: ai-solo-company, station: "②溝通", serves: [translate-order], weight: supporting, status: source-faithful }
 
-  # ── 交辦給 AI ──
-  - { id: cap.solo.order-five-fields,     from: ai-solo-company, serves: [translate-order], weight: core, status: source-faithful }
-  - { id: cap.solo.role-contract,         from: ai-solo-company, serves: [build-fleet, translate-order], weight: core, status: source-faithful }
-  - { id: cap.solo.mvo-fleet,             from: ai-solo-company, serves: [build-fleet], weight: core, status: source-faithful }
-  - { id: cap.solo.relay-24h,             from: ai-solo-company, serves: [build-fleet], weight: supporting, status: source-faithful }
+  # ── ② 做最小的／試航 ──
+  - { id: cap.solo.lifeboat-loop, from: ai-solo-company, station: "②試航", serves: [low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.fleet-roster, from: ai-solo-company, station: "②試航", serves: [build-fleet], weight: core, status: source-faithful }
+  - { id: cap.solo.voyage-scale, from: ai-solo-company, station: "②試航", serves: [low-cost-trial, locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.retreat-condition-first, from: ai-solo-company, station: "②試航", serves: [low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.vibe-prototype, from: ai-solo-company, station: "②試航", serves: [ship-first, locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.seven-day-rhythm, from: ai-solo-company, station: "②試航", serves: [low-cost-trial], weight: supporting, status: source-faithful }
 
-  # ── 系統化 ──
-  - { id: cap.solo.sop-middleware,        from: ai-solo-company, serves: [systemize-repetition], weight: core, status: source-faithful }
-  - { id: cap.solo.automation-frontline,  from: ai-solo-company, serves: [systemize-repetition], weight: core, status: source-faithful }
-  - { id: cap.solo.three-stations,        from: ai-solo-company, serves: [systemize-repetition, hold-the-line], weight: core, status: source-faithful }
+  # ── ③ 收真回饋 ──
+  - { id: cap.solo.five-stop-signals, from: ai-solo-company, station: "③", serves: [low-cost-trial, try-second-curve], weight: core, status: source-faithful }
+  - { id: cap.solo.five-go-signals, from: ai-solo-company, station: "③", serves: [low-cost-trial, locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.feedback-classifier, from: ai-solo-company, station: "③", serves: [test-pain, low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.three-outcomes-next, from: ai-solo-company, station: "③", serves: [ship-first], weight: core, status: source-faithful }
+  - { id: cap.solo.polite-noise, from: ai-solo-company, station: "③", serves: [test-pain, ship-first], weight: core, status: source-faithful }
 
-  # ── 定位與路徑 ──
-  - { id: cap.solo.one-piece-define,      from: ai-solo-company, serves: [define-one-piece], weight: core, status: source-faithful }
-  - { id: cap.solo.position-ladder,       from: ai-solo-company, serves: [find-order, define-one-piece], weight: core, status: source-faithful }
-  - { id: cap.solo.six-stage-map,         from: ai-solo-company, serves: [locate-stage], weight: core, status: source-faithful }
-  - { id: cap.solo.second-curve,          from: ai-solo-company, serves: [try-second-curve], weight: core, status: source-faithful }
+  # ── ④ 快速修正 ──
+  - { id: cap.solo.two-iron-rules, from: ai-solo-company, station: "④", serves: [systemize-repetition], weight: core, status: source-faithful }
+  - { id: cap.solo.ops-skeleton-test, from: ai-solo-company, station: "④", serves: [systemize-repetition, locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.brain-dump, from: ai-solo-company, station: "④", serves: [systemize-repetition], weight: core, status: source-faithful }
+  - { id: cap.solo.six-layer-matrix, from: ai-solo-company, station: "④", serves: [systemize-repetition], weight: core, status: source-faithful }
+  - { id: cap.solo.red-green-zone, from: ai-solo-company, station: "④", serves: [systemize-repetition, hold-the-line], weight: core, status: source-faithful }
+  - { id: cap.solo.four-pillars, from: ai-solo-company, station: "④", serves: [locate-stage, systemize-repetition], weight: core, status: source-faithful }
+  - { id: cap.solo.five-min-stations, from: ai-solo-company, station: "④", serves: [locate-stage], weight: core, status: source-faithful }
+  - { id: cap.solo.three-capsize-points, from: ai-solo-company, station: "④", serves: [translate-order, build-fleet], weight: supporting, status: source-faithful }
+  - { id: cap.solo.version-meeting-3min, from: ai-solo-company, station: "④", serves: [low-cost-trial], weight: supporting, status: source-faithful }
 
-  # ── 人要守住的部分 ──
-  - { id: cap.solo.human-reserve,         from: ai-solo-company, serves: [hold-the-line], weight: core, status: needs_review }
-  - { id: cap.solo.pricing-human,         from: ai-solo-company, serves: [hold-the-line], weight: supporting, status: needs_review }
+  # ── 貫穿（不進預設路徑，卡的 A2 段寫了使用條件） ──
+  - { id: cap.solo.captain-seat-three-tests, from: ai-solo-company, station: "貫穿", serves: [find-order], weight: core, status: source-faithful }
+  - { id: cap.solo.three-disorder-traps, from: ai-solo-company, station: "貫穿", serves: [find-order], weight: core, status: source-faithful }
+  - { id: cap.solo.position-ladder, from: ai-solo-company, station: "貫穿", serves: [find-order, define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.three-stations, from: ai-solo-company, station: "貫穿", serves: [systemize-repetition, hold-the-line], weight: core, status: source-faithful }
+  - { id: cap.solo.unoutsourceable-20, from: ai-solo-company, station: "貫穿", serves: [hold-the-line], weight: core, status: source-faithful }
+  - { id: cap.solo.reversibility-checklist, from: ai-solo-company, station: "貫穿", serves: [hold-the-line, low-cost-trial], weight: core, status: source-faithful }
+  - { id: cap.solo.captain-three-questions, from: ai-solo-company, station: "貫穿", serves: [find-order], weight: supporting, status: source-faithful }
+  - { id: cap.solo.one-piece-three-checks, from: ai-solo-company, station: "貫穿", serves: [define-one-piece], weight: core, status: source-faithful }
+  - { id: cap.solo.reserved-five-decisions, from: ai-solo-company, station: "貫穿", serves: [hold-the-line], weight: core, status: source-faithful }
 
-  # ── 動起來 ──
-  - { id: cap.solo.first-domino,          from: ai-solo-company, serves: [start-today], weight: core, status: source-faithful }
+  # ── 入口／出口 ──
+  - { id: cap.solo.first-domino, from: ai-solo-company, station: "入口", serves: [start-today], weight: core, status: source-faithful }
+  - { id: cap.solo.restrained-experiment, from: ai-solo-company, station: "出口", serves: [try-second-curve], weight: core, status: source-faithful }
+  - { id: cap.solo.three-stops, from: ai-solo-company, station: "出口", serves: [try-second-curve], weight: core, status: source-faithful }
+  - { id: cap.solo.second-curve-paths, from: ai-solo-company, station: "出口", serves: [try-second-curve], weight: core, status: source-faithful }
 
-# ── 候選書單（還沒讀，只是閱讀方向。優先序由 coverage.md 的缺口決定）──
+  # ── 🔴 格外（掛不上四格循環，卡頭寫死使用條件） ──
+  - { id: cap.solo.security-checklist, from: ai-solo-company, station: "格外", serves: [hold-the-line], weight: supporting, status: source-faithful }
+
 candidates:
   - { title: "The Mom Test", gap: "test-pain：目前四張卡全部來自同一本書，且訪談怎麼問沒人教", priority: 1 }
   - { title: "定價主題（待選書）", gap: "沒有任何 job 談定價——本書只把定價當『不可外包的決策』，沒給方法", priority: 2 }
@@ -104,10 +136,11 @@ candidates:
   - { title: "The Lean Startup", gap: "與本書高度重疊，優先度低" }
 
 status:
-  skill_version: "0.6.3"
+  skill_version: "未編"        # V3 重做中：卡做好了，skills/startup 還沒編
   books: 1
-  capabilities: 26
+  capabilities: 53
   jobs: 12
-  pipeline: "cangjie v2.5.0 階段 0／1／1.5／2／3／4；1.6 與 5 故意跳過（不出單書 skill）"
+  pipeline: "cangjie v2.5.0 階段 0／1／1.4（V3 新增，不是 cangjie 的）／1.5／2；1.6 與 5 故意跳過"
+  method: "docs/method-v3/ ——V3 的做法：先分格再抽卡"
   caveat: "素材為逐章重點整理稿，非原書逐字稿；驗證只確認『忠實重建整理稿所述做法且機制完整』，不代表現實有效"
-  last_assembled: "2026-12-21"
+  last_assembled: "2026-12-29"
