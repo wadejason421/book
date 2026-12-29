@@ -21,11 +21,17 @@ echo
 python3 test/transcript-check.py || fail=1
 
 echo "┌─ 五、對話層：死路與選項"
+# 🔴 2026-12-29：原本的條件是「有 references/conversation.md 才檢查」，
+# 那是第一版 skill 的單檔結構。V3 把對話層拆成一關一檔，這一整段就靜悄悄跳過了。
+# 現在的條件是「有 SKILL.md 就檢查」，底線開頭的不算（CLAUDE.md 規則 7）。
+_any=0
 for s in skills/*/; do
-  [ -f "$s/references/conversation.md" ] || continue
+  case "$(basename "$s")" in _*) continue ;; esac
+  [ -f "$s/SKILL.md" ] || continue
+  _any=1
   node .claude/skills/make-skill/scripts/check-dialog.js "$s" || fail=1
 done
-[ -z "$(ls skills/*/references/conversation.md 2>/dev/null)" ] && echo "  （沒有對話層，跳過）"
+[ "$_any" = 0 ] && echo "  （還沒有出貨的 skill，跳過）"
 
 echo "┌─ 六、題目：真實的提問打進來接不接得住"
 python3 test/questions.py | tail -12 || fail=1

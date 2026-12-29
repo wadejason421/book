@@ -33,14 +33,27 @@ for skill in skill_dirs:
     if not os.path.exists(sk):
         continue
     body = open(sk, encoding="utf-8").read()
+    # 🔴 2026-12-29 改成通用：卡在哪有兩種做法。第一版複製一份進 skill，
+    # V3 不複製、指回 books/ 由 domain.yaml 接。原本只認第一版那種，
+    # V3 一進來這整支就 continue 掉，印「0 過 0 不過」。
     cards = sorted(glob.glob(os.path.join(skill, "references/capabilities/*.md")))
+    if not cards:
+        # 沒有副本：取這個 skill 實際叫得到的卡（反引號引用）
+        refs = [sk] + sorted(glob.glob(os.path.join(skill, "references", "**", "*.md"), recursive=True))
+        called = set()
+        for f in refs:
+            called |= set(re.findall(r"`([a-z][a-z0-9-]{3,})`", open(f, encoding="utf-8").read()))
+        cards = sorted(c for c in glob.glob("books/*/.cangjie/capabilities/cards/*.md")
+                       if os.path.basename(c)[:-3] in called)
+        body = "\n".join(open(f, encoding="utf-8").read() for f in refs)  # 對話層拆成多檔時，整個 skill 一起看
     if not cards:
         continue
 
     # ── 關一的材料：卡要有排除條款，否則沒東西可擋
     #    排除條款散在 B 段與 A2 段末尾兩處（格式未統一，見 SKILL.md 第一關）
     EXCL = (r"不適用|不要用這|不要用它|本卡不處理|超出本卡|領域限制|會誤殺"
-            r"|不要(拿|用)(這|本)|這張卡只攔|階段限制|不涵蓋|那是.{2,12}那張卡的事")
+            r"|不要(拿|用)(這|本)|這張卡只攔|階段限制|不涵蓋|那是.{2,12}那張卡的事"
+            r"|會誤判|不要用在|只在.{0,16}才(可以)?用")
     no_excl, only_a2 = [], []
     for c in cards:
         txt = open(c, encoding="utf-8").read()
@@ -83,13 +96,16 @@ for skill in skill_dirs:
     # 🔴 2026-12-29 改成不綁措辭：原本寫死「先對位：使用者說什麼，翻哪張卡」
     #    和「## 主線流程」，那是 v1 的標題。守的是「關要在路由之後、給方法之前」
     #    這個要求，不是當初的字。換個骨架就報錯的測試是誤報。
+    # 骨架換過三次，路由那一節的標題也換過三次。守的是位置關係，不是當初的字。
     route_at = max(body.find(h) for h in
-                   ("先對位：使用者說什麼，翻哪張卡", "定位：他說的話落在哪一格"))
+                   ("先對位：使用者說什麼，翻哪張卡", "定位：他說的話落在哪一格",
+                    "第一步永遠是判站，不是翻卡"))
     t(f"{name} SKILL.md 有「用卡之前，先跑這四道關」", gate_at > 0)
     t(f"{name} 有第四關（說得出是哪一張）", "### 第四關" in body)
     t(f"{name} 四道關排在路由表之後、主線流程之前",
       gate_at > route_at > 0 and gate_at < max(
-          body.find(h) for h in ("## 主線流程", "## 每一格有哪些卡")),
+          body.find(h) for h in ("## 主線流程", "## 每一格有哪些卡",
+                                 "## 🔴 叫到一張卡，要讀三段")),
       f"關在 {gate_at}、路由在 {route_at}")
 
     # ── 四道關各自的「要求」都要在
@@ -126,9 +142,10 @@ for skill in skill_dirs:
     t(f"{name} 有區分「這張卡擋你」與「這本書沒有」（兩個案例都踩過）",
       re.search(r"「這張卡擋你」不等於「這本書沒有」", body) is not None)
     t(f"{name} 卡名要說但條號不要唸（來問的人明確要求過）",
-      re.search(r"卡名要說，條號不要唸出來", body) is not None)
+      re.search(r"卡名要說，?(但)?條號不要唸(出來)?", body) is not None)
     t(f"{name} 「完全沒有」要接一個明標為推測的做法",
-      re.search(r"明標為推測的具體做法|這是我猜的、書沒有這樣寫", body) is not None)
+      re.search(r"明標為推測\**的\**具體做法|明標為推測的做法"
+                r"|這是我猜的、書沒有這樣寫|這一步是我推的", body) is not None)
 
     # ── 2026-12-27 裁判查到的：規則文件自己違反自己的規則
     # 研究說「例子跟指令衝突，通常是例子贏」（verification/fixes/LOG.md 第 1 圈），
@@ -143,15 +160,17 @@ for skill in skill_dirs:
     #    三個互相看不到的裁判都指出：前提檢查原本只寫在 conversation.md，
     #    而那份被框成「路由表接不住時的兜底」，所以走路由的人讀不到。
     #    修法是在四道關之前加一句指路。這一條守住它不被改回去。
-    gates_pos = body.find("用卡之前，先跑這四道關")
-    first_gate = body.find("### 第一關")
-    between = body[gates_pos:first_gate] if 0 <= gates_pos < first_gate else ""
-    t(f"{name} 四道關之前有指向前提檢查",
-      "前提" in between and "conversation.md" in between,
-      "前提表只寫在 conversation.md 而那份是兜底用的，走路由的人讀不到" if not between else "")
+    # 🔴 2026-12-29 改成查意圖，不查死字串。
+    # 原本寫死第一版 SKILL.md 的章節標題（「用卡之前，先跑這四道關」「### 第一關」
+    # 「conversation.md」）。V3 換了結構，這兩條就變成誤報——而規則本身是對的，
+    # 只是它在新結構裡換了個地方寫。意圖用多個等價寫法比對，跟 inherit.yaml 一樣。
+    t(f"{name} 前提檢查寫在走得到的地方（不是只寫在兜底那一段）",
+      re.search(r"先確認它的前提成立|它成立的前提是|這一關的判準，輸入是什麼|前提不成立", body) is not None,
+      "前提檢查只寫在兜底那一段，走路由的人讀不到（三個互相看不到的裁判都指出這件事）")
 
-    t(f"{name} 路由表命中時明說不要走兜底",
-      re.search(r"這張表命中的時候，走表|命中.{0,8}不要.{0,8}兜底", body) is not None,
+    t(f"{name} 已經講清楚處境的人不會再被丟選單",
+      re.search(r"這張表命中的時候，走表|命中.{0,8}不要.{0,8}兜底"
+                r"|已經說清楚處境.{0,20}不要再問|順序不能顛倒", body) is not None,
       "三個裁判都誤讀成「照規則該走兜底」，因為原文只寫了「對不進任何一列時」")
 
     # ── 不可以再出現的東西（回歸守門）

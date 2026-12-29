@@ -52,10 +52,15 @@ if os.path.exists(DIALOG):
       not from_test, f"漏了：{' / '.join(from_test)}")
 
 # 正向檢查：清單的每一條，每個 skill 裡找不找得到
+scanned = 0
 for skill in sorted(glob.glob("skills/*/")):
     name = os.path.basename(skill.rstrip("/"))
+    # 底線開頭的不納入組裝（CLAUDE.md 規則 7）。_archive 裡是作廢的舊版，
+    # 它們本來就不該繼承後來才加的規則——掃它們只會製造誤報。
+    if name.startswith("_"): continue
     files = glob.glob(os.path.join(skill, "**", "*.md"), recursive=True)
     if not files: continue
+    scanned += 1
     blob = "\n".join(open(f, encoding="utf-8").read() for f in files)
     missing = [r for r in rules
                if not any(c.strip() in blob for c in r["check"].split("|"))]
@@ -63,6 +68,11 @@ for skill in sorted(glob.glob("skills/*/")):
       not missing,
       "漏掉：\n      " + "\n      ".join(
           f"· {r['rule']}\n          漏掉會怎樣：{r.get('why','')}" for r in missing))
+
+# 一個 skill 都沒掃到時要報錯，不然「0 過 0 不過」會是綠的
+if scanned == 0:
+    t("skills/ 底下有可檢查的 skill（扣掉 _ 開頭的）", False,
+      "一個都沒掃到。還沒出貨就是這樣，但不要把它讀成『規則都繼承了』")
 
 print(f"★ 規則繼承：{ok} 過、{fail} 不過")
 sys.exit(1 if fail else 0)

@@ -27,8 +27,22 @@ for b in books:
 for s in skills:
     name = os.path.basename(s)
     skill_md = read(os.path.join(s, "SKILL.md"))
+    # 🔴 2026-12-29 改成通用：卡在哪有兩種做法，兩種都要支援。
+    #   (a) skill 自己帶一份副本 references/capabilities/ —— 第一版的做法
+    #   (b) 不複製，卡留在 books/ 由 domain.yaml 接 —— V3 的做法
+    # 原本寫死 (a)，V3 一進來整組檢查就變成「每張卡都是死連結」（53 個誤報）。
     card_dir = os.path.join(s, "references", "capabilities")
-    cards = {os.path.basename(c)[:-3] for c in glob.glob(os.path.join(card_dir, "*.md"))}
+    has_copy = os.path.isdir(card_dir)
+    if has_copy:
+        card_files = {os.path.basename(c)[:-3]: c for c in glob.glob(os.path.join(card_dir, "*.md"))}
+    else:
+        card_files = {os.path.basename(c)[:-3]: c
+                      for c in glob.glob(os.path.join(R, "books", "*", ".cangjie/capabilities/cards/*.md"))}
+    cards = set(card_files)
+    # 任務 id 長得跟卡名一樣（kebab-case），不是死連結
+    jobs = set()
+    for y in glob.glob(os.path.join(R, "domains", "*", "domain.yaml")):
+        jobs |= set(re.findall(r"^\s*-\s+id:\s*([a-z][a-z0-9-]+)\s*$", read(y), re.M))
 
     # frontmatter 只有 name 與 description
     fm = re.match(r"^---\n(.*?)\n---", skill_md, re.S)
@@ -44,27 +58,49 @@ for s in skills:
              if "-" in m and not m.endswith((".md", ".yaml", ".js"))}
     SKIP = {"source-faithful", "needs-review", "claimed-not-covered", "single-source",
             "card-orphan", "ai-solo-company", "check-dialog", "make-skill", "book-deck", "add-book"}
-    dead = sorted(n for n in named - cards - SKIP)
+    dead = sorted(n for n in named - cards - SKIP - jobs)
     t(f"{name} 沒有死連結", not dead, " ".join(dead))
 
-    # 孤兒卡：每張卡都叫得到
     all_txt = "\n".join(texts)
-    orphan = sorted(c for c in cards if c not in all_txt)
-    t(f"{name} 沒有孤兒卡", not orphan, " ".join(orphan))
 
-    # 正副本同步
-    diff = []
-    for c in sorted(cards):
-        src = glob.glob(os.path.join(R, "books", "*", ".cangjie/capabilities/cards", f"{c}.md"))
-        if not src: diff.append(f"{c}(正本不存在)")
-        elif not filecmp.cmp(os.path.join(card_dir, f"{c}.md"), src[0], shallow=False): diff.append(c)
-    t(f"{name} 卡的正副本同步", not diff, " ".join(diff[:3]))
+    # 孤兒卡：這個領域接進來的卡，skill 都叫得到嗎
+    #   有副本 → 副本裡的每一張；沒副本 → domain.yaml 接進來的每一張
+    if has_copy:
+        wired = cards
+    else:
+        wired = set()
+        for y in glob.glob(os.path.join(R, "domains", "*", "domain.yaml")):
+            wired |= {m.split(".")[-1] for m in re.findall(r"id:\s*(cap\.[a-z0-9.\-]+)", read(y))}
+        wired &= cards
+    # 🔴 要比對反引號引用，不是裸字串：卡名出現在註解或說明裡不算「叫得到」。
+    # 反向測試發現的洞——把 `vpc-adversarial` 的反引號拿掉，原本的寫法照樣放行。
+    orphan = sorted(c for c in wired if f"`{c}`" not in all_txt)
+    t(f"{name} 沒有孤兒卡（接進來的卡都叫得到）", not orphan, " ".join(orphan[:6]))
+
+    # 正副本同步 —— 只有 (a) 那種做法才有副本可比
+    if has_copy:
+        diff = []
+        for c in sorted(cards):
+            src = glob.glob(os.path.join(R, "books", "*", ".cangjie/capabilities/cards", f"{c}.md"))
+            if not src: diff.append(f"{c}(正本不存在)")
+            elif not filecmp.cmp(card_files[c], src[0], shallow=False): diff.append(c)
+        t(f"{name} 卡的正副本同步", not diff, " ".join(diff[:3]))
 
     # 對話層有沒有編造數字 —— 最重要的一項
-    conv_p = os.path.join(s, "references", "conversation.md")
-    if os.path.isfile(conv_p):
-        conv = read(conv_p)
-        card_txt = "\n".join(read(os.path.join(card_dir, f"{c}.md")) for c in cards)
+    # 🔴 原本只看 references/conversation.md（第一版的單檔結構）。
+    # V3 把對話層拆成一關一檔，那支檢查就整個不跑了——這一項是最重要的一項，
+    # 不跑等於沒有。現在掃 references/ 底下所有 .md。
+    conv_files = [f for f in sorted(glob.glob(os.path.join(s, "references", "**", "*.md"), recursive=True))
+                  if os.path.basename(f) != "README.md"]
+    if conv_files:
+        conv = "\n".join(read(f) for f in conv_files)
+        used = sorted(c for c in cards if f"`{c}`" in conv)
+        # 合法來源＝卡，加上這個領域自己的分流紀錄。skill 講自己的覆蓋狀況時
+        # （「這一站書只掃到 17 條候選，5%」）引的是那些產物，不是卡。
+        # 範圍只放到這三種檔名，不是「任何檔案」——放寬到那樣這項檢查就失效了。
+        ledger = [f for f in glob.glob(os.path.join(R, "books", "*", ".cangjie", "*.md"))
+                  if os.path.basename(f) in ("triage.md", "by-station.md", "BOOK_OVERVIEW.md")]
+        card_txt = "\n".join([read(card_files[c]) for c in used] + [read(f) for f in ledger])
         # 抓「數字＋單位」，如 30 秒 / 5 次 / 8 個 / 14 天
         nums = {f"{n}{u}" for n, u in re.findall(r"(\d+)\s*(秒|分鐘|小時|天|週|個月|次|成|%)", conv)}
         made_up = sorted(n for n in nums
