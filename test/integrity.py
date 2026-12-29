@@ -86,6 +86,16 @@ for sf in glob.glob(os.path.join(R, "skills", "*", "**", "*.md"), recursive=True
                         os.path.relpath(sf, R).split(os.sep)[1])
     body = open(sf, encoding="utf-8").read()
     # 只抓「叫人去照著做」的引用：`檔名.md` 被反引號包住，且同句有照/見/依
+    # 🔴 2026-12-29 補：原本只抓「照 `檔名.md`」這種句子，markdown 連結完全沒查。
+    #    故意把 [x](references/limits.md) 改成不存在的檔 → 0 個 ✗，完全沒抓到。
+    #    skill 裡的 markdown 連結斷掉，agent 一樣讀不到那個檔。
+    for m in re.finditer(r"\]\((?!https?:)([^)#]+\.md)\)", body):
+        rel = m.group(1).lstrip("./")
+        if rel.startswith("../"):      # 指向 repo 的連結，由上面那段死連結檢查負責
+            continue
+        p_abs = os.path.join(os.path.dirname(sf), m.group(1))
+        t(f"{os.path.relpath(sf, R)} 的連結 {m.group(1)} 真的在 skill 裡",
+          os.path.exists(p_abs), "skill 裝出去之後這個檔不存在" if not os.path.exists(p_abs) else "")
     for m in re.finditer(r"[照見依按](?:本檔)?[^。\n]{0,12}`([a-z0-9_-]+\.md)`", body):
         tgt = m.group(1)
         hit = glob.glob(os.path.join(base, "**", tgt), recursive=True)
