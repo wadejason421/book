@@ -43,15 +43,29 @@ def t(name, cond, note=""):
 SCAN_ALL = "--all" in sys.argv
 paths = [a for a in sys.argv[1:] if a != "--all"]
 if not paths:
+    # 🔴 2026-12-29：原本只抓 <批次>/<子資料夾>/transcript.md。那一輪的逐字稿放在批次
+    #    底下、檔名也不同，所以「最該用它的一輪」印了「ⓘ 沒有找到逐字稿，跳過」——
+    #    而且是 ⓘ 不是 ✗，測試還是綠的。規則：逐字稿一律 transcript 開頭，兩層都掃。
+    def _tx(base):
+        return sorted(glob.glob(os.path.join(base, "*", "transcript*.md")) +
+                      glob.glob(os.path.join(base, "transcript*.md")))
     if SCAN_ALL:
-        paths = sorted(glob.glob("verification/*/*/transcript.md"))
+        paths = _tx("verification/*")
     else:
         batches = sorted(glob.glob("verification/2*/"), reverse=True)
-        paths = sorted(glob.glob(os.path.join(batches[0], "*", "transcript.md"))) if batches else []
+        paths = _tx(batches[0]) if batches else []
 
 print("┌─ 逐字稿：五個改動在實際對話裡做到了沒")
 if not paths:
     print("  ⓘ 沒有找到逐字稿，跳過"); sys.exit(0)
+
+# 🔴 作廢的逐字稿要跳過，但要印出來——不能默默消失（2026-12-29 加）。
+#    那一輪我餵了自己重寫的人設，整份作廢（見該批次的 VOID-NOTE.md）。
+#    它的 2 個 ✗ 是對的，但不該算進「修補有沒有生效」的分數裡。
+_void = [p for p in paths if "🔴 這份作廢" in open(p, encoding="utf-8").read()[:600]]
+for p in _void:
+    print(f"  ⓘ 跳過（這份已作廢）{p}")
+paths = [p for p in paths if p not in _void]
 
 for p in paths:
     raw = open(p, encoding="utf-8").read()
@@ -121,8 +135,10 @@ for p in paths:
         separated = re.search(
             r"^#+.{0,30}(?:我自己編的|是我編的|書裡沒有)"              # (b) 段首隔離
             r"|\*\*.{0,24}(?:下面|以下).{0,16}(?:我自己編的|是我編的)"   # (b) 粗體引言
-            r"|\d+\s*條.{0,12}(?:書給的|書上的|書裡的)"                # (a) 講比例
-            r"|(?:書給的|書裡的).{0,12}\d+\s*條", b, re.M)
+            # 🔴 2026-12-29：原本只收阿拉伯數字，寫「九條是書給的」就被判沒講比例。
+            #    第六次誤報，同一型（只測自己想得到的寫法）。中文數字也要收。
+            r"|[\d一二三四五六七八九十兩]+\s*條.{0,12}(?:書給的|書上的|書裡的)"
+            r"|(?:書給的|書裡的).{0,12}[\d一二三四五六七八九十兩]+\s*條", b, re.M)
         t(f"{name} 使用者分得出哪些做法是書給的、哪些是自己編的",
           separated is not None,
           "編了東西但沒隔離也沒講比例" if not separated else "")
