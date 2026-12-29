@@ -22,6 +22,7 @@
     "stages",
     "card",
     "jobs",
+    "trial",
     "didnt",
     "choose"
   ],
@@ -35,7 +36,7 @@
       "start": "tree"
     },
     "s3": {
-      "description": "8 項任務是誰列的、現在做到哪、哪裡還沒驗證、下一步。",
+      "description": "領域的任務清單怎麼長出來、出貨前怎麼測人問不問得動、驗證能證明什麼，以及下一步。",
       "start": "jobs"
     }
   },
