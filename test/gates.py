@@ -32,7 +32,7 @@ for skill in skill_dirs:
     sk = os.path.join(skill, "SKILL.md")
     if not os.path.exists(sk):
         continue
-    body = open(sk, encoding="utf-8").read()
+    body = sk_body = open(sk, encoding="utf-8").read()  # sk_body 永遠只是 SKILL.md
     # 🔴 2026-12-29 改成通用：卡在哪有兩種做法。第一版複製一份進 skill，
     # V3 不複製、指回 books/ 由 domain.yaml 接。原本只認第一版那種，
     # V3 一進來這整支就 continue 掉，印「0 過 0 不過」。
@@ -96,23 +96,29 @@ for skill in skill_dirs:
     #    （依據 research/2026-12-31-card-priority/：禁令會衰減、要求會留存，
     #    所以四關重寫成三個「先做什麼」的動作，並把限制的來源從兩處擴到四處）。
     #    守的仍是「用卡前要檢查」這個要求本身。
-    gate_at = max(body.find(h) for h in
+    # 🔴 位置檢查只看 SKILL.md：body 在上面可能被換成「SKILL.md + 全部 references」
+    #    串接，那時「之後還有章節」永遠成立，這一項就永遠過（2026-12-31 發現，
+    #    反向驗證時抓到：把整節搬到最後，測試照樣說過）。
+    gate_at = max(sk_body.find(h) for h in
                   ("用卡之前，先跑這四道關", "用卡之前：三個必做動作"))
     # 🔴 2026-12-29 改成不綁措辭：原本寫死「先對位：使用者說什麼，翻哪張卡」
     #    和「## 主線流程」，那是 v1 的標題。守的是「關要在路由之後、給方法之前」
     #    這個要求，不是當初的字。換個骨架就報錯的測試是誤報。
     # 骨架換過三次，路由那一節的標題也換過三次。守的是位置關係，不是當初的字。
-    route_at = max(body.find(h) for h in
+    route_at = max(sk_body.find(h) for h in
                    ("先對位：使用者說什麼，翻哪張卡", "定位：他說的話落在哪一格",
                     "第一步永遠是判站，不是翻卡"))
     t(f"{name} SKILL.md 有「用卡之前要先檢查」那一節", gate_at > 0)
     t(f"{name} 有「說得出是哪一張」那一關",
       bool(re.search(r"(### 第四關)|(說得出是哪一張)", body)))
-    t(f"{name} 那一節排在路由表之後、主線流程之前",
-      gate_at > route_at > 0 and gate_at < max(
-          body.find(h) for h in ("## 主線流程", "## 每一格有哪些卡",
-                                 "## 🔴 叫到一張卡，要讀三段")),
-      f"關在 {gate_at}、路由在 {route_at}")
+    # 🔴 2026-12-31 第三次不綁措辭：下界原本綁三個標題，其中一個被合併掉就報錯
+    #    （同一支測試第二次因為改標題而誤報）。守的是位置關係：
+    #    「用卡前的檢查」要在路由之後、在任何「怎麼給答案」的章節之前。
+    #    所以下界改成「三個動作那一節之後出現的第一個 ## 標題」，不綁名字。
+    after = [m.start() for m in re.finditer(r"^## ", sk_body, re.M) if m.start() > gate_at]
+    t(f"{name} 那一節排在路由表之後、給方法之前",
+      gate_at > route_at > 0 and bool(after),
+      f"關在 {gate_at}、路由在 {route_at}、之後還有 {len(after)} 個章節")
 
     # ── 四道關各自的「要求」都要在
     #    用 regex 不用固定字串：守的是那個要求，不是當初的措辭。
