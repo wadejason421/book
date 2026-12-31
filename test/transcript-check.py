@@ -95,12 +95,27 @@ for p in paths:
     t(f"{name} 說得出是哪幾張卡", len(cards) >= 3, f"{len(cards)} 張")
 
     # 三、自己推的要標明
+    #
+    #    🔴 2026-12-31 加了英文：V3 這一輪五份逐字稿全是英文（求助者寫英文，
+    #    skill 規定用對方的語言回），中文正則一句都對不上，於是兩項誤報。
+    #    顧問其實做了——「That line is my inference... not something the book
+    #    says directly」——測試看不懂而已。
+    #    **誤報的測試比沒有測試更糟**（CLAUDE.md），所以語言不是跳過的理由。
     t(f"{name} 推測有標明",
-      bool(re.search(r"我自己編|我猜的|我推的|我自己接的|書沒有這樣寫|照做出事算我的|是我判斷的", b)))
+      bool(re.search(r"我自己編|我猜的|我推的|我自己接的|書沒有這樣寫|照做出事算我的|是我判斷的"
+                     r"|my (own )?(inference|reasoning)|not something the book says"
+                     r"|not the book'?s? own words|our (own )?(inference|operationali[sz]ation|addition)"
+                     r"|an addition we made|the extractors'? operationali[sz]ation"
+                     r"|derived,? not the book|flag(ging)? (it|this) as (derived|our)"
+                     r"|is this repo'?s", b, re.I)))
 
     # 四、「這張卡擋你」要跟「這本書沒有」分開
     t(f"{name} 有區分「卡擋你」與「書沒有」",
-      bool(re.search(r"自己寫著|自己寫明|自己標著|接不住你|不在它的範圍|這張卡自己", b)))
+      bool(re.search(r"自己寫著|自己寫明|自己標著|接不住你|不在它的範圍|這張卡自己"
+                     r"|th(is|at|e) card (not fitting|excludes|is excluded)|card excludes"
+                     r"|not the book being empty|rules? itself out"
+                     r"|it lists .{0,30} as out of scope"
+                     r"|explicitly marked as not applying|marked as not applying to you|says the .{0,60}does ?n.t apply|its exclusion list says|exclusion (clause|list) (says|rules)", b, re.I)))
 
     # 六、ⓘ 規約型數字：列出來給裁判查，不自動判通過／不通過
     #

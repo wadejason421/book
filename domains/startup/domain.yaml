@@ -136,7 +136,7 @@ candidates:
   - { title: "The Lean Startup", gap: "與本書高度重疊，優先度低" }
 
 status:
-  skill_version: "未編"        # V3 重做中：卡做好了，skills/startup 還沒編
+  skill_version: "1.0.0"      # 2026-12-29 編出 skills/startup（先判站再翻卡）
   books: 1
   capabilities: 53
   jobs: 12
