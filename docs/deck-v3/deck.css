@@ -14,7 +14,7 @@
 }
 
 section {
-  padding: 128px;
+  padding: 112px 128px;
   background: var(--paper);
   color: var(--ink);
   font-family: 'Noto Sans TC', Arial, sans-serif;
@@ -119,7 +119,7 @@ h2 + .sub { margin-top: 20px; font-size: 26px; color: var(--ink-soft); }
   position: absolute; left: 128px; bottom: 64px;
   font-size: 22px; color: var(--ink-soft);
 }
-.pad-foot { padding: 128px 128px 160px; }
+.pad-foot { padding: 112px 128px 144px; }
 
 /* 狀態標記 */
 .ok { color: var(--teal); font-weight: 700; }

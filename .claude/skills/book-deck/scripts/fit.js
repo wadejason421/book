@@ -6,7 +6,8 @@
 //   node fit.js <deck 目錄> <頁 id...>
 //   node fit.js ../../books/ai-solo-company/deck $(所有頁 id)
 //
-// 判讀：超過 1080 就是會被切；1050–1080 之間是臨界，字級一變就爆，要留 40px 餘裕。
+// 判讀：超過 1080 就是會被切；1041–1080 之間是臨界（餘 < 40px），字級一變就爆。
+// 🔴 2026-12-31 修：註解原本寫「1050–1080」，程式判的是 h>1040，兩邊對不上。以程式為準。
 const {chromium}=require('playwright'), fs=require('fs'), path=require('path');
 (async()=>{
   const deck=process.argv[2], ids=process.argv.slice(3);
