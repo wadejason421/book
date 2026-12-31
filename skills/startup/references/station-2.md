@@ -8,7 +8,7 @@
 | 束 | 卡 |
 |---|---|
 | **交付** | `rejectable-version`｜`harbor-checklist`｜`recoverable-delivery`｜`completion-is-risk`｜`not-friends-five`｜`delivery-today` |
-| **溝通** | `intent-translation`｜`boundary-setting`｜`dod-definition`｜`five-fields`｜`mate-quality-three`｜`adjective-to-condition` |
+| **溝通** | `intent-translation`｜`boundary-setting`｜`dod-definition`｜`five-fields`｜`mate-quality-three`〔收到 AI 產出後的三個自問，**與人類夥伴無關**〕｜`adjective-to-condition` |
 | **試航** | `lifeboat-loop`｜`fleet-roster`｜`voyage-scale`｜`retreat-condition-first`｜`vibe-prototype`｜`seven-day-rhythm` |
 
 ---
@@ -121,6 +121,21 @@
 **這一束的判準預設「你已經決定要試這個題目」。**
 如果他還在 ① 那一站（題目還沒確定），先回去，不要在這裡算成本。
 
+### 🔴 這一束測的是「做得出來嗎」，不是「有人要嗎」
+
+這一束的卡會給一些看起來像驗證的門檻，**但它們測的東西比看起來窄**。
+最常被誤讀的是 `vibe-prototype` 的「**10 個裡有 8 個立刻看懂**」：
+
+> 🔴 那張卡的 B 段自己寫著：這一關只測「看不看得懂」——
+> **看懂 ≠ 想要 ≠ 願意付。那是後面兩關的事。**
+
+**用到這個門檻一定要把這句帶上。** 否則對方會拿「8 個人看懂我的線框圖」
+當成需求被驗證了，然後把真正的資源投進一個還沒有人付過錢的東西。
+
+同一束的其他門檻也一樣：撤退條件測的是「你敢不敢停」，
+尺度測的是「規模對不對」，**都不是「有沒有人要」**。
+有沒有人要是 ③ 那一站的事。
+
 ### 第一題：撤退條件
 
 **用卡**：`retreat-condition-first`
@@ -158,6 +173,11 @@
 
 > 書的判準是**「賠得起」**，而「賠得起」的定義是
 > **「停止時不需要說服自己、放棄時不會感到羞愧」**（`restrained-experiment` 的 B 段）。
+>
+> 🔴 **這裡只借那張卡的定義，不是叫你用那張卡。**
+> `restrained-experiment` 的 A2 寫明它是**出口卡**：對方還沒有在跑的東西就不要用，
+> 要用 `first-domino`。而這一站的人正常就是還沒在跑——
+> 所以**借定義可以，用它做判定不行**。
 >
 > 🔴 「不會感到羞愧」很主觀。操作化的問法是：
 > **「這件事如果三個月後完全沒結果，我會不會不敢跟人講？」**
