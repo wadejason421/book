@@ -28,28 +28,41 @@ for line in open("test/inherit.yaml", encoding="utf-8"):
     if line.startswith("- rule:"):
         if cur: rules.append(cur)
         cur = {"rule": line.split(":", 1)[1].strip()}
-    elif cur and re.match(r"^\s+(check|why):", line):
+    elif cur and re.match(r"^\s+(check|why|from):", line):
         k, v = line.strip().split(":", 1)
         cur[k] = v.strip()
 if cur: rules.append(cur)
 
-# dialog.md 的章節，有沒有在清單裡（反向檢查：加了規則卻忘了加進清單）
+# 反向對帳：dialog.md 標 🔒 的規則，inherit.yaml 有沒有守
+#
+# 🔴 2026-12-31 改法：原本靠小節裡有沒有寫「這一條是⋯測試打出來的」來認規則，
+#    那是靠措辭認，一改寫法就認不出來。改成 dialog.md 自己標 🔒，
+#    inherit.yaml 每條用 from 指回那個標題，兩邊對帳。
+#
+#    為什麼要對帳：dialog.md 寫了「一次問一題」，skill 沒編進去，
+#    inherit.yaml 也沒守——於是五個真實案例全部違反（回答 1,100–1,400 字），
+#    三場測試一次都沒抓到。**規則寫在 make-skill 不會生效，要編進去才會。**
 DIALOG = ".claude/skills/make-skill/references/dialog.md"
 if os.path.exists(DIALOG):
-    heads = re.findall(r"^## (.+)$", open(DIALOG, encoding="utf-8").read(), re.M)
-    listed = {r["rule"] for r in rules}
-    # 只查那些明說是測試打出來的規則（其他是格式說明，不是行為規則）
     body = open(DIALOG, encoding="utf-8").read()
-    from_test = []
-    for h in heads:
-        i = body.index(f"## {h}")
-        # 範圍到下一個 ## 為止——短章節用固定字元數會跨節誤抓
-        nxt = body.find("\n## ", i + 3)
-        seg = body[i:nxt if nxt > 0 else len(body)][:400]
-        if re.search(r"這一條是.{0,20}(測試|盲測).{0,10}打出來的", seg) and h not in listed:
-            from_test.append(h)
-    t("dialog.md 裡「測試打出來的」規則都在 inherit.yaml 清單裡",
-      not from_test, f"漏了：{' / '.join(from_test)}")
+    locked = set(re.findall(r"^## 🔒 (.+)$", body, re.M))
+    froms = {r.get("from") for r in rules if r.get("from")}
+
+    if not locked:
+        t("dialog.md 有標 🔒 的規則", False,
+          "一條都沒有——記號可能被改掉了，這一關等於沒測")
+    else:
+        missing = sorted(locked - froms)
+        t("dialog.md 標 🔒 的規則，inherit.yaml 都有守", not missing,
+          f"漏了：{' / '.join(missing)}" if missing else f"{len(locked)} 條都有")
+
+        stale = sorted(froms - locked)
+        t("inherit.yaml 的 from 都指得到 dialog.md 的 🔒 標題", not stale,
+          f"指不到：{' / '.join(stale)}（改名或刪掉了？）" if stale else "")
+
+    no_from = sorted(r["rule"] for r in rules if not r.get("from"))
+    t("inherit.yaml 每一條都有 from", not no_from,
+      f"少了 from：{' / '.join(no_from)}" if no_from else "")
 
 # 正向檢查：清單的每一條，每個 skill 裡找不找得到
 scanned = 0
@@ -62,8 +75,19 @@ for skill in sorted(glob.glob("skills/*/")):
     if not files: continue
     scanned += 1
     blob = "\n".join(open(f, encoding="utf-8").read() for f in files)
-    missing = [r for r in rules
-               if not any(c.strip() in blob for c in r["check"].split("|"))]
+    # check 當 regex 跑（像 gates.py 那樣找意圖，不找死字串）。
+    # 🔴 純字串在 regex 下也成立，所以舊的條目不受影響；
+    #    但 regex 寫壞了會「永遠不匹配」而看起來像規則漏了，
+    #    所以編不起來要當成測試自己的錯報出來，不能靜悄悄算不匹配。
+    missing = []
+    for r in rules:
+        try:
+            hit = re.search(r["check"], blob) is not None
+        except re.error as e:
+            t(f"inherit.yaml 的 check 編得起來：{r['rule']}", False, f"regex 壞了：{e}")
+            continue
+        if not hit:
+            missing.append(r)
     t(f"{name} 繼承了全部 {len(rules)} 條規則",
       not missing,
       "漏掉：\n      " + "\n      ".join(
