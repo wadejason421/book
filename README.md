@@ -75,7 +75,7 @@ book/
 
 | 領域 | 書 | 能力卡 | 任務 | 覆蓋 | skill 版本 |
 |---|---|---|---|---|---|
-| [創業 `startup`](domains/startup/) | 1 | 53 | 12 | 11/12 有 3 張以上卡；`start-today` 2 張 | 1.0.0 |
+| [創業 `startup`](domains/startup/) | 1 | 53 | 12 | 11/12 有 3 張以上卡；`start-today` 2 張 | 1.1.0 |
 
 > 任務不是先列好再找書填，是從書裡長出來的——`domain.yaml` 的每個 job 都指得回某一章。
 > 還缺什麼、下一本該讀什麼，看 [`domains/startup/coverage.md`](domains/startup/coverage.md)。
