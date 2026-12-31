@@ -151,6 +151,66 @@ for f in docs:
             dead_links.append(f"{os.path.relpath(f, R)} → {m}")
 t("說明文件沒有死連結", not dead_links, "; ".join(dead_links[:3]))
 
+# ── 通用投影片不准塞單書的數字（CLAUDE.md：該通用的要通用）
+#
+# 🔴 docs/ 底下的投影片講的是「這個 repo 怎麼運作」，換一本書也要能用。
+#    寫死某本書的卡數、書名、作者，換一本書就得整份重做。
+#    （實際發生過：stages.html 的階段數字是照第一本書填的。）
+#    例子可以留，但要標明是例子——跟 CLAUDE.md 對 skill 的要求同一條。
+BOOK_SPECIFIC = re.compile(
+    r"洪德明|一人公司經營學"
+    r"|\b(?:53|26)\s*張(?!.{0,8}例)"
+    r"|(?<![0-9])12\s*個?章節(?!.{0,8}例)")
+# 🔴 範圍只有 docs/deck/：講「這個 repo 怎麼運作」的架構投影片，
+#    換一本書也要能用，所以不准寫死某本書的卡數、書名、章數。
+#
+#    刻意不含的兩類（都誤報過，各一次）：
+#    ・docs/reviews/      歷史審查紀錄，內文本來就在講第一本書
+#    ・docs/deck-v3/      它的主題就是「V1 的 26 張 vs V3 的 53 張」，
+#                         數字是內容本身，不是寫死的參數
+generic_decks = [f for f in glob.glob(os.path.join(R, "docs", "deck", "**", "*.html"), recursive=True)
+                 if "/archive/" not in f]
+if not generic_decks:
+    t("docs/deck/ 掃得到投影片", False, "一頁都沒有——路徑可能變了，這一關等於沒測")
+else:
+    hits = []
+    for f in generic_decks:
+        body = read(f)
+        for m in BOOK_SPECIFIC.finditer(body):
+            # 「例」「例如」「舉例」附近的放行（例子可以留，但要標明）
+            around = body[max(0, m.start()-60):m.end()+60]
+            if re.search(r"例如|舉例|以.{0,12}為例|〔例〕|（例）", around):
+                continue
+            hits.append(f"{os.path.relpath(f, R)}：「{m.group(0)}」")
+    t(f"通用投影片沒有寫死單書的數字或書名（掃了 {len(generic_decks)} 頁）",
+      not hits, "; ".join(hits[:4]))
+
+# ── 宣稱做了，產物要在
+#
+# 🔴 CHANGELOG 和 README 會寫「加了 `test/xxx.py`」「新增 `references/yyy.md`」。
+#    寫了而檔案不在，讀的人會以為有，而且下一次重編會照著那份清單走。
+#    只查「加/新增/改成/補了」這類句型後面的路徑，避免把舉例的路徑也當真。
+CLAIMED = re.compile(r"(?:新增|加了|補了|改成|寫進|做成|編進)[^。\n]{0,20}`([a-z0-9_./-]+\.(?:py|js|md|yaml|json|html|css|sh))`")
+claim_files = [os.path.join(R, "README.md"), os.path.join(R, "CLAUDE.md")] + \
+              glob.glob(os.path.join(R, "**", "CHANGELOG.md"), recursive=True) + \
+              glob.glob(os.path.join(R, "*", "README.md")) + \
+              glob.glob(os.path.join(R, "test", "README.md"))
+missing = []
+checked = 0
+for f in sorted(set(claim_files)):
+    if not os.path.exists(f) or "/_archive/" in f:
+        continue
+    for m in CLAIMED.finditer(read(f)):
+        rel = m.group(1)
+        checked += 1
+        # 相對於 repo 根，或相對於這個檔自己的位置，有一個在就算數
+        if not (os.path.exists(os.path.join(R, rel))
+                or os.path.exists(os.path.join(os.path.dirname(f), rel))
+                or glob.glob(os.path.join(R, "**", os.path.basename(rel)), recursive=True)):
+            missing.append(f"{os.path.relpath(f, R)} 說有 {rel}")
+t(f"說「做了某個檔」的地方，檔案真的在（查了 {checked} 處）",
+  not missing, "; ".join(missing[:4]))
+
 for s in ok:  print(f"  ✓ {s}")
 for s in bad: print(f"  ✗ {s}")
 
