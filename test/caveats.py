@@ -85,5 +85,44 @@ else:
                 t(f"{slug} 用在 {rel}/，那裡有帶「不保證有效」", hit,
                   "" if hit else "卡自己寫了，skill 沒傳——顧問只會讀到判準")
 
+
+# ── 第二類警語：規約型數字（「這個數字素材沒給依據」）
+#
+# 🔴 V3 第一輪五個案例裡，人數門檻的強制揭露 4/5 沒做或不完整。
+#    裁判說得最準：對方剛被用六種方式告知這些建議未經驗證，
+#    會合理地推斷唯一被斬釘截鐵講出來的那個東西——那個數字——就是紮實的那部分，
+#    而那是整份回答裡最不紮實的東西。
+print("\n┌─ 卡的「這個數字沒給依據」有沒有編進 skill")
+
+NUM_IN_CARD = re.compile(r"(數字|門檻).{0,12}(素材)?沒給依據|沒說為什麼是|作者(自己設|的經驗門檻)")
+NUM_IN_SKILL = re.compile(
+    r"(素材|書)?沒給依據|沒說為什麼是|作者自己設的|當量級看"
+    r"|(這個|這些|兩個)?數字.{0,12}(沒有|沒給).{0,6}(依據|根據)"
+    r"|規約型數字")
+
+numcards = {}
+for f in glob.glob(os.path.join(R, "books", "*", ".cangjie/capabilities/cards/*.md")):
+    slug = os.path.basename(f)[:-3]
+    body = open(f, encoding="utf-8").read()
+    b = body.split("## B")[-1] if "## B" in body else body
+    if NUM_IN_CARD.search(b):
+        numcards[slug] = f
+
+if not numcards:
+    t("有卡帶「數字沒給依據」這類警語", False,
+      "一張都沒掃到——卡的 B 段格式可能變了，這一關等於沒測")
+else:
+    print(f"  ⓘ {len(numcards)} 張卡帶規約型數字：{', '.join(sorted(numcards))}")
+    for slug in sorted(numcards):
+        where = [f for f in skill_files if f"`{slug}`" in open(f, encoding="utf-8").read()]
+        if not where:
+            continue
+        for d in sorted({os.path.dirname(f) for f in where}):
+            hit = any(NUM_IN_SKILL.search(open(f, encoding="utf-8").read())
+                      for f in glob.glob(os.path.join(d, "*.md")))
+            rel = os.path.relpath(d, R)
+            t(f"{slug} 用在 {rel}/，那裡有講「這個數字沒給依據」", hit,
+              "" if hit else "卡自己寫了，skill 沒傳——對方會把那個數字當成最紮實的部分")
+
 print(f"\n★ 警語繼承：{ok} 過、{bad} 不過")
 sys.exit(1 if bad else 0)

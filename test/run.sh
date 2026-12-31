@@ -14,6 +14,8 @@ echo "┌─ 三、規則繼承：make-skill 的規則有沒有編進 skill"
 python3 test/inherit.py || fail=1
 echo
 python3 test/caveats.py || fail=1
+echo
+python3 test/citations.py || fail=1
 
 echo "┌─ 四、四道關：用卡之前擋不擋得住"
 python3 test/gates.py || fail=1
