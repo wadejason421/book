@@ -22,6 +22,15 @@
 
 `adjective-to-condition`　`ai-watertest-three-asks`　`boundary-setting`　`brain-dump`　`captain-seat-three-tests`　`captain-three-questions`　`completion-is-risk`　`delivery-today`　`dod-definition`　`feedback-classifier`　`fifty-people-threshold`　`first-domino`　`five-fields`　`five-go-signals`　`five-min-stations`　`five-stop-signals`　`fleet-roster`　`four-pillars`　`harbor-checklist`　`intent-translation`　`lifeboat-loop`　`mate-quality-three`　`not-friends-five`　`one-piece-three-checks`　`ops-skeleton-test`　`pain-cost-test`　`polite-noise`　`position-ladder`　`recoverable-delivery`　`red-green-zone`　`rejectable-version`　`reserved-five-decisions`　`restrained-experiment`　`retreat-condition-first`　`reversibility-checklist`　`second-curve-paths`　`security-checklist`　`seven-day-rhythm`　`six-layer-matrix`　`telescope-three-checks`　`three-capsize-points`　`three-disorder-traps`　`three-outcomes-next`　`three-round-dialogue`　`three-stations`　`three-stops`　`two-iron-rules`　`unoutsourceable-20`　`version-meeting-3min`　`vibe-prototype`　`voyage-scale`　`vpc-adversarial`　`wrong-lane-match`
 
+## 🔴 這幾張是「逐條排除」，不是整張卡不適用
+
+它們的排除條款各自指名了卡裡的某一條（某個訊號、某一題）。
+**對上了只表示那一條不能用，其餘幾條照樣要跑**——
+不要因為對上一條就把整張卡丟掉。
+
+- `five-stop-signals`
+- `one-piece-three-checks`
+
 ---
 
 ## `adjective-to-condition`
@@ -187,6 +196,8 @@
 
 ## `five-stop-signals`
 
+> 🔴 **逐條排除**：下面的排除條款指的是卡裡的某幾條，**不是整張卡不適用**。
+
 **B 段**
 
 > 4. 🔴 **第 5 個訊號會誤判**：「愈做愈不想做」也可能只是累、或剛好遇到低潮。
@@ -272,6 +283,8 @@
 ---
 
 ## `one-piece-three-checks`
+
+> 🔴 **逐條排除**：下面的排除條款指的是卡裡的某幾條，**不是整張卡不適用**。
 
 **B 段**
 

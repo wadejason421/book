@@ -25,6 +25,23 @@ import sys, os, re, glob
 # 不含「素材限制」「數字沒依據」「這是我們的操作化」——那些是出處註記。
 BLOCKING = re.compile(r"(不適用|誤殺|判不準|接不住|只測|不要拿來|會誤判|不能用在)")
 
+# 🔴 範圍偵測（2027-01-01 加）：一條限制是擋整張卡，還是只擋它的某一條？
+# 加這個的理由：實測抓到顧問把「訊號 3 會誤殺、訊號 4 不適用」讀成
+# 「整張卡不適用」，於是把整張丟掉——而那張卡裡唯一幫得上他的那一條，
+# 正好不在排除清單裡。查到的文獻（ContextCov）說這是抽取限制的典型失敗：
+# 「抽出一條限制卻不帶它的上下文，會把規則套到錯的對象上」，
+# 修法是把每條改寫成自帶範圍的句子。所以這裡偵測「有沒有指名某一條」。
+# 寫成通則而不是寫死「訊號」：任何書的卡都可能用題、關、站、層來編號。
+# 🔴 第一版誤報一次（2027-01-01）：`second-curve-paths` 的「第一條線還沒穩定」
+# 被當成指名了卡的第一條，但那是業務線，是內容裡的名詞。
+# 分法：真的在指卡裡某一條的寫法，後面會接「這一條失效」的話
+#（「會誤殺」「不適用」「無對象」「判不準」「跑不出來」），
+# 而內容裡的名詞後面接的是狀態描述（「還沒穩定的階段」）。
+SCOPED = re.compile(
+    r"((訊號|題|關|站|層|項|步|格|問|檢核)\s*[一二三四五1-9]"
+    r"|第\s*[一二三四五1-9]\s*(個|題|關|站|層|項|步|檢核))"
+    r"[^，。\n]{0,10}(會誤殺|不適用|無對象|判不準|跑不出來|用不了|失效|沒有對象)")
+
 # 表格裡的動作約束。比 IMPERATIVE 窄：只收「怎麼做」的限制，
 # 不收判準題目答案欄裡的「不能」（那是條件，不是限制）。
 IN_TABLE = re.compile(r"(一次只|不能再改|不可跳|只能給|最多只|不准)")
@@ -83,8 +100,13 @@ def main(cards_dir, out_path):
         b = "\n".join(b_lines).strip()
         if not (b or e_lines or a2_cond):
             continue
+        # 🔴 範圍：這張卡的排除是擋整張，還是只擋它的某幾條？
+        # 判法：看「不適用」底下那些子項，是不是每一條都指名了某一條
+        #（「訊號 3 會誤殺」「訊號 4 不適用」）。全都指名 → 逐條排除。
+        subs = [l for l in b_lines if re.match(r"^\s+[-*] ", l)]
+        per_item = bool(subs) and all(SCOPED.search(l) for l in subs)
         n_b += bool(b); n_e += bool(e_lines); n_a2 += bool(a2_cond)
-        rows.append((slug, b, e_lines, a2_cond))
+        rows.append((slug, b, e_lines, a2_cond, per_item))
 
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("# 限制總表（程式產生，不要手改）\n\n")
@@ -100,13 +122,26 @@ def main(cards_dir, out_path):
         hot = [r for r in rows if r[2]]
         if hot:
             f.write("## 🔴 這幾張的限制藏在 E 段，查 B 段查不到\n\n")
-            for slug, _, e_lines, _ in hot:
+            for slug, _, e_lines, _, _ in hot:
                 f.write(f"- **`{slug}`**：{e_lines[0][:60]}\n")
             f.write("\n")
         f.write("## 全部\n\n")
-        f.write("　".join(f"`{r[0]}`" for r in rows) + "\n\n---\n\n")
-        for slug, b, e_lines, a2_cond in rows:
+        f.write("　".join(f"`{r[0]}`" for r in rows) + "\n\n")
+        scoped = [r[0] for r in rows if r[4]]
+        if scoped:
+            f.write("## 🔴 這幾張是「逐條排除」，不是整張卡不適用\n\n")
+            f.write("它們的排除條款各自指名了卡裡的某一條（某個訊號、某一題）。\n")
+            f.write("**對上了只表示那一條不能用，其餘幾條照樣要跑**——\n")
+            f.write("不要因為對上一條就把整張卡丟掉。\n\n")
+            for slug in scoped:
+                f.write(f"- `{slug}`\n")
+            f.write("\n")
+        f.write("---\n\n")
+        for slug, b, e_lines, a2_cond, per_item in rows:
             f.write(f"## `{slug}`\n\n")
+            if per_item:
+                f.write("> 🔴 **逐條排除**：下面的排除條款指的是卡裡的某幾條，"
+                        "**不是整張卡不適用**。\n\n")
             if e_lines:
                 f.write("🔴 **E 段的限制**（查 B 段查不到，最容易漏）\n\n")
                 for l in e_lines:

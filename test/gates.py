@@ -160,8 +160,13 @@ for skill in skill_dirs:
 
     # ── 2026-12-27 四個案例打出來的，這一圈補的三條
     #    （依據與逐字稿：verification/2026-12-27-P345/、verification/fixes/LOG.md）
-    t(f"{name} 關一明文禁止在 SKILL.md 裡列各張卡的條件（摘要會被拿來代替原文）",
-      re.search(r"不要在這裡列各張卡的條件", body) is not None)
+    # 🔴 2027-01-01 第四次不綁措辭：這一項原本綁死「不要在這裡列各張卡的條件」
+    #    這句話，改寫成「各張卡的條件不要列在這裡，改成去 LIMITS.md 查」就誤報。
+    #    守的是「卡的條件不在 SKILL.md、有一個明確去處」這個要求本身。
+    t(f"{name} 卡的條件不列在 SKILL.md，而且指明了去哪裡查",
+      re.search(r"各張卡的條件(不要列在這裡|）?，?\s*改成)|不要在這裡列各張卡的條件", body)
+      is not None and "LIMITS.md" in body,
+      "摘要放進 SKILL.md 會被拿去代替原文，所以條件要留在卡／總表裡")
     t(f"{name} 「我沒有」那一檔有上限（只說沒有會讓人退一格）",
       re.search(r"「我沒有」這句話有上限", body) is not None)
     t(f"{name} 有區分「這張卡擋你」與「這本書沒有」（兩個案例都踩過）",
