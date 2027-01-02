@@ -45,21 +45,42 @@
 
 ---
 
-## 🔴 請不要讀這些（會直接看到答案，就不是獨立判斷了）
+## 要讀哪些、不要讀哪些
 
-| 不要讀 | 為什麼 |
+### ✅ 要讀（判斷邏輯的全部都在這裡）
+
+| 路徑 | 是什麼 |
 |---|---|
-| **`verification/`** | 🔴 **測試的答案紙**。幾十輪「顧問回答 → 裁判判決」的完整記錄都在裡面 |
-| **`research/`** | 我查過的資料與我自己下的結論 |
+| `README.md` | 從這裡看得到整個結構 |
+| 🔴 **`skills/startup/`** | **顧問本體**。主檔 `SKILL.md`（500 行）＋ `references/`（7 份） |
+| `skills/README.md` | 索引 |
+| 🔴 **`domains/startup/`** | **卡怎麼接起來**：`domain.yaml`（任務對到哪幾張卡）＋ `coverage.md`（缺口在哪） |
+| 🔴 **`books/ai-solo-company/.cangjie/capabilities/cards/`** | **53 張卡的原文**，一張一個檔 |
+| 🔴 **`.claude/skills/`** | **規則的母本與做法**：`make-skill/`（規則從哪來）、`add-book/`（加一本書的流程）、`cangjie-skill/`（怎麼抽卡）、`book-deck/` |
+| 🔴 **`test/` 的 `.py`、`run.sh`、`inherit.yaml`** | **規則怎麼被強制**。找盲點這一塊很關鍵——哪些規則有程式守、哪些只寫在文件裡 |
+| `test/README.md` | 測試在測什麼 |
+| 🔴 **`docs/decisions/`** | **為什麼這樣設計**（一個決定一個檔，寫完不改） |
+| `docs/method-v3/` | 目前這版做法的說明（標著「實驗中」） |
+| `books/ai-solo-company/` 的 `notes/`、`map.md`、`SOURCES.md` | 讀書筆記與骨架，想知道卡是怎麼長出來的才看 |
+| `CLAUDE.md` | 這個 repo 的八條規則 |
+
+### ❌ 不要讀
+
+| 路徑 | 為什麼 |
+|---|---|
+| 🔴 **`verification/`** | **測試的答案紙**。幾十輪「顧問回答 → 裁判判決」的完整記錄。看了就不是獨立判斷了 |
+| 🔴 **`research/`** | 我查過的資料與我自己下的結論 |
+| 🔴 **`test/REPORT.md`** | 測試報告，**裡面有結果** |
+| 🔴 **`test/questions/`** | 題庫，可能帶著預期答案 |
 | **`docs/reviews/` 底下其他日期的資料夾** | 我跟別的 AI 的討論記錄，也是答案 |
-| **`docs/deck*`** | 投影片 |
-| `skills/_archive/`、`books/*/archive/` | 舊版本與過程記錄 |
+| `docs/deck/`、`docs/deck-v3/` | 投影片，是給人看的解說圖，邏輯本體不在裡面 |
+| `docs/archive/`、`skills/_archive/`、`books/*/archive/` | 舊版本與過程記錄 |
+| `books/*/source/` | 書的原文（使用者的原料，唯讀） |
+| `books/*/.cangjie/` 底下 `capabilities/cards/` 以外的 | 抽卡的中間產物 |
 | 任何 `_` 開頭的資料夾 | 按這個 repo 的規定不納入 |
 
-其餘都可以讀。從 `README.md` 開始就看得到整個結構。
-
-判斷邏輯的主體在 `skills/startup/`，
-卡的原文在 `books/ai-solo-company/.cangjie/capabilities/cards/`（53 個檔，一張卡一個）。
+🔴 **如果你覺得某個「不要讀」的東西非看不可才判斷得出來，
+直接說「這個我判斷不了，因為要看 X」**，不要猜，也不要偷看。
 
 ---
 
