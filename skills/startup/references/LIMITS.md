@@ -22,14 +22,25 @@
 
 `adjective-to-condition`　`ai-watertest-three-asks`　`boundary-setting`　`brain-dump`　`captain-seat-three-tests`　`captain-three-questions`　`completion-is-risk`　`delivery-today`　`dod-definition`　`feedback-classifier`　`fifty-people-threshold`　`first-domino`　`five-fields`　`five-go-signals`　`five-min-stations`　`five-stop-signals`　`fleet-roster`　`four-pillars`　`harbor-checklist`　`intent-translation`　`lifeboat-loop`　`mate-quality-three`　`not-friends-five`　`one-piece-three-checks`　`ops-skeleton-test`　`pain-cost-test`　`polite-noise`　`position-ladder`　`recoverable-delivery`　`red-green-zone`　`rejectable-version`　`reserved-five-decisions`　`restrained-experiment`　`retreat-condition-first`　`reversibility-checklist`　`second-curve-paths`　`security-checklist`　`seven-day-rhythm`　`six-layer-matrix`　`telescope-three-checks`　`three-capsize-points`　`three-disorder-traps`　`three-outcomes-next`　`three-round-dialogue`　`three-stations`　`three-stops`　`two-iron-rules`　`unoutsourceable-20`　`version-meeting-3min`　`vibe-prototype`　`voyage-scale`　`vpc-adversarial`　`wrong-lane-match`
 
-## 🔴 這幾張是「逐條排除」，不是整張卡不適用
+## 🔴 這幾張是「逐條排除」：擋掉幾條之後，剩下的你要跑完
 
 它們的排除條款各自指名了卡裡的某一條（某個訊號、某一題）。
-**對上了只表示那一條不能用，其餘幾條照樣要跑**——
-不要因為對上一條就把整張卡丟掉。
+對上了只表示**那一條**不能用。
 
-- `five-stop-signals`
-- `one-piece-three-checks`
+🔴 **排除完之後要做的事**：把**剩下哪幾條**明寫出來，**逐條給結果**。
+寫「其餘幾條照樣成立」然後換下一段，等於一條都沒跑——
+實測就是這樣漏掉一張卡唯一能給那個人的處置。
+
+- **`five-stop-signals`**（共 5 條）：可能被擋 訊號 3、4　→　🔴 **剩下要跑完：訊號 1、2、5**（訊號 5 要附 B 段的誤判警語）
+- **`one-piece-three-checks`**（共 3 條）：可能被擋 檢核 3　→　🔴 **剩下要跑完：檢核 1、2**
+
+## 🔴 一張卡不適用 ≠ 這整套方法沒有
+
+一張卡擋住，能說的是「**這張卡**接不住你這件事」。
+要說「這整套方法沒有」，得先去 `domains/<領域>/coverage.md` 查，
+那裡登記的缺口才算。查不到就不要往上放大——
+實測：三張卡各自擋住，回答寫成「你真正需要的那件事它什麼都沒有」，
+而那個缺口在 `coverage.md` 裡根本沒登記。
 
 ---
 
@@ -196,7 +207,14 @@
 
 ## `five-stop-signals`
 
-> 🔴 **逐條排除**：下面的排除條款指的是卡裡的某幾條，**不是整張卡不適用**。
+> 🔴 **逐條排除**（這張卡共 5 條）：下面的排除條款指的是某幾條，**不是整張卡不適用**。
+>
+> | 可能被擋 | 訊號 3、4 |
+> |---|---|
+> | 🔴 **剩下這幾條你要跑完** | **訊號 1、2、5** |
+> | 要附警語才能給 | 訊號 5（B 段說它會誤判，**但還是要跑**） |
+>
+> 🔴 **逐條給結果**：跑完每一條都要說「這一條對上沒有」，不要只寫「其餘照樣成立」。
 
 **B 段**
 
@@ -284,7 +302,13 @@
 
 ## `one-piece-three-checks`
 
-> 🔴 **逐條排除**：下面的排除條款指的是卡裡的某幾條，**不是整張卡不適用**。
+> 🔴 **逐條排除**（這張卡共 3 條）：下面的排除條款指的是某幾條，**不是整張卡不適用**。
+>
+> | 可能被擋 | 檢核 3 |
+> |---|---|
+> | 🔴 **剩下這幾條你要跑完** | **檢核 1、2** |
+>
+> 🔴 **逐條給結果**：跑完每一條都要說「這一條對上沒有」，不要只寫「其餘照樣成立」。
 
 **B 段**
 

@@ -42,6 +42,43 @@ SCOPED = re.compile(
     r"|第\s*[一二三四五1-9]\s*(個|題|關|站|層|項|步|檢核))"
     r"[^，。\n]{0,10}(會誤殺|不適用|無對象|判不準|跑不出來|用不了|失效|沒有對象)")
 
+# 🔴 2027-01-02 加：擋掉幾條之後，剩下哪幾條要跑？
+# 加這個的理由，是前一版只修了一半：表上標了「逐條排除」之後，顧問確實
+# 不再把整張卡丟掉（實測那張卡過關了），但宣告「其餘幾條照樣成立」之後
+# **一條都沒真的跑**——裁判說「把排除得嚴謹做成了什麼都不判」，而求助者
+# 因此拿不到那張卡唯一能給他的處置。所以光標「不是整張」不夠，
+# 要把剩下哪幾條算出來寫在表上，讓它沒有含混過去的餘地。
+UNIT = r"(?:訊號|題|關|站|層|項|步|格|問|檢核)"
+_CJK = {"一": "1", "二": "2", "三": "3", "四": "4", "五": "5", "六": "6", "七": "7"}
+_num = lambda s: _CJK.get(s, s)
+_FAIL = r"(?:會誤殺|不適用|無對象|判不準|跑不出來|用不了|失效|沒有對象)"
+# 指名某一條失效（＝那一條不能用）。兩種寫法：「訊號 3 會誤殺」「第 3 個檢核無對象」
+BLOCKED_ITEM = re.compile(rf"{UNIT}\s*([0-9一二三四五])[^，。\n]{{0,10}}{_FAIL}"
+                          rf"|第\s*([0-9一二三四五])\s*(?:個)?{UNIT}[^，。\n]{{0,10}}{_FAIL}")
+# 🔴 跟上面不同：「會誤判」是警告不是排除——那一條還是要跑，只是要附警語。
+# （`five-stop-signals` 的「第 5 個訊號會誤判」寫在 B 段頂層，不在「不適用」底下。）
+WARNED_ITEM = re.compile(rf"{UNIT}\s*([0-9一二三四五])[^，。\n]{{0,6}}會誤判"
+                         rf"|第\s*([0-9一二三四五])\s*(?:個)?{UNIT}[^，。\n]{{0,6}}會誤判")
+
+def _nums(rx, text):
+    return {_num(g) for m in rx.finditer(text) for g in m.groups()
+            if g and g in "0123456789一二三四五"}
+
+def card_items(body):
+    """這張卡一共有幾條？看 E 段（或 I 段）第一欄是編號的那張表。
+    回 (單位詞, [編號])。找不到就回 (None, [])——那種卡沒有「條」可以算。"""
+    for letter in ("E", "I"):
+        for tbl in re.findall(r"(?:^\|.*$\n)+", section(body, letter), re.M):
+            rows = [r for r in tbl.splitlines() if r.startswith("|")]
+            if not rows or not re.match(rf"\|\s*{UNIT}\s*\|", rows[0]):
+                continue
+            unit = re.match(r"\|\s*(\S+)", rows[0])[1]
+            nums = [c[1] for r in rows[2:]
+                    if (c := re.match(r"\|\s*([0-9一二三四五六七]+)\b", r))]
+            if len(nums) >= 3:
+                return unit, [_num(n) for n in nums]
+    return None, []
+
 # 表格裡的動作約束。比 IMPERATIVE 窄：只收「怎麼做」的限制，
 # 不收判準題目答案欄裡的「不能」（那是條件，不是限制）。
 IN_TABLE = re.compile(r"(一次只|不能再改|不可跳|只能給|最多只|不准)")
@@ -105,8 +142,16 @@ def main(cards_dir, out_path):
         #（「訊號 3 會誤殺」「訊號 4 不適用」）。全都指名 → 逐條排除。
         subs = [l for l in b_lines if re.match(r"^\s+[-*] ", l)]
         per_item = bool(subs) and all(SCOPED.search(l) for l in subs)
+        # 🔴 逐條排除的卡，算出「擋了哪幾條、剩下哪幾條要跑」。
+        # 算不出來（卡裡沒有編號的條）就留空，表上不寫——寧可不寫也不要寫錯。
+        unit, items = card_items(body)
+        bsec = section(body, "B")
+        blocked = sorted(_nums(BLOCKED_ITEM, bsec) & set(items), key=int)
+        warned = sorted(_nums(WARNED_ITEM, bsec) & set(items), key=int)
+        remain = [i for i in items if i not in blocked] if blocked else []
+        scope = (unit, items, blocked, warned, remain) if remain else None
         n_b += bool(b); n_e += bool(e_lines); n_a2 += bool(a2_cond)
-        rows.append((slug, b, e_lines, a2_cond, per_item))
+        rows.append((slug, b, e_lines, a2_cond, per_item, scope))
 
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("# 限制總表（程式產生，不要手改）\n\n")
@@ -122,26 +167,55 @@ def main(cards_dir, out_path):
         hot = [r for r in rows if r[2]]
         if hot:
             f.write("## 🔴 這幾張的限制藏在 E 段，查 B 段查不到\n\n")
-            for slug, _, e_lines, _, _ in hot:
+            for slug, _, e_lines, _, _, _ in hot:
                 f.write(f"- **`{slug}`**：{e_lines[0][:60]}\n")
             f.write("\n")
         f.write("## 全部\n\n")
         f.write("　".join(f"`{r[0]}`" for r in rows) + "\n\n")
-        scoped = [r[0] for r in rows if r[4]]
+        scoped = [r for r in rows if r[4] or r[5]]
         if scoped:
-            f.write("## 🔴 這幾張是「逐條排除」，不是整張卡不適用\n\n")
+            f.write("## 🔴 這幾張是「逐條排除」：擋掉幾條之後，剩下的你要跑完\n\n")
             f.write("它們的排除條款各自指名了卡裡的某一條（某個訊號、某一題）。\n")
-            f.write("**對上了只表示那一條不能用，其餘幾條照樣要跑**——\n")
-            f.write("不要因為對上一條就把整張卡丟掉。\n\n")
-            for slug in scoped:
-                f.write(f"- `{slug}`\n")
+            f.write("對上了只表示**那一條**不能用。\n\n")
+            f.write("🔴 **排除完之後要做的事**：把**剩下哪幾條**明寫出來，**逐條給結果**。\n")
+            f.write("寫「其餘幾條照樣成立」然後換下一段，等於一條都沒跑——\n")
+            f.write("實測就是這樣漏掉一張卡唯一能給那個人的處置。\n\n")
+            for slug, _, _, _, _, sc in scoped:
+                if sc:
+                    unit, items, blocked, warned, remain = sc
+                    line = (f"- **`{slug}`**（共 {len(items)} 條）："
+                            f"可能被擋 {unit} {'、'.join(blocked)}　→　"
+                            f"🔴 **剩下要跑完：{unit} {'、'.join(remain)}**")
+                    if warned:
+                        line += f"（{unit} {'、'.join(warned)} 要附 B 段的誤判警語）"
+                    f.write(line + "\n")
+                else:
+                    f.write(f"- `{slug}`（排除指名到條，剩下幾條算不出來，回卡裡數）\n")
             f.write("\n")
+        f.write("## 🔴 一張卡不適用 ≠ 這整套方法沒有\n\n")
+        f.write("一張卡擋住，能說的是「**這張卡**接不住你這件事」。\n")
+        f.write("要說「這整套方法沒有」，得先去 `domains/<領域>/coverage.md` 查，\n")
+        f.write("那裡登記的缺口才算。查不到就不要往上放大——\n")
+        f.write("實測：三張卡各自擋住，回答寫成「你真正需要的那件事它什麼都沒有」，\n")
+        f.write("而那個缺口在 `coverage.md` 裡根本沒登記。\n\n")
         f.write("---\n\n")
-        for slug, b, e_lines, a2_cond, per_item in rows:
+        for slug, b, e_lines, a2_cond, per_item, scope in rows:
             f.write(f"## `{slug}`\n\n")
-            if per_item:
+            if scope:
+                unit, items, blocked, warned, remain = scope
+                f.write(f"> 🔴 **逐條排除**（這張卡共 {len(items)} 條）："
+                        "下面的排除條款指的是某幾條，**不是整張卡不適用**。\n>\n")
+                f.write(f"> | 可能被擋 | {unit} {'、'.join(blocked)} |\n> |---|---|\n")
+                f.write(f"> | 🔴 **剩下這幾條你要跑完** | "
+                        f"**{unit} {'、'.join(remain)}** |\n")
+                if warned:
+                    f.write(f"> | 要附警語才能給 | {unit} {'、'.join(warned)}"
+                            "（B 段說它會誤判，**但還是要跑**） |\n")
+                f.write(">\n> 🔴 **逐條給結果**：跑完每一條都要說「這一條對上沒有」，"
+                        "不要只寫「其餘照樣成立」。\n\n")
+            elif per_item:
                 f.write("> 🔴 **逐條排除**：下面的排除條款指的是卡裡的某幾條，"
-                        "**不是整張卡不適用**。\n\n")
+                        "**不是整張卡不適用**。剩下幾條回卡裡數，逐條跑完。\n\n")
             if e_lines:
                 f.write("🔴 **E 段的限制**（查 B 段查不到，最容易漏）\n\n")
                 for l in e_lines:

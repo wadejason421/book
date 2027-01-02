@@ -57,5 +57,14 @@ for skill in sorted(glob.glob(os.path.join(ROOT, "skills/*/"))):
     t(f"{name} SKILL.md 指得到 LIMITS.md", "LIMITS.md" in sk,
       "表做出來沒人讀等於沒做")
 
+    # 🔴 2027-01-02 加：表上算出了「剩下要跑完哪幾條」，SKILL.md 就要求跑完。
+    # 為什麼：實測抓到顧問確實沒把整張卡丟掉（前一版修對了），但宣告
+    # 「其餘幾條照樣成立」之後一條都沒跑，那人因此沒拿到唯一接得住他的那一條。
+    # 程式只能守「要求在不在位」——一份自由書寫有沒有真的跑完，只有裁判判得出來。
+    if "剩下要跑完" in live:
+        t(f"{name} 表上算了「剩下要跑完」，SKILL.md 就要求跑完",
+          ("剩下的要跑完" in sk or "剩下這幾條你要跑完" in sk) and "逐條說結果" in sk,
+          "表上寫了剩下哪幾條，skill 卻沒叫它跑完＝它會寫「其餘照樣成立」然後換下一段")
+
 print(f"★ 限制總表：{ok} 過、{bad} 不過" if bad else f"★ 限制總表：{ok} 過")
 sys.exit(1 if bad else 0)
