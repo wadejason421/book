@@ -1,0 +1,24 @@
+Short answer: the quit-or-continue call isn't available to you yet, and the reason is not that the build needs another month.
+
+**First, what my method here can and can't do.** It's one book's method, reconstructed faithfully but never tested against anything — so a test passing doesn't mean your thing will work, and a test failing doesn't mean it won't. That second direction matters for you specifically. The one test in it that would normally judge "does anybody want this" rules itself out on products like yours, in its own words: 「🔴 **省時間、少點兩下那一類的工具**——三題會全部答否，但這張卡在這裡判不準，不要拿它下「不是真需求」的結論」 — *for time-saving / fewer-clicks tools, all three questions come back "no", but this card can't judge here, so don't use it to conclude "not a real need"* (`pain-cost-test`, Ch5). "Find the reviews that mention this dish" sits in that category. So the verdict you're most afraid of — *nobody wants it* — is not something this method can hand you, and I'm not going to smuggle it in. (Also worth saying since money is about to leave your pocket: one book, working from chapter summaries with pages missing. Nobody has compared this method against any other.)
+
+**The judgment.** You asked an exit question, so I ran the exit test, `three-stops` (Ch11), card-by-card:
+
+- *Spill* — is it eating into your main work? You didn't say. You run that one.
+- *Trap* — if you heard about this project today, would you still start it? You can't answer: "I don't even know if I would [use it] — I'd have to see what the final product looks like."
+- *Opaque* — is this a success or a failure right now? You can't answer. That one fires. And the card's move for Opaque is **not** "quit". It is: put one metric on it and give it two weeks; if it's still unsayable then, stop. (Two weeks is the card's own number with no basis given — read it as an order of magnitude.)
+
+So the exit test sends you back to the build station: **you're at ② — the smallest version that can be proven wrong.** Nothing you've built has touched a person who doesn't know you, so neither decision, quitting or spending, has anything to rest on. Both of your options are currently being decided inside your own head, and so is your embarrassment. The card that defines "done" puts the judge outside you: 「完成不是把事情做好，是把事情做到可以被檢驗」 (`rejectable-version`, Ch2 — its three self-checks are our operationalization, not the book's wording).
+
+**One thing to do this week, for no money.** Before you spend anything: write one sentence — "if ___ happens, I'll know this direction is wrong" — then show what you already have to 5 people who are not your friends.
+
+The 5 comes from `not-friends-five` (Ch2); the source gives no basis for that number, so treat it as a magnitude, not a bar. One exclusion clause on that card lands on you, so here it is: 「產品的使用者本來就是你的圈子（社群工具、同業服務）——這時「朋友」就是目標族群，但仍要找**圈子裡不認識你的人**」. Everyone who eats out is your target group, friends included — so the filter isn't strangeness, it's 「判準不是親疏，是「他說難聽話會不會有代價」」: would saying something harsh cost them anything with you? If yes, they don't count.
+
+What to ask them: not "would you use this?" but "what did you do the last time you wanted to know whether a dish was any good?" Past behaviour, not future intent. (That framing is flagged in the card as ours, not the book's.)
+
+- **Passing looks like:** at least one of the 5 points at something specific and says *this part is wrong*. Being told it's wrong is the pass, not the failure — praise is the failure.
+- **Failing looks like:** all 5 give you polite noise ("looks great", "I'll try it when I have time", "I have a friend who might need this"). The card says that isn't a market verdict either — it means the question was wrong or the thing is too abstract to argue with, so you change the question, not the product. And if you can't find 5 at all, the card treats that as the signal itself: you haven't reached your target group yet.
+
+Three things I checked and deliberately didn't use: the go-watch-people-on-site card (`telescope-three-checks`) is blocked for an online, asynchronous product — 「線上、非同步、沒有實體現場的題目——「人怎麼走」無從觀察，要換成行為數據」 — and its own substitute, judge behaviour rather than words, is what's above. The "you're hiding behind polishing" card (`completion-is-risk`) doesn't fit: you didn't say you keep re-polishing, you said it's nearly done and you doubt the demand — different problem. And the "8 out of 10 get it instantly" threshold (`vibe-prototype`) I'm holding back because that card's own boundary says it tests comprehension only: understood ≠ wanted ≠ paid for, and yours is a wanting question.
+
+The spending ceiling is the next round, after you have the 5 answers. One question from that card to carry in the meantime: if this money and this month's hours evaporated with nothing to show, would I be in trouble this month?
